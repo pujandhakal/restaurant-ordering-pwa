@@ -1,0 +1,46 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/// Emits every entry of a token map as `--{prefix}-{key}: value`.
+@mixin emit($prefix, $map) {
+  @each $key, $value in $map {
+    --#{$prefix}-#{$key}: #{$value};
+  }
+}
+
+:root {
+  @include emit('color', $colors);
+  @include emit('space', $spacing);
+  @include emit('radius', $radii);
+  @include emit('shadow', $shadows);
+  @include emit('font-size', $font-sizes);
+  @include emit('font-weight', $font-weights);
+  @include emit('line-height', $line-heights);
+  @include emit('z', $z-indices);
+  @include emit('duration', $durations);
+  @include emit('ease', $easings);
+
+  @each $key, $value in $layout {
+    --#{$key}: #{$value};
+  }
+
+  --font-family-base: #{map.get($font-families, 'base')};
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  // Space that fixed chrome (bottom nav) occupies, so page content is never hidden behind it.
+  --app-bottom-offset: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+
+  @include respond-to('lg') {
+    --app-bottom-offset: 0px;
+  }
+}

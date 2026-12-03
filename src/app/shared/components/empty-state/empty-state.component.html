@@ -1,0 +1,8 @@
+<section class="empty-state" data-testid="empty-state">
+  <span class="empty-state__icon" aria-hidden="true"><i [class]="'pi ' + icon"></i></span>
+  <p class="empty-state__heading" role="heading" [attr.aria-level]="headingLevel">{{ heading }}</p>
+  <p *ngIf="message" class="empty-state__message">{{ message }}</p>
+  <div class="empty-state__actions">
+    <ng-content></ng-content>
+  </div>
+</section>

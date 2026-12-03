@@ -1,0 +1,512 @@
+[
+  {
+    "id": "item-001",
+    "slug": "margherita",
+    "categoryId": "cat-pizza",
+    "name": "Margherita",
+    "description": "San Marzano tomato, fior di latte, fresh basil and extra-virgin olive oil.",
+    "priceMinor": 1299,
+    "image": {
+      "src": "assets/images/menu/pizza.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian", "popular"],
+    "isAvailable": true,
+    "calories": 820
+  },
+  {
+    "id": "item-002",
+    "slug": "ember-pepperoni",
+    "categoryId": "cat-pizza",
+    "name": "Ember Pepperoni",
+    "description": "Cup-and-char pepperoni, mozzarella, hot honey and oregano.",
+    "priceMinor": 1549,
+    "image": {
+      "src": "assets/images/menu/pizza.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["spicy", "popular"],
+    "isAvailable": true,
+    "calories": 960
+  },
+  {
+    "id": "item-003",
+    "slug": "wild-mushroom-thyme",
+    "categoryId": "cat-pizza",
+    "name": "Wild Mushroom & Thyme",
+    "description": "Roasted mushrooms, garlic cream, taleggio and fresh thyme.",
+    "priceMinor": 1599,
+    "image": {
+      "src": "assets/images/menu/pizza.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian"],
+    "isAvailable": true,
+    "calories": 890
+  },
+  {
+    "id": "item-004",
+    "slug": "smoky-bbq-chicken",
+    "categoryId": "cat-pizza",
+    "name": "Smoky BBQ Chicken",
+    "description": "Charred chicken, smoked scamorza, red onion and house BBQ sauce.",
+    "priceMinor": 1649,
+    "image": {
+      "src": "assets/images/menu/pizza.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": [],
+    "isAvailable": true,
+    "calories": 1010
+  },
+  {
+    "id": "item-005",
+    "slug": "garden-verde",
+    "categoryId": "cat-pizza",
+    "name": "Garden Verde",
+    "description": "Pesto base, courgette, artichoke, olives and rocket. Dairy-free cheese.",
+    "priceMinor": 1499,
+    "image": {
+      "src": "assets/images/menu/pizza.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan", "new"],
+    "isAvailable": true,
+    "calories": 780
+  },
+  {
+    "id": "item-006",
+    "slug": "classic-smash-burger",
+    "categoryId": "cat-burgers",
+    "name": "Classic Smash Burger",
+    "description": "Two smashed beef patties, American cheese, pickles and house sauce on brioche.",
+    "priceMinor": 1249,
+    "image": {
+      "src": "assets/images/menu/burgers.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["popular"],
+    "isAvailable": true,
+    "calories": 940
+  },
+  {
+    "id": "item-007",
+    "slug": "firecracker-chicken",
+    "categoryId": "cat-burgers",
+    "name": "Firecracker Chicken",
+    "description": "Buttermilk fried chicken, chilli mayo, slaw and jalapeños.",
+    "priceMinor": 1299,
+    "image": {
+      "src": "assets/images/menu/burgers.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["spicy"],
+    "isAvailable": true,
+    "calories": 880
+  },
+  {
+    "id": "item-008",
+    "slug": "ember-veggie-burger",
+    "categoryId": "cat-burgers",
+    "name": "Ember Veggie Burger",
+    "description": "Black bean and beetroot patty, smoked cheddar, avocado and tomato.",
+    "priceMinor": 1199,
+    "image": {
+      "src": "assets/images/menu/burgers.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian"],
+    "isAvailable": true,
+    "calories": 760
+  },
+  {
+    "id": "item-009",
+    "slug": "steak-onion-sandwich",
+    "categoryId": "cat-burgers",
+    "name": "Steak & Onion Sandwich",
+    "description": "Flank steak, caramelised onions, horseradish cream on ciabatta.",
+    "priceMinor": 1499,
+    "image": {
+      "src": "assets/images/menu/burgers.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": [],
+    "isAvailable": true,
+    "calories": 870
+  },
+  {
+    "id": "item-010",
+    "slug": "truffle-mushroom-melt",
+    "categoryId": "cat-burgers",
+    "name": "Truffle Mushroom Melt",
+    "description": "Portobello, gruyère, truffle aioli and rocket on sourdough.",
+    "priceMinor": 1349,
+    "image": {
+      "src": "assets/images/menu/burgers.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian", "new"],
+    "isAvailable": false,
+    "calories": 810
+  },
+  {
+    "id": "item-011",
+    "slug": "harvest-grain-bowl",
+    "categoryId": "cat-bowls",
+    "name": "Harvest Grain Bowl",
+    "description": "Farro, roasted squash, kale, feta, pumpkin seeds and maple-tahini dressing.",
+    "priceMinor": 1199,
+    "image": {
+      "src": "assets/images/menu/bowls.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian", "popular"],
+    "isAvailable": true,
+    "calories": 640
+  },
+  {
+    "id": "item-012",
+    "slug": "charred-chicken-caesar",
+    "categoryId": "cat-bowls",
+    "name": "Charred Chicken Caesar",
+    "description": "Romaine, wood-fired chicken, parmesan, sourdough crumbs and anchovy dressing.",
+    "priceMinor": 1299,
+    "image": {
+      "src": "assets/images/menu/bowls.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": [],
+    "isAvailable": true,
+    "calories": 590
+  },
+  {
+    "id": "item-013",
+    "slug": "spicy-tofu-rice-bowl",
+    "categoryId": "cat-bowls",
+    "name": "Spicy Tofu Rice Bowl",
+    "description": "Crispy tofu, jasmine rice, pickled veg, edamame and gochujang glaze.",
+    "priceMinor": 1149,
+    "image": {
+      "src": "assets/images/menu/bowls.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan", "spicy", "gluten-free"],
+    "isAvailable": true,
+    "calories": 620
+  },
+  {
+    "id": "item-014",
+    "slug": "mediterranean-mezze-bowl",
+    "categoryId": "cat-bowls",
+    "name": "Mediterranean Mezze Bowl",
+    "description": "Falafel, hummus, tabbouleh, cucumber, olives and warm flatbread.",
+    "priceMinor": 1199,
+    "image": {
+      "src": "assets/images/menu/bowls.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan"],
+    "isAvailable": true,
+    "calories": 700
+  },
+  {
+    "id": "item-015",
+    "slug": "salmon-poke-bowl",
+    "categoryId": "cat-bowls",
+    "name": "Salmon Poke Bowl",
+    "description": "Seared salmon, sushi rice, mango, avocado, radish and ponzu.",
+    "priceMinor": 1399,
+    "image": {
+      "src": "assets/images/menu/bowls.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["gluten-free", "new"],
+    "isAvailable": true,
+    "calories": 610
+  },
+  {
+    "id": "item-016",
+    "slug": "rosemary-fries",
+    "categoryId": "cat-small-plates",
+    "name": "Rosemary Fries",
+    "description": "Skin-on fries tossed with rosemary salt. Served with garlic aioli.",
+    "priceMinor": 549,
+    "image": {
+      "src": "assets/images/menu/small-plates.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan", "popular"],
+    "isAvailable": true,
+    "calories": 410
+  },
+  {
+    "id": "item-017",
+    "slug": "wood-fired-garlic-bread",
+    "categoryId": "cat-small-plates",
+    "name": "Wood-fired Garlic Bread",
+    "description": "Sourdough, garlic-herb butter and melted mozzarella.",
+    "priceMinor": 649,
+    "image": {
+      "src": "assets/images/menu/small-plates.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian"],
+    "isAvailable": true,
+    "calories": 480
+  },
+  {
+    "id": "item-018",
+    "slug": "chilli-honey-wings",
+    "categoryId": "cat-small-plates",
+    "name": "Chilli Honey Wings",
+    "description": "Six chicken wings, charred and glazed with chilli honey.",
+    "priceMinor": 899,
+    "image": {
+      "src": "assets/images/menu/small-plates.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["spicy", "gluten-free"],
+    "isAvailable": true,
+    "calories": 620
+  },
+  {
+    "id": "item-019",
+    "slug": "burrata-tomatoes",
+    "categoryId": "cat-small-plates",
+    "name": "Burrata & Tomatoes",
+    "description": "Creamy burrata, heirloom tomatoes, basil oil and sea salt.",
+    "priceMinor": 949,
+    "image": {
+      "src": "assets/images/menu/small-plates.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian", "gluten-free"],
+    "isAvailable": true,
+    "calories": 390
+  },
+  {
+    "id": "item-020",
+    "slug": "crispy-halloumi-fries",
+    "categoryId": "cat-small-plates",
+    "name": "Crispy Halloumi Fries",
+    "description": "Halloumi batons with za'atar, yoghurt and pomegranate.",
+    "priceMinor": 799,
+    "image": {
+      "src": "assets/images/menu/small-plates.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian", "new"],
+    "isAvailable": true,
+    "calories": 450
+  },
+  {
+    "id": "item-021",
+    "slug": "classic-tiramisu",
+    "categoryId": "cat-desserts",
+    "name": "Classic Tiramisu",
+    "description": "Espresso-soaked savoiardi, mascarpone cream and cocoa.",
+    "priceMinor": 749,
+    "image": {
+      "src": "assets/images/menu/desserts.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian", "popular"],
+    "isAvailable": true,
+    "calories": 430
+  },
+  {
+    "id": "item-022",
+    "slug": "molten-chocolate-cake",
+    "categoryId": "cat-desserts",
+    "name": "Molten Chocolate Cake",
+    "description": "Warm dark-chocolate cake with a soft centre and vanilla cream.",
+    "priceMinor": 799,
+    "image": {
+      "src": "assets/images/menu/desserts.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian"],
+    "isAvailable": true,
+    "calories": 520
+  },
+  {
+    "id": "item-023",
+    "slug": "wood-fired-cookie-skillet",
+    "categoryId": "cat-desserts",
+    "name": "Wood-fired Cookie Skillet",
+    "description": "Brown-butter cookie baked in cast iron, sea salt and vanilla ice cream.",
+    "priceMinor": 849,
+    "image": {
+      "src": "assets/images/menu/desserts.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian", "new"],
+    "isAvailable": true,
+    "calories": 690
+  },
+  {
+    "id": "item-024",
+    "slug": "lemon-olive-oil-cake",
+    "categoryId": "cat-desserts",
+    "name": "Lemon Olive Oil Cake",
+    "description": "Bright lemon sponge, olive oil and crème fraîche.",
+    "priceMinor": 649,
+    "image": {
+      "src": "assets/images/menu/desserts.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegetarian"],
+    "isAvailable": true,
+    "calories": 380
+  },
+  {
+    "id": "item-025",
+    "slug": "coconut-panna-cotta",
+    "categoryId": "cat-desserts",
+    "name": "Coconut Panna Cotta",
+    "description": "Coconut panna cotta with mango and passion fruit.",
+    "priceMinor": 699,
+    "image": {
+      "src": "assets/images/menu/desserts.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan", "gluten-free"],
+    "isAvailable": true,
+    "calories": 310
+  },
+  {
+    "id": "item-026",
+    "slug": "house-lemonade",
+    "categoryId": "cat-drinks",
+    "name": "House Lemonade",
+    "description": "Fresh-squeezed lemons, cane sugar and mint.",
+    "priceMinor": 399,
+    "image": {
+      "src": "assets/images/menu/drinks.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan", "gluten-free", "popular"],
+    "isAvailable": true,
+    "calories": 140
+  },
+  {
+    "id": "item-027",
+    "slug": "iced-hibiscus-tea",
+    "categoryId": "cat-drinks",
+    "name": "Iced Hibiscus Tea",
+    "description": "Hibiscus, ginger and a little honey, served over ice.",
+    "priceMinor": 349,
+    "image": {
+      "src": "assets/images/menu/drinks.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["gluten-free"],
+    "isAvailable": true,
+    "calories": 90
+  },
+  {
+    "id": "item-028",
+    "slug": "craft-cola",
+    "categoryId": "cat-drinks",
+    "name": "Craft Cola",
+    "description": "Small-batch cola with real vanilla and citrus.",
+    "priceMinor": 399,
+    "image": {
+      "src": "assets/images/menu/drinks.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan", "gluten-free"],
+    "isAvailable": true,
+    "calories": 150
+  },
+  {
+    "id": "item-029",
+    "slug": "sparkling-water",
+    "categoryId": "cat-drinks",
+    "name": "Sparkling Water",
+    "description": "500 ml bottle.",
+    "priceMinor": 299,
+    "image": {
+      "src": "assets/images/menu/drinks.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan", "gluten-free"],
+    "isAvailable": true,
+    "calories": 0
+  },
+  {
+    "id": "item-030",
+    "slug": "cold-brew-coffee",
+    "categoryId": "cat-drinks",
+    "name": "Cold Brew Coffee",
+    "description": "18-hour cold brew, served black or with oat milk.",
+    "priceMinor": 449,
+    "image": {
+      "src": "assets/images/menu/drinks.svg",
+      "alt": "",
+      "width": 800,
+      "height": 600
+    },
+    "tags": ["vegan", "gluten-free"],
+    "isAvailable": true,
+    "calories": 15
+  }
+]

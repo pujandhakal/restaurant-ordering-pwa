@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+.container {
+  @include container;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-4));
+}

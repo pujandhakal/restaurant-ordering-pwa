@@ -36,9 +36,14 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": ["src/favicon.ico", "src/assets", "src/manifest.webmanifest"],
+            "assets": [
+              "src/favicon.ico",
+              "src/robots.txt",
+              "src/assets",
+              "src/manifest.webmanifest"
+            ],
             "styles": [
-              "node_modules/primeng/resources/themes/lara-light-indigo/theme.css",
+              "src/styles/themes/primeng-ember-theme.css",
               "node_modules/primeng/resources/primeng.min.css",
               "node_modules/primeicons/primeicons.css",
               "src/styles.scss"
@@ -55,12 +60,12 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
+                  "maximumWarning": "650kb",
                   "maximumError": "800kb"
                 },
                 {
                   "type": "anyScript",
-                  "maximumWarning": "300kb",
+                  "maximumWarning": "420kb",
                   "maximumError": "500kb"
                 },
                 {
@@ -112,9 +117,14 @@
             "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
-            "assets": ["src/favicon.ico", "src/assets", "src/manifest.webmanifest"],
+            "assets": [
+              "src/favicon.ico",
+              "src/robots.txt",
+              "src/assets",
+              "src/manifest.webmanifest"
+            ],
             "styles": [
-              "node_modules/primeng/resources/themes/lara-light-indigo/theme.css",
+              "src/styles/themes/primeng-ember-theme.css",
               "node_modules/primeng/resources/primeng.min.css",
               "node_modules/primeicons/primeicons.css",
               "src/styles.scss"

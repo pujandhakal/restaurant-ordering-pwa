@@ -1,0 +1,5 @@
+// Import in component styles with: @use 'abstracts' as *;
+// (resolved through stylePreprocessorOptions.includePaths = src/styles). Emits no CSS.
+@forward 'tokens';
+@forward 'breakpoints';
+@forward 'mixins';

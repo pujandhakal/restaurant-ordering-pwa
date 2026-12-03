@@ -1,0 +1,17 @@
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)">Skip to main content</a>
+
+<app-offline-banner *ngIf="(isOnline$ | async) === false"></app-offline-banner>
+
+<app-top-bar
+  [appName]="appName"
+  [navItems]="navItems"
+  [cartCount]="(cartCount$ | async) ?? 0"
+></app-top-bar>
+
+<main #main id="main-content" class="shell__main" tabindex="-1">
+  <router-outlet></router-outlet>
+</main>
+
+<app-bottom-nav [navItems]="navItems" [cartCount]="(cartCount$ | async) ?? 0"></app-bottom-nav>
+
+<p-toast position="top-center" [breakpoints]="toastBreakpoints"></p-toast>

@@ -1,0 +1,41 @@
+<header class="top-bar">
+  <div class="top-bar__inner container">
+    <a class="top-bar__brand" routerLink="/" data-testid="brand-link">
+      <svg class="top-bar__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="16" fill="currentColor" />
+        <path
+          d="M16.4 6.5c.6 3-1.6 4.6-3 6.4-1.3 1.7-2 3.3-1.6 5.4.5 2.6 2.7 4.5 5.4 4.4 3-.1 5.1-2.5 5-5.5 0-2.1-1.1-3.4-1.9-4.7-.2 1.4-.9 2.4-2 2.9.6-3.1-.4-6.4-1.9-8.9Z"
+          fill="#fff"
+        />
+        <path
+          d="M16.6 24.8c-1.6-.1-2.8-1.4-2.6-3 .2-1.4 1.6-2.2 2.5-3.4.6 1.2 2.2 2 2.2 3.6 0 1.6-.8 2.9-2.1 2.8Z"
+          fill="#fed7aa"
+        />
+      </svg>
+      <span class="top-bar__name">{{ appName }}</span>
+    </a>
+
+    <nav class="top-bar__nav" aria-label="Primary">
+      <ul class="top-bar__links" role="list">
+        <li *ngFor="let item of navItems; trackBy: trackByPath">
+          <a
+            class="top-bar__link"
+            [class.top-bar__link--cart]="item.showsCartCount"
+            [routerLink]="item.path"
+            routerLinkActive="top-bar__link--active"
+            [routerLinkActiveOptions]="{ exact: item.exact }"
+            ariaCurrentWhenActive="page"
+            [attr.data-testid]="'top-' + item.testId"
+          >
+            <i [class]="'pi ' + item.icon" aria-hidden="true"></i>
+            <span>{{ item.label }}</span>
+            <ng-container *ngIf="item.showsCartCount && cartCount > 0">
+              <span class="top-bar__badge" aria-hidden="true">{{ cartBadge }}</span>
+              <span class="visually-hidden">, {{ cartCount }} items</span>
+            </ng-container>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

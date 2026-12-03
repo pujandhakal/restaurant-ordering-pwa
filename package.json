@@ -14,7 +14,7 @@
     "build": "ng build",
     "build:dev": "ng build --configuration development",
     "watch": "ng build --watch --configuration development",
-    "serve:prod": "http-server dist/restaurant-ordering-pwa -p 8080 -c-1 --proxy http://localhost:8080?",
+    "serve:prod": "http-server dist/restaurant-ordering-pwa -a 127.0.0.1 -p 8080 -c-1 --proxy http://127.0.0.1:8080?",
     "test": "ng test",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadlessCI --code-coverage",
     "lint": "ng lint",
@@ -22,7 +22,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "audit:ci": "audit-ci --config audit-ci.jsonc",
-    "verify": "npm run format:check && npm run lint && npm run test:ci && npm run build",
+    "theme:build": "node scripts/generate-primeng-theme.mjs",
+    "theme:check": "node scripts/generate-primeng-theme.mjs --check",
+    "verify": "npm run format:check && npm run theme:check && npm run lint && npm run test:ci && npm run build",
     "prepare": "husky"
   },
   "lint-staged": {

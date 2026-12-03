@@ -73,7 +73,7 @@ Guiding principles:
 
 | Layer       | Responsibility                                                                                                             | May import from                               |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `core/`     | App-wide singletons & infrastructure: config, storage, logging, error handling, PWA/network services, layout shell, guards | `@env`, Angular/3rd-party                     |
+| `core/`     | App-wide singletons & infrastructure: config, storage, logging, error handling, PWA/network services, layout shell, guards | `@env`, Angular/3rd-party (never `domain/`)   |
 | `domain/`   | Business models, repositories (data access), stores (state), pure business logic (pricing, order rules)                    | `core/`                                       |
 | `shared/`   | Reusable, **stateless** presentational components, pipes, directives, validators, generic utils                            | Angular/PrimeNG, `domain/models` (types only) |
 | `features/` | Route-level, lazy-loaded slices: pages (smart) + feature-specific components                                               | `core/`, `domain/`, `shared/`                 |
@@ -83,7 +83,9 @@ Guiding principles:
 - **MUST NOT** import one feature from another (`features/menu` ✗→ `features/cart`). Cross-feature needs go into `domain/` or `shared/`.
 - `shared/` **MUST NOT** import from `core/`, `features/`, or `domain/` stores/repositories. Model **types** are allowed.
 - `domain/` **MUST NOT** import from `features/` or `shared/` and **MUST NOT** contain UI code (components, templates, PrimeNG).
-- `core/` **MUST NOT** import from `features/`.
+- `core/` **MUST NOT** import from `features/` or `domain/`. When infrastructure needs domain data, `core/` declares an
+  `InjectionToken` and `domain/` provides it (e.g. `CART_ITEM_COUNT`, provided in `provideDomain()`). This keeps the
+  dependency graph acyclic: `features → domain → core`.
 - Imports across layers **MUST** use path aliases (`@core/…`, `@domain/…`, `@shared/…`, `@features/…`, `@env/…`). Relative imports are only allowed **within** the same folder subtree, and never `../../../`.
 
 ### 3.3 Component roles
@@ -93,7 +95,7 @@ Guiding principles:
 | **Page (smart / container)**           | `features/<f>/pages/`      | Injects stores/services, maps state to view models, handles navigation. Minimal markup and styling. |
 | **Feature component (presentational)** | `features/<f>/components/` | Used only by this feature. Inputs/outputs only, with no injected stores.                            |
 | **Shared component (presentational)**  | `shared/components/`       | Used by ≥ 2 features. Inputs/outputs only. Fully generic, with no business words in its API.        |
-| **Layout component**                   | `core/layout/`             | App shell (header, bottom nav, footer). May read cart count from the store.                         |
+| **Layout component**                   | `core/layout/`             | App shell (header, bottom nav, footer). Reads the cart count via the `CART_ITEM_COUNT` token only.  |
 
 A component **MUST** be promoted from a feature to `shared/` only once a second feature needs it.
 
@@ -296,13 +298,17 @@ Target: **WCAG 2.1 AA**.
 | CLS                                      | < 0.1    |
 | TBT (lab proxy for INP)                  | < 200 ms |
 
-**Angular budgets (`angular.json`, production):**
+**Angular budgets (`angular.json`, production, raw/uncompressed sizes):**
 
 | Type                    | Warning | Error  |
 | ----------------------- | ------- | ------ |
-| initial                 | 500 kB  | 800 kB |
+| initial                 | 650 kB  | 800 kB |
 | anyComponentStyle       | 4 kB    | 8 kB   |
-| anyScript (any JS file) | 300 kB  | 500 kB |
+| anyScript (any JS file) | 420 kB  | 500 kB |
+
+The **transfer** (gzip) size of the initial load **SHOULD** stay ≤ 170 kB. The baseline is about 130 kB after Phase 1.
+Most of the raw size comes from Angular + router + `@angular/animations` (required by PrimeNG overlays such as
+Toast and Dialog) and the PrimeNG theme CSS. Raising a budget requires a justification in the PR.
 
 Rules:
 

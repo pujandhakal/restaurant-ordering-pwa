@@ -33,7 +33,21 @@
             "allowHigherOrderFunctions": true
           }
         ],
-        "@typescript-eslint/member-ordering": "error",
+        "@typescript-eslint/member-ordering": [
+          "error",
+          {
+            "default": [
+              "signature",
+              "field",
+              "constructor",
+              "get",
+              "set",
+              "public-method",
+              "protected-method",
+              "private-method"
+            ]
+          }
+        ],
         "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
         "@typescript-eslint/consistent-type-definitions": ["error", "interface"],
         "no-console": "error",
@@ -70,8 +84,8 @@
                 "message": "Use a path alias instead of deep relative imports."
               },
               {
-                "group": ["@features/*"],
-                "message": "core/ must not depend on features/ (engineering_requirement §3.2)."
+                "group": ["@features/*", "@domain/*"],
+                "message": "core/ must not depend on features/ or domain/ (engineering_requirement §3.2). Expose an injection token instead."
               }
             ]
           }
@@ -143,7 +157,8 @@
     {
       "files": ["*.spec.ts"],
       "rules": {
-        "@typescript-eslint/explicit-function-return-type": "off"
+        "@typescript-eslint/explicit-function-return-type": "off",
+        "@angular-eslint/prefer-on-push-component-change-detection": "off"
       }
     },
     {
@@ -151,7 +166,20 @@
       "extends": ["plugin:@angular-eslint/template/recommended", "prettier"],
       "rules": {
         "@angular-eslint/template/accessibility-alt-text": "error",
-        "@angular-eslint/template/accessibility-elements-content": "error",
+        "@angular-eslint/template/accessibility-elements-content": [
+          "error",
+          {
+            "allowList": [
+              "aria-label",
+              "innerHtml",
+              "innerHTML",
+              "innerText",
+              "outerHTML",
+              "title",
+              "label"
+            ]
+          }
+        ],
         "@angular-eslint/template/accessibility-interactive-supports-focus": "error",
         "@angular-eslint/template/accessibility-label-has-associated-control": "error",
         "@angular-eslint/template/accessibility-role-has-required-aria": "error",

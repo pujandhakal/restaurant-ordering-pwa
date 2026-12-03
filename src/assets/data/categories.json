@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cat-pizza",
+    "slug": "pizza",
+    "name": "Wood-fired Pizza",
+    "description": "Hand-stretched sourdough, blistered at 450 °C.",
+    "icon": "pi-sun",
+    "sortOrder": 1
+  },
+  {
+    "id": "cat-burgers",
+    "slug": "burgers",
+    "name": "Burgers & Sandwiches",
+    "description": "Smash patties and toasted brioche.",
+    "icon": "pi-star",
+    "sortOrder": 2
+  },
+  {
+    "id": "cat-bowls",
+    "slug": "bowls",
+    "name": "Bowls & Salads",
+    "description": "Grains, greens and big flavours.",
+    "icon": "pi-heart",
+    "sortOrder": 3
+  },
+  {
+    "id": "cat-small-plates",
+    "slug": "small-plates",
+    "name": "Small Plates",
+    "description": "Snacks and sides to share (or not).",
+    "icon": "pi-th-large",
+    "sortOrder": 4
+  },
+  {
+    "id": "cat-desserts",
+    "slug": "desserts",
+    "name": "Desserts",
+    "description": "Something sweet to finish.",
+    "icon": "pi-gift",
+    "sortOrder": 5
+  },
+  {
+    "id": "cat-drinks",
+    "slug": "drinks",
+    "name": "Drinks",
+    "description": "House sodas, lemonades and more.",
+    "icon": "pi-filter",
+    "sortOrder": 6
+  }
+]

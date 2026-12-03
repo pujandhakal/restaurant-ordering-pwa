@@ -1,0 +1,30 @@
+<div
+  class="stepper"
+  [class.stepper--sm]="size === 'sm'"
+  role="group"
+  [attr.aria-label]="groupLabel"
+>
+  <button
+    type="button"
+    class="stepper__button"
+    [disabled]="!canDecrement"
+    [attr.aria-label]="decrementLabel"
+    (click)="decrement()"
+    data-testid="qty-decrement"
+  >
+    <i [class]="decrementIcon" aria-hidden="true"></i>
+  </button>
+
+  <output class="stepper__value" aria-live="polite" data-testid="qty-value">{{ quantity }}</output>
+
+  <button
+    type="button"
+    class="stepper__button"
+    [disabled]="!canIncrement"
+    [attr.aria-label]="incrementLabel"
+    (click)="increment()"
+    data-testid="qty-increment"
+  >
+    <i class="pi pi-plus" aria-hidden="true"></i>
+  </button>
+</div>

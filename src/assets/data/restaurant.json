@@ -1,0 +1,71 @@
+{
+  "id": "ember-and-thyme",
+  "name": "Ember & Thyme",
+  "tagline": "Wood-fired kitchen · Fresh herbs · Made to order",
+  "description": "Neighbourhood kitchen cooking over open flame: blistered pizzas, smash burgers, grain bowls and small plates, finished with herbs from our own garden.",
+  "cuisine": "Wood-fired · Modern comfort food",
+  "address": {
+    "line1": "214 Hearth Street",
+    "city": "Maplewood",
+    "region": "CA",
+    "postalCode": "90000"
+  },
+  "phone": "+1 555-0142",
+  "heroImage": {
+    "src": "assets/images/brand/hero.svg",
+    "alt": "",
+    "width": 1200,
+    "height": 675
+  },
+  "openingHours": [
+    {
+      "day": 0,
+      "opens": "11:00",
+      "closes": "22:00"
+    },
+    {
+      "day": 1,
+      "opens": "11:00",
+      "closes": "22:00"
+    },
+    {
+      "day": 2,
+      "opens": "11:00",
+      "closes": "22:00"
+    },
+    {
+      "day": 3,
+      "opens": "11:00",
+      "closes": "22:00"
+    },
+    {
+      "day": 4,
+      "opens": "11:00",
+      "closes": "22:00"
+    },
+    {
+      "day": 5,
+      "opens": "11:00",
+      "closes": "22:00"
+    },
+    {
+      "day": 6,
+      "opens": "11:00",
+      "closes": "22:00"
+    }
+  ],
+  "fees": {
+    "deliveryFeeMinor": 299,
+    "freeDeliveryThresholdMinor": 3500,
+    "minimumOrderMinor": 1000,
+    "taxRateBasisPoints": 800
+  },
+  "pickupMinutes": {
+    "min": 15,
+    "max": 20
+  },
+  "deliveryMinutes": {
+    "min": 30,
+    "max": 40
+  }
+}

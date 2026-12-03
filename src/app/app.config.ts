@@ -9,6 +9,8 @@ import {
   withPreloading,
 } from '@angular/router';
 import { ServiceWorkerModule } from '@angular/service-worker';
+import { provideCore } from '@core/config/core.providers';
+import { provideDomain } from '@domain/domain.providers';
 import { environment } from '@env/environment';
 
 import { APP_ROUTES } from './app.routes';
@@ -19,6 +21,8 @@ import { APP_ROUTES } from './app.routes';
  */
 export const appConfig: ApplicationConfig = {
   providers: [
+    ...provideCore(),
+    ...provideDomain(),
     provideRouter(
       APP_ROUTES,
       withPreloading(PreloadAllModules),

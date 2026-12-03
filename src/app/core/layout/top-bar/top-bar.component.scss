@@ -1,0 +1,105 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+}
+
+.top-bar {
+  padding-top: var(--safe-area-top);
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.top-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.top-bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.top-bar__logo {
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-primary);
+}
+
+.top-bar__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.01em;
+}
+
+// Mobile & tablet use the bottom navigation instead.
+.top-bar__nav {
+  display: none;
+
+  @include respond-to('lg') {
+    display: block;
+  }
+}
+
+.top-bar__links {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.top-bar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+}
+
+.top-bar__link--active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.top-bar__link--cart {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+
+  &:hover,
+  &.top-bar__link--active {
+    background: var(--color-primary-hover);
+    color: var(--color-on-primary);
+  }
+}
+
+.top-bar__badge {
+  min-width: 1.5rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-on-primary);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5rem;
+  text-align: center;
+}

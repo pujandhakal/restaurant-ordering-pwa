@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.skeleton {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.skeleton--card {
+  flex-direction: column;
+}
+
+.skeleton__media {
+  flex-shrink: 0;
+}
+
+.skeleton__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+}

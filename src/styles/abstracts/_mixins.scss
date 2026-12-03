@@ -1,0 +1,91 @@
+// Reusable style patterns. Mixins emit no CSS until included.
+
+/// Visible keyboard focus indicator (WCAG 2.4.7).
+@mixin focus-ring($offset: 2px) {
+  outline: 3px solid var(--color-primary-muted);
+  outline-offset: $offset;
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+/// Hide visually but keep available to assistive technology.
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/// Minimum 44×44px touch target (engineering_requirement §8).
+@mixin touch-target {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+
+/// Resets native button styles so a <button> can be fully custom-styled.
+@mixin button-reset {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/// Centred, max-width content container with responsive gutters.
+@mixin container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+/// Truncate a single line with an ellipsis.
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// Clamp text to a number of lines.
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/// Flex row with centred items and a gap.
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+}
+
+/// Horizontal scroller for chips/rails on touch devices, with the scrollbar hidden.
+@mixin scroll-x {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/// Only animate when the user has not asked for reduced motion.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

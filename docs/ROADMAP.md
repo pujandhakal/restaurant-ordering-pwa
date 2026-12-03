@@ -10,8 +10,8 @@
 | Phase  | Name                                       | Brief § | Journey steps | Key deliverable                                         | Status |
 | ------ | ------------------------------------------ | ------- | ------------- | ------------------------------------------------------- | ------ |
 | **0**  | Environment, Repository & Tooling          | 1, 6    | —             | Angular 15 + PrimeNG + PWA workspace, lint/test/CI      | ◐      |
-| **1**  | Foundation: Design System & App Shell      | 1, 3    | 1             | Tokens, PrimeNG theme, mobile shell + bottom nav        | ☐      |
-| **2**  | Domain Layer: Models, Data, State, Pricing | 2C, 5   | (all)         | Mock JSON, repositories, Menu/Cart/Order stores, tests  | ☐      |
+| **1**  | Foundation: Design System & App Shell      | 1, 3    | 1             | Tokens, PrimeNG theme, mobile shell + bottom nav        | ☑     |
+| **2**  | Domain Layer: Models, Data, State, Pricing | 2C, 5   | (all)         | Mock JSON, repositories, Menu/Cart/Order stores, tests  | ☑     |
 | **3**  | Home Page                                  | 2A      | 1–3           | Hero, restaurant info, categories, popular items        | ☐      |
 | **4**  | Menu & Item Detail                         | 2B      | 3–7           | Category tabs, search, item cards, detail page          | ☐      |
 | **5**  | Shopping Cart                              | 2C      | 8–9           | Quantity control, order summary, persisted cart         | ☐      |
@@ -140,13 +140,17 @@ Checkout form ──► OrderService.placeOrder() (simulated latency, generated 
                      OrderStore → LocalStorage → /order-confirmation/:orderId
 ```
 
-### 3.4 Mock data contracts (draft — finalised in Phase 2)
+### 3.4 Mock data contracts (final; validated by `domain/utils/model-guards.ts`)
 
-| File                          | Shape (summary)                                                                                                                               |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `assets/data/restaurant.json` | name, tagline, address, phone, openingHours[], deliveryFeeMinor, minOrderMinor, taxRate, prepTimeMinutes, deliveryTimeMinutes, currency       |
-| `assets/data/categories.json` | `{ id, slug, name, icon, sortOrder }[]`                                                                                                       |
-| `assets/data/menu-items.json` | `{ id, slug, categoryId, name, description, priceMinor, image, tags: ('veg'\|'spicy'\|'popular'\|'new')[], isAvailable, prepTimeMinutes? }[]` |
+| File                          | Shape (summary)                                                                                                                                                                                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assets/data/restaurant.json` | `{ id, name, tagline, description, cuisine, address{line1,city,region,postalCode}, phone, heroImage, openingHours[{day,opens,closes}], fees{deliveryFeeMinor, freeDeliveryThresholdMinor\|null, minimumOrderMinor, taxRateBasisPoints}, pickupMinutes{min,max}, deliveryMinutes{min,max} }` |
+| `assets/data/categories.json` | `{ id, slug, name, description, icon, sortOrder }[]`                                                                                                                                                                                                                                        |
+| `assets/data/menu-items.json` | `{ id, slug, categoryId, name, description, priceMinor, image{src,alt,width,height}, tags: ('vegetarian'\|'vegan'\|'spicy'\|'gluten-free'\|'popular'\|'new')[], isAvailable, calories\|null }[]`                                                                                            |
+
+Currency and locale come from `APP_CONFIG`, not the data. Tax is in **basis points** (800 = 8 %). Invalid records are
+skipped with a warning; an invalid restaurant record fails the load. A Karma contract test (`catalog-data.contract.spec.ts`)
+validates the shipped files.
 
 All money is stored as **integer minor units** (e.g. cents/paisa) to avoid floating-point errors. See engineering rule §5.
 
@@ -224,42 +228,48 @@ The app runs on `localhost:4200`, and the production build emits `ngsw-worker.js
 
 ---
 
-### Phase 1 — Foundation: Design System & App Shell ☐
+### Phase 1 — Foundation: Design System & App Shell ☑
 
 **Goal:** A mobile-first visual language and the navigation frame every page lives in.
 
-- [ ] **Design tokens** (`styles/abstracts/_tokens.scss` → CSS custom properties): colour palette (brand, surface, text, success/warn/danger), spacing scale (4-pt), radius, elevation, z-index, motion durations, typography scale
-- [ ] **Breakpoints and mixins**: `sm 576`, `md 768`, `lg 992`, `xl 1200`, applied only as `min-width` (mobile-first)
-- [ ] **PrimeNG theme**: start from `lara-light`, map tokens onto PrimeNG CSS variables, and keep overrides in `styles/themes/`
-- [ ] Self-hosted font (e.g. Inter / Poppins `woff2`, `font-display: swap`) for offline use and CSP
-- [ ] **App shell** (`core/layout`):
-  - Mobile: compact top app bar (logo, location/ETA) + **bottom navigation** (Home · Menu · Cart with badge) + safe-area insets
-  - Tablet/desktop: top navigation bar, centred max-width content container, cart as sidebar/drawer on `lg+`
-  - Global `p-toast`, route-change scroll restoration, route transition (respecting `prefers-reduced-motion`)
-- [ ] **Core services**: `StorageService` (namespaced, versioned, guarded JSON parse), `LoggerService`, `GlobalErrorHandler`, `NetworkStatusService` (online/offline stream)
-- [ ] **Config**: `APP_CONFIG` injection token (currency, locale, storage namespace, feature flags)
-- [ ] Shared primitives: `PriceComponent`/`MoneyPipe`, `EmptyStateComponent`, `SkeletonCardComponent`, `QuantityStepperComponent`
-- [ ] Not-found page
+- [x] **Design tokens** (`styles/abstracts/_tokens.scss` → CSS custom properties in `base/_root.scss`): colour palette (brand, surface, text, feedback), 4-pt spacing, radius, elevation, z-index, motion, type scale, layout sizes
+- [x] **Breakpoints and mixins**: `sm 576`, `md 768`, `lg 992`, `xl 1200` through `respond-to()` (`min-width` only), plus `focus-ring`, `touch-target`, `visually-hidden`, `container`, `scroll-x`, `line-clamp`, `motion-safe`
+- [x] **PrimeNG theme**: Lara Light Indigo is re-branded by `scripts/generate-primeng-theme.mjs` (`npm run theme:build`), which outputs the committed `styles/themes/primeng-ember-theme.css`. CI fails if it is stale (`theme:check`). Small overrides live in `themes/_primeng-overrides.scss`
+- [x] Self-hosted **Plus Jakarta Sans** variable font (latin `woff2`, 27 KB, OFL), preloaded with `font-display: swap`
+- [x] **App shell** (`core/layout`):
+  - Mobile/tablet: sticky top bar (logo + name) + **bottom navigation** (Home · Menu · Cart with badge) + safe-area insets
+  - Desktop (`lg+`): top navigation with an emphasised Cart button, centred max-width container
+  - Skip link, focus moved to `<main>` after each navigation, offline banner, global `p-toast`, scroll restoration, page entrance animation (reduced-motion aware)
+  - ~~Restaurant ETA in the mobile top bar~~ → moved to Phase 3 (needs restaurant data). ~~Cart drawer on `lg+`~~ → decided in Phase 5 (the desktop Cart button currently links to `/cart`)
+- [x] **Core services**: `StorageService` (namespaced/versioned keys, type-guarded reads, memory fallback, cross-tab `externalChanges`), `LoggerService`, `NotificationService`, `NetworkStatusService`, `AppTitleStrategy`, `GlobalErrorHandler` (throttled toasts, stale-chunk detection)
+- [x] **Config**: `APP_CONFIG` token (app name, locale, currency, storage namespace/version, limits), fed into Angular's `LOCALE_ID` / `DEFAULT_CURRENCY_CODE`. `provideCore()` registers infrastructure providers
+- [x] Shared primitives: `MoneyPipe` (minor units → localised currency), `EmptyStateComponent`, `SkeletonCardComponent`, `QuantityStepperComponent`
+- [x] Not-found page (lazy-loaded `features/not-found`)
+- [x] Wire the shell's cart badge to `CartStore` (done in Phase 2 via the `CART_ITEM_COUNT` token, so `core/` never imports `domain/`)
 
-**Exit criteria:** Shell renders correctly at 360, 390, 768, 1024 and 1440 px. Keyboard navigation works across the nav.
-Lighthouse Accessibility ≥ 95 on the empty shell. Unit tests cover the core services.
+**Exit criteria:** ✅ Shell verified at 360, 390, 768, 1024 and 1440 px with no horizontal overflow and no console errors.
+✅ Lighthouse (mobile): **Accessibility 100**, Best Practices 100, CLS 0. ✅ 49 unit tests, 91.7 % statement coverage.
+Performance is 66 locally because `http-server` serves uncompressed files; it is re-measured on the compressed Netlify deploy in Phase 9.
 
 ---
 
-### Phase 2 — Domain Layer: Models, Data, State, Pricing ☐
+### Phase 2 — Domain Layer: Models, Data, State, Pricing ☑
 
 **Goal:** All business logic is implemented and unit-tested **before** UI depends on it.
 
-- [ ] **Models** (`domain/models`): `Restaurant`, `Category`, `MenuItem`, `CartLine`, `CartSummary`, `FulfilmentType` (`'delivery' | 'pickup'`), `CustomerDetails`, `DeliveryAddress`, `Order`, `OrderStatus`, `Money` (minor units)
-- [ ] **Mock JSON** (`assets/data`): 1 restaurant, 6–8 categories, 30–40 menu items with optimised, licensed images (WebP, ≤ 60 KB each, fixed aspect ratio)
-- [ ] **`MenuRepository`**: loads JSON through `HttpClient`, with `shareReplay` caching and typed runtime validation. It sits behind an abstract class so a real API can replace it later (DIP)
-- [ ] **`MenuStore`**: categories, items, `selectItemsByCategory`, `selectItemBySlug`, `search(term)` (case- and diacritic-insensitive, name + description + tags)
-- [ ] **`CartStore`**: `add`, `remove`, `increment`, `decrement`, `setQuantity` (bounded 1–99), `clear`; persisted to LocalStorage; **cross-tab sync** through the `storage` event; stale/unknown item IDs pruned on load
-- [ ] **`PricingService`** (pure functions): subtotal, delivery fee (delivery only, optional free-delivery threshold), tax, total, minimum-order check. **Prices are always taken from the catalogue, never from storage.**
-- [ ] **`OrderService` / `OrderStore`**: `placeOrder(draft)` validates, simulates latency (~800 ms), generates a human-friendly ID (e.g. `ORD-7K3F9Q`), snapshots lines and prices, persists the order, and clears the cart
-- [ ] Unit tests: **≥ 90 % coverage on `domain/`**, including edge cases (qty bounds, empty cart, corrupted storage, removed items, rounding)
+- [x] **Models** (`domain/models`): `Restaurant`, `Category`, `MenuItem`, `Catalog`, `CartLine`/`CartState`/`CartLineView`, `FulfilmentType`, `PaymentMethod`, `CustomerDetails`, `DeliveryAddress`, `Fulfilment`, `CheckoutDetails`, `Order`, `PriceBreakdown`, `MinorUnits`/`BasisPoints`
+- [x] **Mock JSON** (`assets/data`): 1 restaurant, 6 categories, 30 menu items (one sold out, to exercise that path)
+- [ ] **Images**: placeholder SVG illustrations per category (`assets/images/menu/*.svg`, 22 KB total) plus a brand hero. Real photography (licensed, WebP, ≤ 60 KB each) is **decision #7** (§8)
+- [x] **`MenuRepository`** (abstract, DIP) → `JsonMenuRepository`: loads the three files through `HttpClient`, validates every record with type guards, skips bad/orphaned/duplicate items with a warning, drops empty categories, sorts categories
+- [x] **`MenuStore`**: `status$` (`idle`/`loading`/`loaded`/`error`), `restaurant$`, `categories$`, `items$`, `itemsById$`, `popularItems$`, `selectItemBySlug`, `selectCategoryBySlug`; idempotent `load()` + `reload()`, started at app start-up by `provideDomain()`. Search is the pure `filterMenuItems()` (case- and accent-insensitive, all words across name, description, tags and category)
+- [x] **`CartStore`**: `add` (merges, refuses sold-out items), `setQuantity` (bounded 1–`maxItemQuantity`, 0 removes), `increment`, `decrement`, `setNote` (≤ 200 chars), `remove`, `setFulfilmentType`, `clear`; persists only `{itemId, quantity, note}`; **cross-tab sync** via the `storage` event; unknown/sold-out items pruned once the catalogue loads
+- [x] **Pricing** (pure functions, `domain/utils/pricing.ts`): subtotal, delivery fee (delivery only, free above a threshold), tax (basis points, rounded half-up), total, minimum-order gap, free-delivery gap. **Prices always come from the catalogue, never from storage.**
+- [x] **`OrderStore`**: `placeOrder(details)` sanitises input, validates business rules (`validateOrder` → typed `OrderPlacementError`), simulates ~800 ms latency, generates an unbiased ID such as `ORD-7K3F9Q` (rejection sampling, bounded retries on collision), snapshots lines and prices, keeps the 10 most recent orders and clears the cart. Rejects a second submit while one is in flight
+- [x] Also: `getOpenStatus()` (opening hours, including past-midnight and split shifts), `CLOCK` and `RANDOM_SOURCE` tokens for deterministic tests, `CART_ITEM_COUNT` token feeding the nav badge
+- [x] Unit tests: edge cases covered (quantity bounds, empty cart, tampered storage, removed items, rounding, ID collisions)
 
-**Exit criteria:** Domain specs are green, and no UI code exists in `domain/`. The public APIs have TSDoc comments.
+**Exit criteria:** ✅ 136 specs green. ✅ Coverage 96.2 % statements / 95.3 % branches overall; every `domain/` file ≥ 90 % (enforced per file in Karma).
+✅ No UI code in `domain/` (ESLint). ✅ TSDoc on public APIs. ✅ Production build loads all three data files with no console errors.
 
 ---
 
@@ -417,14 +427,15 @@ completes a full order in **airplane mode** after the first visit. The update to
 These were open decisions. They now have **dummy values** so work can continue. Each one is a single
 config/data change (`APP_CONFIG` or `assets/data/restaurant.json`) and can be revised at any time.
 
-| #   | Decision                 | Placeholder value                                                                                                          | Where it lives                            |
-| --- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 1   | Restaurant brand         | **Ember & Thyme**, a fictional wood-fired kitchen (pizza, burgers, bowls, sides, desserts, drinks). Brand colour `#e8590c` | `restaurant.json`, manifest, `index.html` |
-| 2   | Currency & locale        | **USD**, `en-US`                                                                                                           | `APP_CONFIG`                              |
-| 3   | Tax & fees               | Tax **8 %** · delivery fee **$2.99** · free delivery from **$35.00** · minimum order **$10.00** · pickup fee $0            | `restaurant.json` (minor units)           |
-| 4   | Hosting                  | **Netlify** (ADR-0004)                                                                                                     | `netlify.toml` (Phase 10)                 |
-| 5   | Item detail presentation | Full page on mobile/tablet, centred panel layout on `lg+` (same route `/menu/:itemSlug`)                                   | `features/menu`                           |
-| 6   | Restaurant timings       | Prep 15–20 min (pickup), delivery 30–40 min; open daily 11:00–22:00                                                        | `restaurant.json`                         |
+| #   | Decision                 | Placeholder value                                                                                                           | Where it lives                            |
+| --- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 1   | Restaurant brand         | **Ember & Thyme**, a fictional wood-fired kitchen (pizza, burgers, bowls, sides, desserts, drinks). Brand colour `#c2410c`  | `restaurant.json`, manifest, `index.html` |
+| 2   | Currency & locale        | **USD**, `en-US`                                                                                                            | `APP_CONFIG`                              |
+| 3   | Tax & fees               | Tax **8 %** · delivery fee **$2.99** · free delivery from **$35.00** · minimum order **$10.00** · pickup fee $0             | `restaurant.json` (minor units)           |
+| 4   | Hosting                  | **Netlify** (ADR-0004)                                                                                                      | `netlify.toml` (Phase 10)                 |
+| 5   | Item detail presentation | Full page on mobile/tablet, centred panel layout on `lg+` (same route `/menu/:itemSlug`)                                    | `features/menu`                           |
+| 6   | Restaurant timings       | Prep 15–20 min (pickup), delivery 30–40 min; open daily 11:00–22:00                                                         | `restaurant.json`                         |
+| 7   | Food imagery             | Hand-drawn **SVG placeholders**, one per category + a brand hero. Swap for licensed photos (WebP, ≤ 60 KB, 4:3) when chosen | `assets/images`, `menu-items.json`        |
 
 ## 9. Stretch Goals (only after M5)
 

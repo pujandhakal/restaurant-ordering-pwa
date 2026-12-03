@@ -1,0 +1,32 @@
+@use 'abstracts' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.shell__main {
+  flex: 1;
+  // Keep content clear of the fixed bottom navigation (0 on large screens).
+  padding-bottom: var(--app-bottom-offset);
+
+  &:focus {
+    outline: none;
+  }
+
+  // Gentle entrance for each routed page.
+  @include motion-safe {
+    > :not(router-outlet) {
+      animation: shell-page-in var(--duration-slow) var(--ease-standard);
+    }
+  }
+}
+
+@keyframes shell-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

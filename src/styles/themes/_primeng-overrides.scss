@@ -1,0 +1,34 @@
+// Scoped adjustments on top of the generated PrimeNG theme (primeng-ember-theme.css).
+// Keep this file small; colours come from the generator, not from here.
+
+:root {
+  --border-radius: var(--radius-md);
+  --focus-ring: 0 0 0 0.2rem var(--color-primary-muted);
+}
+
+.p-component {
+  font-size: var(--font-size-base);
+}
+
+// Buttons: comfortable touch targets and app-like rounding.
+.p-button {
+  min-height: var(--touch-target);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+// Toasts: full-width (inset) on small screens and clear of the safe area.
+.p-toast.p-toast-top-center {
+  top: calc(var(--space-3) + var(--safe-area-top));
+}
+
+.p-toast .p-toast-message {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+// `pButton` is also applied to <a> elements (router links); drop the default link underline.
+a.p-button,
+a.p-button:hover {
+  text-decoration: none;
+}

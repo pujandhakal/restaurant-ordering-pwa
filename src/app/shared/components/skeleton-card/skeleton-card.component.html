@@ -1,0 +1,14 @@
+<div class="skeleton" [class.skeleton--card]="variant === 'card'" aria-hidden="true">
+  <p-skeleton
+    class="skeleton__media"
+    [width]="mediaWidth"
+    [height]="mediaHeight"
+    borderRadius="12px"
+  ></p-skeleton>
+  <div class="skeleton__body">
+    <p-skeleton width="70%" height="1.1rem"></p-skeleton>
+    <p-skeleton width="95%" height="0.8rem"></p-skeleton>
+    <p-skeleton width="45%" height="0.8rem"></p-skeleton>
+    <p-skeleton width="30%" height="1.1rem"></p-skeleton>
+  </div>
+</div>

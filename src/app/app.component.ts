@@ -1,16 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ShellComponent } from '@core/layout/shell/shell.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  template: `
-    <main id="main-content">
-      <router-outlet></router-outlet>
-    </main>
-  `,
-  styleUrls: ['./app.component.scss'],
+  imports: [ShellComponent],
+  template: '<app-shell></app-shell>',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {}
