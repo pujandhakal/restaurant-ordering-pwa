@@ -1,0 +1,22 @@
+// Global stylesheet entry point.
+// PrimeNG theme, core and icon CSS are loaded first through angular.json `styles`.
+// Design tokens, base and theme partials under src/styles/ are added in Phase 1 (docs/ROADMAP.md).
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}

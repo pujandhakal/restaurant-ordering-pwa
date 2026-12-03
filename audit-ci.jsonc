@@ -1,0 +1,35 @@
+{
+  // Supply-chain gate for production dependencies (engineering_requirement §11).
+  // Any NEW high or critical advisory fails CI.
+  //
+  // The allowlist holds ONLY advisories in @angular/* that have no fix inside Angular 15.x,
+  // the newest major the assessment allows. Each one was reviewed and judged not exploitable
+  // in this app. See docs/adr/0002-angular-15-standalone.md, "Accepted security risk".
+  "$schema": "https://github.com/IBM/audit-ci/raw/main/docs/schema.json",
+  "high": true,
+  "skip-dev": true,
+  "report-type": "summary",
+  "allowlist": [
+    // SSR / hydration / HttpTransferCache (the app is client-side only, with no SSR):
+    "GHSA-39pv-4j6c-2g6v",
+    "GHSA-jhpw-976m-542j",
+    "GHSA-q6f4-qqrg-jv6x",
+    "GHSA-rgjc-h3x7-9mwg",
+    "GHSA-62vg-58rm-qff7",
+    "GHSA-ff3f-86qr-9cv3",
+    // XSRF token leakage (no backend, no cookies, no XSRF tokens):
+    "GHSA-58c5-g7wp-6w37",
+    // i18n XSS (no @angular/localize / untrusted translations):
+    "GHSA-jj27-h5hq-8x99",
+    "GHSA-prjf-86w9-mfqv",
+    // Template / SVG / MathML sanitisation bypasses. These need attacker-controlled data bound to
+    // sensitive attributes. All data is static and same-origin, and the CSP `script-src 'self'` blocks inline script:
+    "GHSA-jrmj-c5cx-3cw6",
+    "GHSA-v4hv-rgfq-gp49",
+    // DoS through attacker-controlled formatDate / digitsInfo patterns (we only use fixed format strings):
+    "GHSA-48r7-hpm6-gfxm",
+    "GHSA-p3vc-36g9-x9gr",
+    // Service worker credential/header handling (no credentialed or cross-origin requests; connect-src 'self'):
+    "GHSA-qxh6-94w6-9r5p",
+  ],
+}

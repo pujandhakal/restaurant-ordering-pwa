@@ -1,0 +1,172 @@
+{
+  "root": true,
+  "ignorePatterns": ["projects/**/*", "dist/**/*", "coverage/**/*", ".angular/**/*"],
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/recommended",
+        "plugin:@angular-eslint/recommended",
+        "plugin:@angular-eslint/template/process-inline-templates",
+        "prettier"
+      ],
+      "rules": {
+        "@angular-eslint/directive-selector": [
+          "error",
+          { "type": "attribute", "prefix": "app", "style": "camelCase" }
+        ],
+        "@angular-eslint/component-selector": [
+          "error",
+          { "type": "element", "prefix": "app", "style": "kebab-case" }
+        ],
+        "@angular-eslint/prefer-on-push-component-change-detection": "error",
+        "@angular-eslint/no-host-metadata-property": "error",
+        "@angular-eslint/use-lifecycle-interface": "error",
+        "@typescript-eslint/no-explicit-any": "error",
+        "@typescript-eslint/no-non-null-assertion": "error",
+        "@typescript-eslint/explicit-function-return-type": [
+          "error",
+          {
+            "allowExpressions": true,
+            "allowTypedFunctionExpressions": true,
+            "allowHigherOrderFunctions": true
+          }
+        ],
+        "@typescript-eslint/member-ordering": "error",
+        "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+        "@typescript-eslint/consistent-type-definitions": ["error", "interface"],
+        "no-console": "error",
+        "eqeqeq": ["error", "always"],
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "TSEnumDeclaration",
+            "message": "Use a string-literal union with an `as const` object instead of `enum` (engineering_requirement §5)."
+          }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../../../*"],
+                "message": "Use a path alias (@core, @domain, @shared, @features, @env) instead of deep relative imports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/core/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../../../*"],
+                "message": "Use a path alias instead of deep relative imports."
+              },
+              {
+                "group": ["@features/*"],
+                "message": "core/ must not depend on features/ (engineering_requirement §3.2)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/domain/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [{ "name": "primeng", "message": "domain/ must not contain UI code." }],
+            "patterns": [
+              {
+                "group": ["../../../*"],
+                "message": "Use a path alias instead of deep relative imports."
+              },
+              {
+                "group": ["@features/*", "@shared/*"],
+                "message": "domain/ may only depend on core/ (engineering_requirement §3.2)."
+              },
+              { "group": ["primeng/*"], "message": "domain/ must not contain UI code." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/shared/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../../../*"],
+                "message": "Use a path alias instead of deep relative imports."
+              },
+              {
+                "group": ["@core/*", "@features/*", "@domain/state/*", "@domain/repositories/*"],
+                "message": "shared/ is stateless: only types from @domain/models are allowed (engineering_requirement §3.2)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/features/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../../../*"],
+                "message": "Use a path alias instead of deep relative imports."
+              },
+              {
+                "group": ["@features/*"],
+                "message": "Features must not import other features. Move shared code to domain/ or shared/ (engineering_requirement §3.2)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["*.spec.ts"],
+      "rules": {
+        "@typescript-eslint/explicit-function-return-type": "off"
+      }
+    },
+    {
+      "files": ["*.html"],
+      "extends": ["plugin:@angular-eslint/template/recommended", "prettier"],
+      "rules": {
+        "@angular-eslint/template/accessibility-alt-text": "error",
+        "@angular-eslint/template/accessibility-elements-content": "error",
+        "@angular-eslint/template/accessibility-interactive-supports-focus": "error",
+        "@angular-eslint/template/accessibility-label-has-associated-control": "error",
+        "@angular-eslint/template/accessibility-role-has-required-aria": "error",
+        "@angular-eslint/template/accessibility-table-scope": "error",
+        "@angular-eslint/template/accessibility-valid-aria": "error",
+        "@angular-eslint/template/click-events-have-key-events": "error",
+        "@angular-eslint/template/mouse-events-have-key-events": "error",
+        "@angular-eslint/template/no-autofocus": "error",
+        "@angular-eslint/template/no-positive-tabindex": "error",
+        "@angular-eslint/template/no-distracting-elements": "error",
+        "@angular-eslint/template/button-has-type": "error",
+        "@angular-eslint/template/use-track-by-function": "error",
+        "@angular-eslint/template/no-any": "error",
+        "@angular-eslint/template/no-call-expression": "error"
+      }
+    }
+  ]
+}

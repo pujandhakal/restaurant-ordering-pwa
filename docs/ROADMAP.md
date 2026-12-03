@@ -1,0 +1,442 @@
+# Restaurant Online Ordering PWA — Delivery Roadmap
+
+> **Source of truth:** `Software Engineer – Technical Assessment & Project Requirements.pdf` > **Engineering rules:** [`docs/engineering_requirement.md`](./engineering_requirement.md) — every phase below is subject to it.
+> **Status legend:** ☐ not started · ◐ in progress · ☑ done
+
+---
+
+## Phases at a Glance
+
+| Phase  | Name                                       | Brief § | Journey steps | Key deliverable                                         | Status |
+| ------ | ------------------------------------------ | ------- | ------------- | ------------------------------------------------------- | ------ |
+| **0**  | Environment, Repository & Tooling          | 1, 6    | —             | Angular 15 + PrimeNG + PWA workspace, lint/test/CI      | ◐      |
+| **1**  | Foundation: Design System & App Shell      | 1, 3    | 1             | Tokens, PrimeNG theme, mobile shell + bottom nav        | ☐      |
+| **2**  | Domain Layer: Models, Data, State, Pricing | 2C, 5   | (all)         | Mock JSON, repositories, Menu/Cart/Order stores, tests  | ☐      |
+| **3**  | Home Page                                  | 2A      | 1–3           | Hero, restaurant info, categories, popular items        | ☐      |
+| **4**  | Menu & Item Detail                         | 2B      | 3–7           | Category tabs, search, item cards, detail page          | ☐      |
+| **5**  | Shopping Cart                              | 2C      | 8–9           | Quantity control, order summary, persisted cart         | ☐      |
+| **6**  | Checkout                                   | 2D      | 10–14         | Customer form, Delivery/Pickup, review, place order     | ☐      |
+| **7**  | Order Confirmation                         | 5       | 15            | Confirmation page with order number & summary           | ☐      |
+| **8**  | PWA Hardening                              | 4       | 1             | Installable, offline ordering, update & install prompts | ☐      |
+| **9**  | Quality Gate                               | 3, 5    | 1–15          | Responsive/a11y/perf/security audits, Playwright e2e    | ☐      |
+| **10** | Deployment & Submission                    | 6, 7, 8 | —             | Live URL, public repo, README, submission               | ☐      |
+
+Details for each phase (tasks, exit criteria) are in [§5 Phased Plan](#5-phased-plan).
+
+---
+
+## 1. Overview
+
+### 1.1 Objective
+
+Build a modern, **mobile-first** Restaurant Online Ordering **Progressive Web Application** in **Angular 15** with
+**PrimeNG**, where a customer can browse a restaurant menu, explore food items, manage a cart and complete checkout,
+ending with an order confirmation. The app must feel like a native food-ordering mobile app, not a desktop website.
+
+### 1.2 Evaluation priorities (from the brief, in order of weight)
+
+1. **Quality of the mobile experience.** Mobile responsiveness is stated as "one of the most important evaluation criteria".
+2. **Code structure.** Clean Angular architecture and reusable components.
+3. **Working functionality.** The full 15-step user journey works end to end.
+4. PWA capabilities, performance, UI/UX polish.
+
+### 1.3 In scope
+
+| Area               | Scope                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| Home page          | Hero, restaurant info (hours, ETA, delivery fee), featured categories, popular items, CTA |
+| Menu page          | Category navigation, debounced search, item cards, item detail view                       |
+| Shopping cart      | Add, remove, increase/decrease quantity, persisted cart, order summary                    |
+| Checkout           | Customer info, Delivery / Pickup, address (conditional), order review, place order        |
+| Order confirmation | Order number, ETA, summary, fulfilment details, start-new-order                           |
+| PWA                | Installable, offline-capable app shell + menu, update prompt, install prompt              |
+| Persistence        | Mock JSON (`assets/data`), Angular services, LocalStorage                                 |
+| Delivery           | Public GitHub repository, public live URL, CI pipeline                                    |
+
+### 1.4 Out of scope (explicit non-goals)
+
+- Real backend, authentication, or user accounts. The brief says it must work **without** a backend.
+- **Real payment processing.** We will **never** collect card numbers. Payment options are "Cash on Delivery" or "Pay at Pickup" only.
+- Admin or restaurant-side dashboards, real-time order tracking, push notifications.
+- Multi-restaurant marketplace. This is a single restaurant.
+
+---
+
+## 2. Technology Decisions
+
+| Concern          | Decision                                                   | Version (pinned)   | Rationale                                                                                                                    |
+| ---------------- | ---------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Framework        | Angular                                                    | `15.2.x`           | Newest version allowed by the brief (13–15). Standalone APIs, typed forms, functional guards, `NgOptimizedImage` all stable. |
+| UI library       | PrimeNG + PrimeIcons                                       | `15.4.x` / `6.0.x` | Preferred by the brief. Major version matches Angular 15.                                                                    |
+| Layout utilities | Custom SCSS mixins + CSS Grid/Flexbox (no PrimeFlex)       | n/a                | PrimeFlex 3 is 360 KB minified and would break the initial bundle budget; the few utilities needed are written in SCSS.      |
+| Language         | TypeScript (strict)                                        | `~4.9.5`           | Angular 15 supports TS `>=4.8 <5.0`.                                                                                         |
+| Reactive         | RxJS                                                       | `~7.8`             | Angular 15 has no Signals, so state is RxJS-based.                                                                           |
+| State management | Lightweight RxJS stores (`BehaviorSubject` + selectors)    | n/a                | Domain is small (menu, cart, order). NgRx would add boilerplate the brief doesn't call for. See ADR-0003.                    |
+| Styling          | SCSS, design tokens as CSS custom properties               | n/a                | Mobile-first `min-width` media queries, themable PrimeNG.                                                                    |
+| PWA              | `@angular/pwa` / `@angular/service-worker`                 | `15.2.x`           | First-party, config-driven caching (`ngsw-config.json`).                                                                     |
+| Unit tests       | Jasmine + Karma (ChromeHeadless in CI)                     | Angular 15 default | Works with Angular 15 out of the box, with no extra config.                                                                  |
+| E2E tests        | Playwright                                                 | latest 1.x         | Mobile device emulation (iPhone/Pixel), runs in CI, covers the 15-step journey.                                              |
+| Lint / format    | `@angular-eslint` 15, ESLint 8, Prettier 3                 | pinned             | Enforces the rules in the engineering doc.                                                                                   |
+| Git hooks        | Husky + lint-staged + commitlint                           | latest             | Conventional Commits, pre-commit lint/format.                                                                                |
+| Runtime (dev/CI) | **Node.js 18 LTS** (`18.20.x`)                             | `.nvmrc`           | Angular 15 supports Node `^14.20 \|\| ^16.13 \|\| ^18.10`. **Node 24 (installed locally) is NOT supported.**                 |
+| Hosting          | Netlify (primary) — Vercel / Firebase Hosting as fallbacks | n/a                | Free HTTPS, SPA rewrites, custom security headers, preview deploys per PR.                                                   |
+| CI               | GitHub Actions                                             | n/a                | Lint → unit test → build → e2e → deploy.                                                                                     |
+
+> ⚠️ **Lifecycle note:** Angular 15 reached end of long-term support in May 2024, and Node 18 reached end of life in April 2025.
+> The brief requires Angular ≤ 15, so we accept this. To limit the risk we keep dependencies few and run `audit-ci` in CI.
+> Unfixable Angular 15 advisories are allowlisted after review (ADR-0002), and any new high or critical advisory fails the build.
+> Node 18 is used only at **build time**. Neither runs in production, because the output is static files.
+
+---
+
+## 3. Architecture at a Glance
+
+### 3.1 Layered, feature-based structure
+
+```
+┌───────────────────────────────────────────────────────────────┐
+│ features/   home · menu · cart · checkout · order-confirmation │  ← smart pages, lazy-loaded per route
+├───────────────────────────────────────────────────────────────┤
+│ shared/     presentational components, pipes, directives,     │  ← reusable, stateless UI
+│             validators, generic utils                         │
+├───────────────────────────────────────────────────────────────┤
+│ domain/     models · repositories · state (stores) · pricing  │  ← business logic, framework-light
+├───────────────────────────────────────────────────────────────┤
+│ core/       config · storage · error handling · PWA · layout  │  ← app-wide singletons & infrastructure
+└───────────────────────────────────────────────────────────────┘
+Dependency direction: features → shared, domain, core │ domain → core │ shared → (nothing app-specific)
+Features NEVER import from other features.
+```
+
+The full folder tree and import rules are in [`engineering_requirement.md` §4](./engineering_requirement.md#4-folder-structure--module-boundaries).
+
+### 3.2 Routes
+
+| Path                           | Feature            | Guard               | Notes                                                                         |
+| ------------------------------ | ------------------ | ------------------- | ----------------------------------------------------------------------------- |
+| `/`                            | home               | none                | Landing page                                                                  |
+| `/menu`                        | menu               | none                | `?category=<slug>&q=<term>` are URL-synced (shareable, back-button safe)      |
+| `/menu/:itemSlug`              | menu (item detail) | resolver            | Deep-linkable; renders as a full page on mobile, dialog-like panel on desktop |
+| `/cart`                        | cart               | none                | Empty state when cart has no items                                            |
+| `/checkout`                    | checkout           | `cartNotEmptyGuard` | Redirects to `/cart` when the cart is empty                                   |
+| `/order-confirmation/:orderId` | order-confirmation | `orderExistsGuard`  | Reads the placed order from storage                                           |
+| `**`                           | not-found          | none                | 404 page with link home                                                       |
+
+### 3.3 Data flow
+
+```
+assets/data/*.json ──HttpClient──► MenuRepository ──► MenuStore ──async pipe──► Menu pages
+                                                                  │
+                         user action (add / +/-)                  ▼
+LocalStorage ◄──StorageService──► CartStore ◄────────────── Cart / Menu / Checkout pages
+                                     │  (lines = itemId + qty only; prices are always
+                                     │   re-derived from the catalogue → tamper-proof totals)
+                                     ▼
+                              PricingService (pure) ──► subtotal · delivery fee · tax · total
+                                     │
+Checkout form ──► OrderService.placeOrder() (simulated latency, generated order ID)
+                                     │
+                                     ▼
+                     OrderStore → LocalStorage → /order-confirmation/:orderId
+```
+
+### 3.4 Mock data contracts (draft — finalised in Phase 2)
+
+| File                          | Shape (summary)                                                                                                                               |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assets/data/restaurant.json` | name, tagline, address, phone, openingHours[], deliveryFeeMinor, minOrderMinor, taxRate, prepTimeMinutes, deliveryTimeMinutes, currency       |
+| `assets/data/categories.json` | `{ id, slug, name, icon, sortOrder }[]`                                                                                                       |
+| `assets/data/menu-items.json` | `{ id, slug, categoryId, name, description, priceMinor, image, tags: ('veg'\|'spicy'\|'popular'\|'new')[], isAvailable, prepTimeMinutes? }[]` |
+
+All money is stored as **integer minor units** (e.g. cents/paisa) to avoid floating-point errors. See engineering rule §5.
+
+---
+
+## 4. Requirement Traceability Matrix
+
+### 4.1 Brief sections → delivery
+
+| Brief § | Requirement                               | Delivered in                                   |
+| ------- | ----------------------------------------- | ---------------------------------------------- |
+| 1       | Angular 13–15, PrimeNG, PWA, mobile-first | Phase 0, 1, 8                                  |
+| 2A      | Home page                                 | Phase 3                                        |
+| 2B      | Menu page                                 | Phase 4                                        |
+| 2C      | Fully functional shopping cart            | Phase 2, 5                                     |
+| 2D      | Checkout page                             | Phase 6                                        |
+| 3       | Mobile-first, then tablet and desktop     | Phase 1 (system), all UI phases, Phase 9 audit |
+| 4       | Configured as a PWA                       | Phase 0 (`ng add`), Phase 8 hardening          |
+| 5       | 15-step journey, no backend               | Phases 2–7, verified in Phase 9 e2e            |
+| 6       | Public GitHub repository                  | Phase 0, 10                                    |
+| 7       | Public live URL                           | Phase 10                                       |
+| 8       | Submission (name, repo URL, live URL)     | Phase 10                                       |
+
+### 4.2 User journey (brief §5) → implementation → test
+
+| #   | Journey step                     | Route / component                                      | Automated e2e check (`e2e/specs/`)              |
+| --- | -------------------------------- | ------------------------------------------------------ | ----------------------------------------------- |
+| 1   | Opens the application            | App shell, service worker registration                 | `journey.spec.ts` — app loads                   |
+| 2   | Views restaurant home page       | `/` → `HomePageComponent`                              | hero + restaurant info visible                  |
+| 3   | Navigates to the menu            | Bottom nav / CTA → `/menu`                             | URL is `/menu`                                  |
+| 4   | Browses food categories          | `CategoryTabsComponent` (scroll-spy / filter)          | category selection filters list                 |
+| 5   | Searches for a food item         | `MenuSearchComponent` (debounced, `?q=`)               | results match term; empty state                 |
+| 6   | Views food item details          | `/menu/:itemSlug` → `MenuItemDetailPageComponent`      | name, price, description visible                |
+| 7   | Adds food items to the cart      | `AddToCartButton` → `CartStore.add()`                  | cart badge count increments                     |
+| 8   | Increases / decreases quantities | `QuantityStepperComponent` → `CartStore.setQty()`      | totals recalc; qty 0 removes line               |
+| 9   | Views cart and order summary     | `/cart` → `CartPageComponent`, `OrderSummaryComponent` | subtotal/fees/tax/total correct                 |
+| 10  | Proceeds to checkout             | `/checkout` (`cartNotEmptyGuard`)                      | guard blocks empty cart                         |
+| 11  | Enters customer & delivery info  | `CustomerDetailsFormComponent` (typed reactive form)   | validation messages shown                       |
+| 12  | Selects Delivery or Pickup       | `FulfilmentSelectorComponent`                          | address required only for Delivery; fee toggles |
+| 13  | Reviews final order amount       | `OrderReviewComponent`                                 | total matches cart + fee + tax                  |
+| 14  | Places the order                 | `OrderService.placeOrder()`                            | loading state, double-submit blocked            |
+| 15  | Receives order confirmation      | `/order-confirmation/:orderId`                         | order number shown, cart cleared                |
+
+---
+
+## 5. Phased Plan
+
+Each phase ends with a **merge to `main`**, a green CI run and (from Phase 3 onwards) a preview deploy.
+A phase is complete only when its **exit criteria** and the global **Definition of Done**
+([engineering doc §18](./engineering_requirement.md#18-definition-of-done)) are met.
+
+### Phase 0 — Environment, Repository & Tooling ◐
+
+**Goal:** A reproducible, enforced, CI-checked Angular 15 workspace.
+
+- [x] Install **Node 18.20.8** side by side with Node 24 using **fnm**, with `.nvmrc`, `engines` and `.npmrc` `engine-strict=true`
+- [x] `git init` (branch `main`); assessment PDF git-ignored
+- [ ] Create the **public** GitHub repository, push, and protect `main` (PR + green CI required)
+- [x] Scaffold into the existing folder: `npx @angular/cli@15 new restaurant-ordering-pwa --directory . --routing --style=scss --strict --skip-git --package-manager=npm`
+- [x] Convert to **standalone bootstrap** (`bootstrapApplication`, `provideRouter`, `provideHttpClient`, `provideAnimations`). Angular 15 has no `provideServiceWorker`, so `importProvidersFrom(ServiceWorkerModule.register(...))` is used. `AppModule` removed
+- [x] `ng add @angular/pwa@15` (manifest, placeholder icons, `ngsw-config.json` with offline `menu-data` and `fonts` groups)
+- [x] Install PrimeNG 15.4.1 and PrimeIcons 6.0.1 and register the theme and core CSS. **PrimeFlex dropped** (360 KB minified, which would break the initial budget); small custom SCSS mixins are used instead
+- [x] `ng add @angular-eslint/schematics@15` with rules from the engineering doc: layer boundaries through `no-restricted-imports`, OnPush, no `any`, no enums, a11y template rules, no template calls
+- [x] Prettier + `.editorconfig` + Husky (`pre-commit`: lint-staged; `commit-msg`: commitlint with project scopes)
+- [x] TS path aliases: `@core/*`, `@domain/*`, `@shared/*`, `@features/*`, `@env/*`; extra strictness (`noUnusedLocals/Parameters`, extended diagnostics as errors)
+- [x] Create `src/environments` (typed `Environment` model) and add `fileReplacements`
+- [x] Set Angular **budgets** (see engineering doc §10) and Karma **coverage thresholds** (global 80 %, `domain/` 90 %)
+- [x] GitHub Actions `ci.yml`: `npm ci` → format check → lint → test (headless + coverage) → build (prod) → `audit-ci`
+- [x] `audit-ci` gate with a reviewed allowlist of unfixable Angular 15 advisories (ADR-0002)
+- [x] `README.md` (setup, scripts, structure), `LICENSE` (MIT), PR template
+- [x] ADRs: 0001 record architecture decisions, 0002 Angular 15 + standalone (+ accepted security risk), 0003 RxJS stores over NgRx, 0004 Netlify hosting
+
+**Exit criteria:** `npm run lint`, `npm run test:ci`, `npm run build` and `npm run audit:ci` pass locally ✅ and in CI (pending the GitHub push).
+The app runs on `localhost:4200`, and the production build emits `ngsw-worker.js`/`ngsw.json`. Service worker registration is checked in the browser through `npm run serve:prod`.
+
+---
+
+### Phase 1 — Foundation: Design System & App Shell ☐
+
+**Goal:** A mobile-first visual language and the navigation frame every page lives in.
+
+- [ ] **Design tokens** (`styles/abstracts/_tokens.scss` → CSS custom properties): colour palette (brand, surface, text, success/warn/danger), spacing scale (4-pt), radius, elevation, z-index, motion durations, typography scale
+- [ ] **Breakpoints and mixins**: `sm 576`, `md 768`, `lg 992`, `xl 1200`, applied only as `min-width` (mobile-first)
+- [ ] **PrimeNG theme**: start from `lara-light`, map tokens onto PrimeNG CSS variables, and keep overrides in `styles/themes/`
+- [ ] Self-hosted font (e.g. Inter / Poppins `woff2`, `font-display: swap`) for offline use and CSP
+- [ ] **App shell** (`core/layout`):
+  - Mobile: compact top app bar (logo, location/ETA) + **bottom navigation** (Home · Menu · Cart with badge) + safe-area insets
+  - Tablet/desktop: top navigation bar, centred max-width content container, cart as sidebar/drawer on `lg+`
+  - Global `p-toast`, route-change scroll restoration, route transition (respecting `prefers-reduced-motion`)
+- [ ] **Core services**: `StorageService` (namespaced, versioned, guarded JSON parse), `LoggerService`, `GlobalErrorHandler`, `NetworkStatusService` (online/offline stream)
+- [ ] **Config**: `APP_CONFIG` injection token (currency, locale, storage namespace, feature flags)
+- [ ] Shared primitives: `PriceComponent`/`MoneyPipe`, `EmptyStateComponent`, `SkeletonCardComponent`, `QuantityStepperComponent`
+- [ ] Not-found page
+
+**Exit criteria:** Shell renders correctly at 360, 390, 768, 1024 and 1440 px. Keyboard navigation works across the nav.
+Lighthouse Accessibility ≥ 95 on the empty shell. Unit tests cover the core services.
+
+---
+
+### Phase 2 — Domain Layer: Models, Data, State, Pricing ☐
+
+**Goal:** All business logic is implemented and unit-tested **before** UI depends on it.
+
+- [ ] **Models** (`domain/models`): `Restaurant`, `Category`, `MenuItem`, `CartLine`, `CartSummary`, `FulfilmentType` (`'delivery' | 'pickup'`), `CustomerDetails`, `DeliveryAddress`, `Order`, `OrderStatus`, `Money` (minor units)
+- [ ] **Mock JSON** (`assets/data`): 1 restaurant, 6–8 categories, 30–40 menu items with optimised, licensed images (WebP, ≤ 60 KB each, fixed aspect ratio)
+- [ ] **`MenuRepository`**: loads JSON through `HttpClient`, with `shareReplay` caching and typed runtime validation. It sits behind an abstract class so a real API can replace it later (DIP)
+- [ ] **`MenuStore`**: categories, items, `selectItemsByCategory`, `selectItemBySlug`, `search(term)` (case- and diacritic-insensitive, name + description + tags)
+- [ ] **`CartStore`**: `add`, `remove`, `increment`, `decrement`, `setQuantity` (bounded 1–99), `clear`; persisted to LocalStorage; **cross-tab sync** through the `storage` event; stale/unknown item IDs pruned on load
+- [ ] **`PricingService`** (pure functions): subtotal, delivery fee (delivery only, optional free-delivery threshold), tax, total, minimum-order check. **Prices are always taken from the catalogue, never from storage.**
+- [ ] **`OrderService` / `OrderStore`**: `placeOrder(draft)` validates, simulates latency (~800 ms), generates a human-friendly ID (e.g. `ORD-7K3F9Q`), snapshots lines and prices, persists the order, and clears the cart
+- [ ] Unit tests: **≥ 90 % coverage on `domain/`**, including edge cases (qty bounds, empty cart, corrupted storage, removed items, rounding)
+
+**Exit criteria:** Domain specs are green, and no UI code exists in `domain/`. The public APIs have TSDoc comments.
+
+---
+
+### Phase 3 — Home Page (Brief §2A, journey steps 1–3) ☐
+
+- [ ] Hero: brand image (LCP-optimised with `NgOptimizedImage` `priority`), restaurant name and tagline, open/closed status, ETA, delivery fee
+- [ ] Primary CTA "Order now" → `/menu`; secondary "View cart" when the cart has items
+- [ ] Horizontal-scroll **category chips** → `/menu?category=<slug>`
+- [ ] **Popular items** carousel or rail with quick "Add" button
+- [ ] Info section: address, opening hours, contact (`tel:` link)
+- [ ] Loading skeletons and error state with retry
+
+**Exit criteria:** Mobile LCP < 2.5 s (Lighthouse mobile, simulated throttling), CLS < 0.1, no horizontal overflow at 320 px.
+
+---
+
+### Phase 4 — Menu & Item Detail (Brief §2B, journey steps 3–7) ☐
+
+- [ ] **Sticky category tabs** (scrollable on mobile). Selecting a tab filters or scrolls the list, and the active tab syncs to `?category`
+- [ ] **Search** with a 300 ms debounce, `distinctUntilChanged`, synced to `?q`, clear button, "no results" empty state, and results highlighting
+- [ ] **`MenuItemCardComponent`** (presentational): image, name, short description, price, diet/spice badges, unavailable state, add / stepper control
+- [ ] **Item detail** `/menu/:itemSlug`: large image, full description, tags, quantity stepper, optional special-instructions note, sticky "Add to cart — <total>" button
+- [ ] **Floating "View cart" bar** on mobile when the cart is not empty (count + subtotal)
+- [ ] Toast feedback on add; haptic-like micro-interaction (respecting reduced motion)
+- [ ] Virtual or `trackBy` rendering; images lazy-loaded with fixed dimensions
+
+**Exit criteria:** Journey steps 3–7 work by touch and by keyboard. Search, category and the back button behave predictably.
+
+---
+
+### Phase 5 — Shopping Cart (Brief §2C, journey steps 8–9) ☐
+
+- [ ] Cart lines: thumbnail, name, unit price, **quantity stepper**, line total, remove (with "Undo" toast)
+- [ ] **Order summary** component (reused in checkout): subtotal, delivery fee (estimated), tax, total
+- [ ] Minimum order warning, which disables checkout until it is met
+- [ ] Empty-cart state with CTA back to the menu
+- [ ] "Clear cart" with confirmation (PrimeNG `ConfirmDialog`, not a native `confirm()`)
+- [ ] Sticky "Proceed to checkout" footer on mobile; two-column layout (lines | summary) on `lg+`
+- [ ] Badge count in the navigation stays in sync everywhere
+
+**Exit criteria:** Totals are always consistent with `PricingService`. The cart survives reloads, offline use and multiple tabs.
+
+---
+
+### Phase 6 — Checkout (Brief §2D, journey steps 10–14) ☐
+
+- [ ] **Typed reactive form**, sectioned (single scrollable page on mobile, with a step indicator):
+  1. **Customer details:** full name, phone (pattern-validated), email (optional, validated)
+  2. **Fulfilment:** Delivery / Pickup segmented control (`p-selectButton`)
+  3. **Delivery address** (only when Delivery is chosen; validators added or removed dynamically): street, area/city, landmark, delivery instructions
+  4. **Pickup:** pickup location shown and time "ASAP" or a scheduled slot within opening hours
+  5. **Payment:** Cash on Delivery / Pay at Pickup (**no card data collected**)
+- [ ] **Order review:** line items, fees recalculated live when the fulfilment type changes, final total
+- [ ] Inline validation on blur and submit, scroll-to-first-error, accessible error messages (`aria-describedby`)
+- [ ] Correct mobile keyboards: `inputmode`, `autocomplete` (`name`, `tel`, `email`, `street-address`), `enterkeyhint`
+- [ ] "Place order": loading state, **double-submit protection**, error toast with retry
+- [ ] Checkout draft persisted (excluding nothing sensitive, since no payment data exists) so a reload doesn't lose input
+- [ ] `cartNotEmptyGuard`
+
+**Exit criteria:** Invalid forms cannot submit. Delivery/Pickup switching updates validation and totals correctly. Form a11y has been checked with a screen reader (NVDA / TalkBack).
+
+---
+
+### Phase 7 — Order Confirmation (journey step 15) ☐
+
+- [ ] Success illustration/animation, **order number**, estimated ready/delivery time
+- [ ] Order summary snapshot (prices as charged), customer and fulfilment details
+- [ ] "Back to home" / "Order again" actions; browser back does not resubmit
+- [ ] `orderExistsGuard` (invalid or unknown ID → not-found or home)
+- [ ] Optional: "Recent orders" list from LocalStorage
+
+**Exit criteria:** The confirmation survives a page reload. The cart is empty after the order. The journey's 15 steps pass manually on a real phone.
+
+---
+
+### Phase 8 — PWA Hardening (Brief §4) ☐
+
+- [ ] **Manifest:** name, short_name, description, `display: standalone`, `orientation: portrait`, theme/background colours, `start_url`, `scope`, `id`, full icon set (72–512 px) + **maskable** icons, screenshots (narrow and wide) for the rich install UI
+- [ ] **iOS:** `apple-touch-icon`, `apple-mobile-web-app-capable`, status-bar style, splash colour
+- [ ] **`ngsw-config.json`:**
+  - `app` asset group: prefetch (shell, JS, CSS, fonts)
+  - `assets` asset group: lazy + update (images)
+  - `menu-data` group for `/assets/data/**`: **prefetch**, so the menu works offline on the first revisit
+- [ ] **Update flow:** `SwUpdate.versionUpdates` → toast "New version available — Reload", plus `unrecoverable` state handling
+- [ ] **Install prompt:** capture `beforeinstallprompt` and show a custom, dismissible "Install app" action (and a hint for iOS Share → Add to Home Screen)
+- [ ] **Offline UX:** offline banner from `NetworkStatusService`; ordering still works offline (because the backend is mocked)
+- [ ] `<noscript>` fallback and a themed `index.html` loading state
+
+**Exit criteria:** Chrome DevTools → Application shows the app as installable with no manifest warnings. The app loads and
+completes a full order in **airplane mode** after the first visit. The update toast appears after a redeploy.
+
+---
+
+### Phase 9 — Quality Gate: Responsive, A11y, Performance, Security, E2E ☐
+
+- [ ] **Responsive matrix:** 320, 360, 390, 414 (phones) · 768, 820 (tablets) · 1024, 1280, 1440+ (desktop), portrait and landscape
+- [ ] **Real devices:** Android Chrome, iOS Safari (installed PWA mode as well)
+- [ ] **Accessibility (WCAG 2.1 AA):** axe scan has 0 serious issues; keyboard-only run of the full journey; focus management on route change; colour contrast; touch targets ≥ 44 px
+- [ ] **Performance:** Lighthouse mobile — Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90; bundle within budgets; `source-map-explorer` review
+- [ ] **Security:** CSP and security headers verified (securityheaders.com grade A); `npm audit --omit=dev` shows no high or critical issues; no `bypassSecurityTrust*`; LocalStorage tamper tests
+- [ ] **Playwright e2e:** full 15-step journey on _Pixel 7_ and _iPhone 14_ emulation + desktop Chrome; empty-cart guard; delivery vs pickup totals; offline reload
+- [ ] Cross-browser smoke test: Chrome, Edge, Firefox, Safari
+- [ ] Bug bash, then fix all P0/P1 issues
+
+**Exit criteria:** All of the above pass in CI or are documented in `docs/QA_REPORT.md`.
+
+---
+
+### Phase 10 — Deployment & Submission (Brief §6–8) ☐
+
+- [ ] Netlify site connected to GitHub: production deploy from `main`, **preview deploys on PRs**
+- [ ] `netlify.toml`: SPA fallback (`/* /index.html 200`), long-cache headers for hashed assets, `no-cache` for `index.html`, `ngsw.json` and `ngsw-worker.js`, and security headers (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'`)
+- [ ] CI: add the e2e job against the production build and gate deploys on green CI
+- [ ] Final **README**: live URL, screenshots/GIF (mobile and desktop), features, architecture diagram, tech decisions, run/test/build instructions, folder structure, trade-offs and future work
+- [ ] Repository hygiene: description, topics, license, no secrets, clean history with Conventional Commits, tagged `v1.0.0` release
+- [ ] Verify the live URL in an incognito window on mobile data: install the PWA and place an order
+- [ ] **Submission:** full name · GitHub public repository URL · live application URL
+
+**Exit criteria:** Both URLs are publicly reachable without login. A fresh clone runs with `npm ci && npm start` on Node 18.
+
+---
+
+## 6. Milestones & Indicative Timeline
+
+| Milestone | Phases | Outcome                                             | Est. effort            |
+| --------- | ------ | --------------------------------------------------- | ---------------------- |
+| M1        | 0–1    | Tooling + design system + app shell                 | 1.5 days               |
+| M2        | 2      | Tested domain layer (data, cart, pricing, orders)   | 1 day                  |
+| M3        | 3–5    | Home, Menu, Item detail, Cart                       | 2.5 days               |
+| M4        | 6–7    | Checkout + Confirmation, so the journey is complete | 1.5 days               |
+| M5        | 8–9    | PWA hardening + quality gate                        | 1.5 days               |
+| M6        | 10     | Live deploy + submission                            | 0.5 day                |
+| **Total** |        |                                                     | **≈ 8.5 working days** |
+
+---
+
+## 7. Risks & Mitigations
+
+| Risk                                                             | Impact              | Mitigation                                                                                                                  |
+| ---------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Node 24 installed, but Angular 15 requires Node ≤ 18             | High                | `nvm-windows`/Volta with Node 18.20.x; `.nvmrc` + `engines` + CI pinned to Node 18                                          |
+| Angular 15 / Node 18 are past end of life                        | Medium              | Static output only, few dependencies, `npm audit` in CI, documented in README & ADR-0002                                    |
+| PrimeNG bundle bloat                                             | Medium              | Import only the per-component modules used; budgets in CI; prefer native elements for simple UI                             |
+| PrimeNG looks "desktop/enterprise" by default                    | High (UX is graded) | Token-driven theme overrides, custom mobile components where PrimeNG doesn't fit (bottom nav, sticky bars)                  |
+| iOS PWA limitations (no `beforeinstallprompt`, storage eviction) | Medium              | iOS install hint; graceful storage fallback; tested on a real iPhone                                                        |
+| LocalStorage unavailable, full or tampered with                  | Medium              | Guarded `StorageService` (try/catch, schema validation, versioned keys, in-memory fallback); prices never read from storage |
+| Service worker serving stale builds                              | Medium              | `no-cache` headers on `ngsw.json`/`index.html`; update toast; versioned deploys                                             |
+| Image licensing for food photos                                  | Low                 | Use only royalty-free (e.g. Unsplash licence) or self-made images; credits in README                                        |
+| Scope creep (item customisation, accounts, tracking)             | Medium              | Listed as stretch goals; only built after M5 is green                                                                       |
+
+---
+
+## 8. Decisions (placeholder values, easy to change)
+
+These were open decisions. They now have **dummy values** so work can continue. Each one is a single
+config/data change (`APP_CONFIG` or `assets/data/restaurant.json`) and can be revised at any time.
+
+| #   | Decision                 | Placeholder value                                                                                                          | Where it lives                            |
+| --- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 1   | Restaurant brand         | **Ember & Thyme**, a fictional wood-fired kitchen (pizza, burgers, bowls, sides, desserts, drinks). Brand colour `#e8590c` | `restaurant.json`, manifest, `index.html` |
+| 2   | Currency & locale        | **USD**, `en-US`                                                                                                           | `APP_CONFIG`                              |
+| 3   | Tax & fees               | Tax **8 %** · delivery fee **$2.99** · free delivery from **$35.00** · minimum order **$10.00** · pickup fee $0            | `restaurant.json` (minor units)           |
+| 4   | Hosting                  | **Netlify** (ADR-0004)                                                                                                     | `netlify.toml` (Phase 10)                 |
+| 5   | Item detail presentation | Full page on mobile/tablet, centred panel layout on `lg+` (same route `/menu/:itemSlug`)                                   | `features/menu`                           |
+| 6   | Restaurant timings       | Prep 15–20 min (pickup), delivery 30–40 min; open daily 11:00–22:00                                                        | `restaurant.json`                         |
+
+## 9. Stretch Goals (only after M5)
+
+- Item customisation (size and add-ons), where the cart line key = `itemId + optionsHash`
+- Dark mode (tokens already support it)
+- Recent orders / re-order
+- i18n (`@angular/localize`)
+- Favourite items
+- Web Share API for menu items
+
+## 10. Submission Checklist
+
+- [ ] Full name
+- [ ] GitHub public repository URL (README complete, CI badge green)
+- [ ] Live application URL (HTTPS, installable PWA, full journey works)
