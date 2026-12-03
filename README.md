@@ -74,6 +74,7 @@ See [`docs/engineering_requirement.md`](docs/engineering_requirement.md) for the
 - [Roadmap](docs/ROADMAP.md): phases, requirement traceability, risks
 - [Engineering requirements](docs/engineering_requirement.md): architecture, coding, security and testing standards
 - [Architecture Decision Records](docs/adr/README.md)
+- [Image credits](docs/IMAGE_CREDITS.md): source, author and licence of every food photo
 
 ## Contributing
 
@@ -82,4 +83,5 @@ which are enforced by commitlint. Pre-commit hooks run ESLint and Prettier on st
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code. Food photos are third-party works under their own licences (CC0 or CC BY); see
+[Image credits](docs/IMAGE_CREDITS.md).

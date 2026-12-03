@@ -7,7 +7,7 @@
     "description": "San Marzano tomato, fior di latte, fresh basil and extra-virgin olive oil.",
     "priceMinor": 1299,
     "image": {
-      "src": "assets/images/menu/pizza.svg",
+      "src": "assets/images/menu/margherita.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -24,7 +24,7 @@
     "description": "Cup-and-char pepperoni, mozzarella, hot honey and oregano.",
     "priceMinor": 1549,
     "image": {
-      "src": "assets/images/menu/pizza.svg",
+      "src": "assets/images/menu/ember-pepperoni.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -41,7 +41,7 @@
     "description": "Roasted mushrooms, garlic cream, taleggio and fresh thyme.",
     "priceMinor": 1599,
     "image": {
-      "src": "assets/images/menu/pizza.svg",
+      "src": "assets/images/menu/wild-mushroom-thyme.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -58,7 +58,7 @@
     "description": "Charred chicken, smoked scamorza, red onion and house BBQ sauce.",
     "priceMinor": 1649,
     "image": {
-      "src": "assets/images/menu/pizza.svg",
+      "src": "assets/images/menu/smoky-bbq-chicken.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -75,7 +75,7 @@
     "description": "Pesto base, courgette, artichoke, olives and rocket. Dairy-free cheese.",
     "priceMinor": 1499,
     "image": {
-      "src": "assets/images/menu/pizza.svg",
+      "src": "assets/images/menu/garden-verde.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -92,7 +92,7 @@
     "description": "Two smashed beef patties, American cheese, pickles and house sauce on brioche.",
     "priceMinor": 1249,
     "image": {
-      "src": "assets/images/menu/burgers.svg",
+      "src": "assets/images/menu/classic-smash-burger.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -109,7 +109,7 @@
     "description": "Buttermilk fried chicken, chilli mayo, slaw and jalapeños.",
     "priceMinor": 1299,
     "image": {
-      "src": "assets/images/menu/burgers.svg",
+      "src": "assets/images/menu/firecracker-chicken.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -126,7 +126,7 @@
     "description": "Black bean and beetroot patty, smoked cheddar, avocado and tomato.",
     "priceMinor": 1199,
     "image": {
-      "src": "assets/images/menu/burgers.svg",
+      "src": "assets/images/menu/ember-veggie-burger.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -143,7 +143,7 @@
     "description": "Flank steak, caramelised onions, horseradish cream on ciabatta.",
     "priceMinor": 1499,
     "image": {
-      "src": "assets/images/menu/burgers.svg",
+      "src": "assets/images/menu/steak-onion-sandwich.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -160,7 +160,7 @@
     "description": "Portobello, gruyère, truffle aioli and rocket on sourdough.",
     "priceMinor": 1349,
     "image": {
-      "src": "assets/images/menu/burgers.svg",
+      "src": "assets/images/menu/truffle-mushroom-melt.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -177,7 +177,7 @@
     "description": "Farro, roasted squash, kale, feta, pumpkin seeds and maple-tahini dressing.",
     "priceMinor": 1199,
     "image": {
-      "src": "assets/images/menu/bowls.svg",
+      "src": "assets/images/menu/harvest-grain-bowl.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -194,7 +194,7 @@
     "description": "Romaine, wood-fired chicken, parmesan, sourdough crumbs and anchovy dressing.",
     "priceMinor": 1299,
     "image": {
-      "src": "assets/images/menu/bowls.svg",
+      "src": "assets/images/menu/charred-chicken-caesar.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -211,7 +211,7 @@
     "description": "Crispy tofu, jasmine rice, pickled veg, edamame and gochujang glaze.",
     "priceMinor": 1149,
     "image": {
-      "src": "assets/images/menu/bowls.svg",
+      "src": "assets/images/menu/spicy-tofu-rice-bowl.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -228,7 +228,7 @@
     "description": "Falafel, hummus, tabbouleh, cucumber, olives and warm flatbread.",
     "priceMinor": 1199,
     "image": {
-      "src": "assets/images/menu/bowls.svg",
+      "src": "assets/images/menu/mediterranean-mezze-bowl.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -245,7 +245,7 @@
     "description": "Seared salmon, sushi rice, mango, avocado, radish and ponzu.",
     "priceMinor": 1399,
     "image": {
-      "src": "assets/images/menu/bowls.svg",
+      "src": "assets/images/menu/salmon-poke-bowl.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -262,7 +262,7 @@
     "description": "Skin-on fries tossed with rosemary salt. Served with garlic aioli.",
     "priceMinor": 549,
     "image": {
-      "src": "assets/images/menu/small-plates.svg",
+      "src": "assets/images/menu/rosemary-fries.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -279,7 +279,7 @@
     "description": "Sourdough, garlic-herb butter and melted mozzarella.",
     "priceMinor": 649,
     "image": {
-      "src": "assets/images/menu/small-plates.svg",
+      "src": "assets/images/menu/wood-fired-garlic-bread.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -296,7 +296,7 @@
     "description": "Six chicken wings, charred and glazed with chilli honey.",
     "priceMinor": 899,
     "image": {
-      "src": "assets/images/menu/small-plates.svg",
+      "src": "assets/images/menu/chilli-honey-wings.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -313,7 +313,7 @@
     "description": "Creamy burrata, heirloom tomatoes, basil oil and sea salt.",
     "priceMinor": 949,
     "image": {
-      "src": "assets/images/menu/small-plates.svg",
+      "src": "assets/images/menu/burrata-tomatoes.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -330,7 +330,7 @@
     "description": "Halloumi batons with za'atar, yoghurt and pomegranate.",
     "priceMinor": 799,
     "image": {
-      "src": "assets/images/menu/small-plates.svg",
+      "src": "assets/images/menu/crispy-halloumi-fries.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -347,7 +347,7 @@
     "description": "Espresso-soaked savoiardi, mascarpone cream and cocoa.",
     "priceMinor": 749,
     "image": {
-      "src": "assets/images/menu/desserts.svg",
+      "src": "assets/images/menu/classic-tiramisu.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -364,7 +364,7 @@
     "description": "Warm dark-chocolate cake with a soft centre and vanilla cream.",
     "priceMinor": 799,
     "image": {
-      "src": "assets/images/menu/desserts.svg",
+      "src": "assets/images/menu/molten-chocolate-cake.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -381,7 +381,7 @@
     "description": "Brown-butter cookie baked in cast iron, sea salt and vanilla ice cream.",
     "priceMinor": 849,
     "image": {
-      "src": "assets/images/menu/desserts.svg",
+      "src": "assets/images/menu/wood-fired-cookie-skillet.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -398,7 +398,7 @@
     "description": "Bright lemon sponge, olive oil and crème fraîche.",
     "priceMinor": 649,
     "image": {
-      "src": "assets/images/menu/desserts.svg",
+      "src": "assets/images/menu/lemon-olive-oil-cake.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -415,7 +415,7 @@
     "description": "Coconut panna cotta with mango and passion fruit.",
     "priceMinor": 699,
     "image": {
-      "src": "assets/images/menu/desserts.svg",
+      "src": "assets/images/menu/coconut-panna-cotta.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -432,7 +432,7 @@
     "description": "Fresh-squeezed lemons, cane sugar and mint.",
     "priceMinor": 399,
     "image": {
-      "src": "assets/images/menu/drinks.svg",
+      "src": "assets/images/menu/house-lemonade.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -449,7 +449,7 @@
     "description": "Hibiscus, ginger and a little honey, served over ice.",
     "priceMinor": 349,
     "image": {
-      "src": "assets/images/menu/drinks.svg",
+      "src": "assets/images/menu/iced-hibiscus-tea.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -466,7 +466,7 @@
     "description": "Small-batch cola with real vanilla and citrus.",
     "priceMinor": 399,
     "image": {
-      "src": "assets/images/menu/drinks.svg",
+      "src": "assets/images/menu/craft-cola.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -483,7 +483,7 @@
     "description": "500 ml bottle.",
     "priceMinor": 299,
     "image": {
-      "src": "assets/images/menu/drinks.svg",
+      "src": "assets/images/menu/sparkling-water.webp",
       "alt": "",
       "width": 800,
       "height": 600
@@ -500,7 +500,7 @@
     "description": "18-hour cold brew, served black or with oat milk.",
     "priceMinor": 449,
     "image": {
-      "src": "assets/images/menu/drinks.svg",
+      "src": "assets/images/menu/cold-brew-coffee.webp",
       "alt": "",
       "width": 800,
       "height": 600

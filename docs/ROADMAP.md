@@ -259,7 +259,7 @@ Performance is 66 locally because `http-server` serves uncompressed files; it is
 
 - [x] **Models** (`domain/models`): `Restaurant`, `Category`, `MenuItem`, `Catalog`, `CartLine`/`CartState`/`CartLineView`, `FulfilmentType`, `PaymentMethod`, `CustomerDetails`, `DeliveryAddress`, `Fulfilment`, `CheckoutDetails`, `Order`, `PriceBreakdown`, `MinorUnits`/`BasisPoints`
 - [x] **Mock JSON** (`assets/data`): 1 restaurant, 6 categories, 30 menu items (one sold out, to exercise that path)
-- [ ] **Images**: placeholder SVG illustrations per category (`assets/images/menu/*.svg`, 22 KB total) plus a brand hero. Real photography (licensed, WebP, ≤ 60 KB each) is **decision #7** (§8)
+- [x] **Images**: one photo per item plus a hero, sourced through Openverse (CC0 / CC BY only, no people or brand logos), cropped to 4:3 (hero 16:9), WebP ≤ 60 KB each (1.37 MB total, lazy-loaded). Credits in [`IMAGE_CREDITS.md`](IMAGE_CREDITS.md)
 - [x] **`MenuRepository`** (abstract, DIP) → `JsonMenuRepository`: loads the three files through `HttpClient`, validates every record with type guards, skips bad/orphaned/duplicate items with a warning, drops empty categories, sorts categories
 - [x] **`MenuStore`**: `status$` (`idle`/`loading`/`loaded`/`error`), `restaurant$`, `categories$`, `items$`, `itemsById$`, `popularItems$`, `selectItemBySlug`, `selectCategoryBySlug`; idempotent `load()` + `reload()`, started at app start-up by `provideDomain()`. Search is the pure `filterMenuItems()` (case- and accent-insensitive, all words across name, description, tags and category)
 - [x] **`CartStore`**: `add` (merges, refuses sold-out items), `setQuantity` (bounded 1–`maxItemQuantity`, 0 removes), `increment`, `decrement`, `setNote` (≤ 200 chars), `remove`, `setFulfilmentType`, `clear`; persists only `{itemId, quantity, note}`; **cross-tab sync** via the `storage` event; unknown/sold-out items pruned once the catalogue loads
@@ -280,6 +280,7 @@ Performance is 66 locally because `http-server` serves uncompressed files; it is
 - [ ] Horizontal-scroll **category chips** → `/menu?category=<slug>`
 - [ ] **Popular items** carousel or rail with quick "Add" button
 - [ ] Info section: address, opening hours, contact (`tel:` link)
+- [ ] **"Image credits" link** in the footer/info section → [`IMAGE_CREDITS.md`](IMAGE_CREDITS.md) content (required: 12 photos are CC BY)
 - [ ] Loading skeletons and error state with retry
 
 **Exit criteria:** Mobile LCP < 2.5 s (Lighthouse mobile, simulated throttling), CLS < 0.1, no horizontal overflow at 320 px.
@@ -427,15 +428,15 @@ completes a full order in **airplane mode** after the first visit. The update to
 These were open decisions. They now have **dummy values** so work can continue. Each one is a single
 config/data change (`APP_CONFIG` or `assets/data/restaurant.json`) and can be revised at any time.
 
-| #   | Decision                 | Placeholder value                                                                                                           | Where it lives                            |
-| --- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 1   | Restaurant brand         | **Ember & Thyme**, a fictional wood-fired kitchen (pizza, burgers, bowls, sides, desserts, drinks). Brand colour `#c2410c`  | `restaurant.json`, manifest, `index.html` |
-| 2   | Currency & locale        | **USD**, `en-US`                                                                                                            | `APP_CONFIG`                              |
-| 3   | Tax & fees               | Tax **8 %** · delivery fee **$2.99** · free delivery from **$35.00** · minimum order **$10.00** · pickup fee $0             | `restaurant.json` (minor units)           |
-| 4   | Hosting                  | **Netlify** (ADR-0004)                                                                                                      | `netlify.toml` (Phase 10)                 |
-| 5   | Item detail presentation | Full page on mobile/tablet, centred panel layout on `lg+` (same route `/menu/:itemSlug`)                                    | `features/menu`                           |
-| 6   | Restaurant timings       | Prep 15–20 min (pickup), delivery 30–40 min; open daily 11:00–22:00                                                         | `restaurant.json`                         |
-| 7   | Food imagery             | Hand-drawn **SVG placeholders**, one per category + a brand hero. Swap for licensed photos (WebP, ≤ 60 KB, 4:3) when chosen | `assets/images`, `menu-items.json`        |
+| #   | Decision                 | Placeholder value                                                                                                          | Where it lives                            |
+| --- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 1   | Restaurant brand         | **Ember & Thyme**, a fictional wood-fired kitchen (pizza, burgers, bowls, sides, desserts, drinks). Brand colour `#c2410c` | `restaurant.json`, manifest, `index.html` |
+| 2   | Currency & locale        | **USD**, `en-US`                                                                                                           | `APP_CONFIG`                              |
+| 3   | Tax & fees               | Tax **8 %** · delivery fee **$2.99** · free delivery from **$35.00** · minimum order **$10.00** · pickup fee $0            | `restaurant.json` (minor units)           |
+| 4   | Hosting                  | **Netlify** (ADR-0004)                                                                                                     | `netlify.toml` (Phase 10)                 |
+| 5   | Item detail presentation | Full page on mobile/tablet, centred panel layout on `lg+` (same route `/menu/:itemSlug`)                                   | `features/menu`                           |
+| 6   | Restaurant timings       | Prep 15–20 min (pickup), delivery 30–40 min; open daily 11:00–22:00                                                        | `restaurant.json`                         |
+| 7   | Food imagery             | **Licensed stock photos** (CC0 / CC BY via Openverse), one per item + hero; replace with the restaurant's own photos later | `assets/images`, `IMAGE_CREDITS.md`       |
 
 ## 9. Stretch Goals (only after M5)
 

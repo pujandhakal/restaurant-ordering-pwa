@@ -51,4 +51,28 @@ describe('catalogue data contract (src/assets/data)', () => {
       .withContext('no empty categories')
       .toBeTrue();
   });
+
+  it('should ship every referenced image as WebP', async () => {
+    const [restaurant, items] = await Promise.all([
+      load('restaurant.json'),
+      load('menu-items.json'),
+    ]);
+    if (!isRestaurant(restaurant) || !Array.isArray(items) || !items.every(isMenuItem)) {
+      fail('catalogue data is invalid');
+      return;
+    }
+
+    const sources = [restaurant.heroImage.src, ...items.map((item) => item.image.src)];
+    const missing: string[] = [];
+    await Promise.all(
+      sources.map(async (src) => {
+        const response = await fetch(`/${src}`, { method: 'HEAD' });
+        if (!response.ok || !src.endsWith('.webp')) {
+          missing.push(src);
+        }
+      }),
+    );
+
+    expect(missing).toEqual([]);
+  });
 });
