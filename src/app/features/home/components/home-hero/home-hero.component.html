@@ -1,0 +1,74 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <img
+      class="hero__image"
+      [ngSrc]="restaurant.heroImage.src"
+      [width]="restaurant.heroImage.width"
+      [height]="restaurant.heroImage.height"
+      [alt]="restaurant.heroImage.alt"
+      priority
+    />
+  </div>
+
+  <div class="hero__content">
+    <p class="hero__cuisine">{{ restaurant.cuisine }}</p>
+    <h1 id="hero-title" class="hero__title">{{ restaurant.name }}</h1>
+    <p class="hero__tagline">{{ restaurant.tagline }}</p>
+
+    <p
+      class="hero__status"
+      [class.hero__status--open]="openStatus.isOpen"
+      data-testid="open-status"
+    >
+      <span class="hero__status-dot" aria-hidden="true"></span>
+      <ng-container *ngIf="openStatus.isOpen; else closed">
+        Open now · until {{ openStatus.closesAt | timeOfDay }}
+      </ng-container>
+      <ng-template #closed>
+        Closed now<ng-container *ngIf="openStatus.opensAt">
+          · opens {{ openStatus.opensAt | timeOfDay }}</ng-container
+        >. You can still order ahead.
+      </ng-template>
+    </p>
+
+    <ul class="hero__facts" aria-label="Delivery and pickup">
+      <li class="hero__fact">
+        <i class="pi pi-car" aria-hidden="true"></i>
+        Delivery {{ restaurant.deliveryMinutes.min }}–{{ restaurant.deliveryMinutes.max }} min
+      </li>
+      <li class="hero__fact">
+        <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+        Pickup {{ restaurant.pickupMinutes.min }}–{{ restaurant.pickupMinutes.max }} min
+      </li>
+      <li class="hero__fact" data-testid="delivery-fee">
+        <i class="pi pi-tag" aria-hidden="true"></i>
+        {{ restaurant.fees.deliveryFeeMinor | money }} delivery<ng-container
+          *ngIf="restaurant.fees.freeDeliveryThresholdMinor !== null"
+        >
+          · free over {{ restaurant.fees.freeDeliveryThresholdMinor | money }}</ng-container
+        >
+      </li>
+    </ul>
+
+    <div class="hero__actions">
+      <a
+        pButton
+        class="p-button-lg"
+        routerLink="/menu"
+        label="Order now"
+        icon="pi pi-arrow-right"
+        iconPos="right"
+        data-testid="hero-order-now"
+      ></a>
+      <a
+        *ngIf="cartCount > 0"
+        pButton
+        class="p-button-lg p-button-outlined"
+        routerLink="/cart"
+        [label]="cartLabel"
+        icon="pi pi-shopping-bag"
+        data-testid="hero-view-cart"
+      ></a>
+    </div>
+  </div>
+</section>

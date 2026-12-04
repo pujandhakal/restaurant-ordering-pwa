@@ -1,4 +1,4 @@
-import { OpeningHours } from '../models';
+import { DayOfWeek, OpeningHours } from '../models';
 
 export interface OpenStatus {
   readonly isOpen: boolean;
@@ -55,4 +55,42 @@ function findNextOpening(
     }
   }
   return null;
+}
+
+/** One opening period within a day. */
+export interface Shift {
+  readonly opens: string;
+  readonly closes: string;
+}
+
+/** Days that share exactly the same shifts (an empty `shifts` list means closed). */
+export interface OpeningHoursGroup {
+  /** In display order, Monday first. */
+  readonly days: readonly DayOfWeek[];
+  readonly shifts: readonly Shift[];
+}
+
+/** Monday-first week, the convention used for printed opening hours. */
+export const DISPLAY_WEEK: readonly DayOfWeek[] = [1, 2, 3, 4, 5, 6, 0];
+
+/**
+ * Groups the week's days by identical opening hours, for display ("Mon – Fri 11:00 – 22:00").
+ * Days without hours are grouped as closed. Groups keep the order of their first day.
+ */
+export function groupOpeningHours(hours: readonly OpeningHours[]): OpeningHoursGroup[] {
+  const groups = new Map<string, { days: DayOfWeek[]; shifts: Shift[] }>();
+  for (const day of DISPLAY_WEEK) {
+    const shifts = hours
+      .filter((slot) => slot.day === day)
+      .map(({ opens, closes }) => ({ opens, closes }))
+      .sort((a, b) => toMinutes(a.opens) - toMinutes(b.opens));
+    const key = shifts.map((s) => `${s.opens}-${s.closes}`).join(',');
+    const group = groups.get(key);
+    if (group) {
+      group.days.push(day);
+    } else {
+      groups.set(key, { days: [day], shifts });
+    }
+  }
+  return [...groups.values()];
 }

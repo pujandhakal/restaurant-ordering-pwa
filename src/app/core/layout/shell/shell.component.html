@@ -12,6 +12,8 @@
   <router-outlet></router-outlet>
 </main>
 
+<app-site-footer class="shell__footer"></app-site-footer>
+
 <app-bottom-nav [navItems]="navItems" [cartCount]="(cartCount$ | async) ?? 0"></app-bottom-nav>
 
 <p-toast position="top-center" [breakpoints]="toastBreakpoints"></p-toast>

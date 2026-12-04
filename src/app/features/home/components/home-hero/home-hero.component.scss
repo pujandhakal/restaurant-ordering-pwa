@@ -1,0 +1,129 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-5);
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: var(--space-10);
+  }
+}
+
+.hero__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-primary-soft);
+  box-shadow: var(--shadow-md);
+
+  @include respond-to('lg') {
+    order: 2;
+  }
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.hero__cuisine {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero__title {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-tight);
+
+  @include respond-to('md') {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+.hero__tagline {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero__status--open {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.hero__status-dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  list-style: none;
+}
+
+.hero__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  .pi {
+    color: var(--color-primary);
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+
+  > a {
+    flex: 1 1 12rem;
+    justify-content: center;
+
+    @include respond-to('md') {
+      flex: 0 0 auto;
+    }
+  }
+}

@@ -1,10 +1,23 @@
 import { Routes } from '@angular/router';
+import { HOME_TITLE } from '@features/home/home.routes';
 
 /**
- * Top-level routes. Each feature is lazy-loaded through its own `<feature>.routes.ts`
- * and registered here as its roadmap phase lands (see docs/ROADMAP.md §3.2).
+ * Top-level routes. Each feature is lazy-loaded through its own `<feature>.routes.ts` (see
+ * docs/ROADMAP.md §3.2); the home page loads its component directly to save a round trip.
  */
 export const APP_ROUTES: Routes = [
+  {
+    // The landing page loads its component directly (one round trip, not two): it is on the LCP path.
+    path: '',
+    pathMatch: 'full',
+    title: HOME_TITLE,
+    loadComponent: () =>
+      import('@features/home/pages/home-page/home-page.component').then((m) => m.HomePageComponent),
+  },
+  {
+    path: 'credits',
+    loadChildren: () => import('@features/credits/credits.routes').then((m) => m.CREDITS_ROUTES),
+  },
   {
     path: '**',
     loadChildren: () =>

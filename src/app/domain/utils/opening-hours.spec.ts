@@ -1,5 +1,5 @@
 import { OpeningHours } from '../models';
-import { getOpenStatus } from './opening-hours';
+import { getOpenStatus, groupOpeningHours } from './opening-hours';
 
 // 2026-12-07 is a Monday (day 1).
 const at = (day: number, time: string): Date => {
@@ -74,5 +74,41 @@ describe('getOpenStatus', () => {
       closesAt: null,
       opensAt: null,
     });
+  });
+});
+
+describe('groupOpeningHours', () => {
+  it('should merge identical days into one group, Monday first', () => {
+    const everyDay: OpeningHours[] = ([0, 1, 2, 3, 4, 5, 6] as const).map((day) => ({
+      day,
+      opens: '11:00',
+      closes: '22:00',
+    }));
+
+    expect(groupOpeningHours(everyDay)).toEqual([
+      { days: [1, 2, 3, 4, 5, 6, 0], shifts: [{ opens: '11:00', closes: '22:00' }] },
+    ]);
+  });
+
+  it('should keep different hours apart and report closed days', () => {
+    const hours: OpeningHours[] = [
+      { day: 1, opens: '17:00', closes: '22:00' },
+      { day: 1, opens: '11:00', closes: '14:00' },
+      { day: 2, opens: '11:00', closes: '14:00' },
+      { day: 2, opens: '17:00', closes: '22:00' },
+      { day: 6, opens: '10:00', closes: '23:00' },
+    ];
+
+    expect(groupOpeningHours(hours)).toEqual([
+      {
+        days: [1, 2],
+        shifts: [
+          { opens: '11:00', closes: '14:00' },
+          { opens: '17:00', closes: '22:00' },
+        ],
+      },
+      { days: [3, 4, 5, 0], shifts: [] },
+      { days: [6], shifts: [{ opens: '10:00', closes: '23:00' }] },
+    ]);
   });
 });

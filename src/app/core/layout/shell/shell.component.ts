@@ -18,6 +18,7 @@ import { BottomNavComponent } from '../bottom-nav/bottom-nav.component';
 import { CART_ITEM_COUNT } from '../cart-count.token';
 import { PRIMARY_NAV } from '../navigation';
 import { OfflineBannerComponent } from '../offline-banner/offline-banner.component';
+import { SiteFooterComponent } from '../site-footer/site-footer.component';
 import { TopBarComponent } from '../top-bar/top-bar.component';
 
 /**
@@ -35,6 +36,7 @@ import { TopBarComponent } from '../top-bar/top-bar.component';
     TopBarComponent,
     BottomNavComponent,
     OfflineBannerComponent,
+    SiteFooterComponent,
   ],
   templateUrl: './shell.component.html',
   styleUrls: ['./shell.component.scss'],

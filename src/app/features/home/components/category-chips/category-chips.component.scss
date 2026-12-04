@@ -1,0 +1,56 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.chips {
+  @include scroll-x;
+
+  gap: var(--space-2);
+  margin: 0;
+  // Let chips scroll edge to edge on phones while lining up with the page gutter.
+  margin-inline: calc(var(--space-4) * -1);
+  padding: var(--space-1) var(--space-4);
+  list-style: none;
+
+  @include respond-to('lg') {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  > li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+
+  .pi {
+    color: var(--color-primary);
+  }
+
+  &:hover {
+    border-color: var(--color-primary-muted);
+    background: var(--color-primary-soft);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

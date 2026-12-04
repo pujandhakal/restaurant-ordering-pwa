@@ -1,0 +1,33 @@
+<div class="credits">
+  <h1 class="credits__title">Image credits</h1>
+  <p class="credits__intro">
+    The food photos in this demo are the work of independent photographers, used under the licences
+    below. Each was cropped, resized and converted to WebP. Their use does not imply endorsement.
+  </p>
+
+  <ul class="credits__list" data-testid="credits-list">
+    <li *ngFor="let credit of credits; trackBy: trackByUse" class="credits__item">
+      <h2 class="credits__used-for">{{ credit.usedFor }}</h2>
+      <p class="credits__line">
+        <a [href]="credit.sourceUrl" target="_blank" rel="noopener noreferrer">{{
+          credit.title
+        }}</a>
+        <ng-container *ngIf="credit.author">
+          by
+          <a
+            *ngIf="credit.authorUrl; else plainAuthor"
+            [href]="credit.authorUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ credit.author }}</a
+          >
+          <ng-template #plainAuthor>{{ credit.author }}</ng-template>
+        </ng-container>
+        ·
+        <a [href]="credit.licenceUrl" target="_blank" rel="noopener noreferrer license">{{
+          credit.licence
+        }}</a>
+      </p>
+    </li>
+  </ul>
+</div>

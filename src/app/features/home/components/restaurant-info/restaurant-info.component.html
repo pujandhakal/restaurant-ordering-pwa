@@ -1,0 +1,43 @@
+<section class="info" aria-labelledby="info-title">
+  <h2 id="info-title" class="info__title">Visit or call us</h2>
+  <p class="info__description">{{ restaurant.description }}</p>
+
+  <div class="info__grid">
+    <div class="info__block">
+      <h3 class="info__heading"><i class="pi pi-map-marker" aria-hidden="true"></i>Address</h3>
+      <address class="info__address" data-testid="restaurant-address">
+        {{ restaurant.address.line1 }}<br />
+        {{ restaurant.address.city }}, {{ restaurant.address.region }}
+        {{ restaurant.address.postalCode }}
+      </address>
+    </div>
+
+    <div class="info__block">
+      <h3 class="info__heading"><i class="pi pi-clock" aria-hidden="true"></i>Opening hours</h3>
+      <dl class="info__hours" data-testid="opening-hours">
+        <div *ngFor="let row of hoursRows; trackBy: trackByDays" class="info__hours-row">
+          <dt>{{ row.days }}</dt>
+          <dd *ngIf="row.shifts.length > 0; else closed">
+            <span *ngFor="let shift of row.shifts; trackBy: trackByShift; let last = last">
+              {{ shift.opens | timeOfDay }} – {{ shift.closes | timeOfDay
+              }}<ng-container *ngIf="!last">, </ng-container>
+            </span>
+          </dd>
+          <ng-template #closed><dd>Closed</dd></ng-template>
+        </div>
+      </dl>
+    </div>
+
+    <div class="info__block">
+      <h3 class="info__heading"><i class="pi pi-phone" aria-hidden="true"></i>Contact</h3>
+      <a class="info__phone" [href]="phoneHref" data-testid="restaurant-phone">{{
+        restaurant.phone
+      }}</a>
+    </div>
+  </div>
+
+  <p class="info__credits">
+    Food photos by independent photographers.
+    <a routerLink="/credits" data-testid="home-credits">See image credits</a>.
+  </p>
+</section>

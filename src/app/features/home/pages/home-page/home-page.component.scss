@@ -1,0 +1,92 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.home {
+  @include container;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding-top: var(--space-4);
+
+  @include respond-to('lg') {
+    gap: var(--space-12);
+    padding-top: var(--space-8);
+  }
+}
+
+.home__section {
+  display: block;
+}
+
+.home__section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.home__section-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xl);
+
+  @include respond-to('md') {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+.home__see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Popular dishes: a swipeable rail on phones, a grid from tablets up.
+.home__rail {
+  @include scroll-x;
+
+  gap: var(--space-3);
+  margin: 0;
+  margin-inline: calc(var(--space-4) * -1);
+  padding: var(--space-1) var(--space-4) var(--space-3);
+  list-style: none;
+
+  @include respond-to('md') {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.home__rail-item {
+  flex: 0 0 min(16rem, 75vw);
+  scroll-snap-align: start;
+
+  @include respond-to('md') {
+    flex: none;
+  }
+}
+
+.home__loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

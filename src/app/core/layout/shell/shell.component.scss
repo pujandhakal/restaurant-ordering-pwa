@@ -9,8 +9,9 @@
 
 .shell__main {
   flex: 1;
-  // Keep content clear of the fixed bottom navigation (0 on large screens).
-  padding-bottom: var(--app-bottom-offset);
+  // Start the footer below the fold, so it does not jump (CLS) when lazy content arrives.
+  min-height: 100vh;
+  min-height: 100dvh;
 
   &:focus {
     outline: none;
@@ -22,6 +23,11 @@
       animation: shell-page-in var(--duration-slow) var(--ease-standard);
     }
   }
+}
+
+// Keep the footer clear of the fixed bottom navigation (offset is 0 on large screens).
+.shell__footer {
+  padding-bottom: var(--app-bottom-offset);
 }
 
 @keyframes shell-page-in {

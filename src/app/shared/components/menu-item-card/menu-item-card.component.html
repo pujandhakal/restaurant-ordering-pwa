@@ -1,0 +1,75 @@
+<article
+  class="card"
+  [class.card--row]="layout === 'row'"
+  [class.card--unavailable]="!item.isAvailable"
+  [attr.data-testid]="'menu-item-' + item.slug"
+>
+  <div class="card__media">
+    <img
+      class="card__image"
+      [ngSrc]="item.image.src"
+      [width]="item.image.width"
+      [height]="item.image.height"
+      [alt]="item.image.alt"
+      [priority]="priority"
+    />
+  </div>
+
+  <div class="card__body">
+    <ng-container>
+      <h2 *ngIf="headingLevel === 2; else h3" class="card__title">
+        <a class="card__link" [routerLink]="detailLink">{{ item.name }}</a>
+      </h2>
+      <ng-template #h3>
+        <h3 class="card__title">
+          <a class="card__link" [routerLink]="detailLink">{{ item.name }}</a>
+        </h3>
+      </ng-template>
+    </ng-container>
+
+    <p class="card__description">{{ item.description }}</p>
+
+    <ul *ngIf="badges.length > 0" class="card__badges" aria-label="Dietary and other information">
+      <li
+        *ngFor="let badge of badges; trackBy: trackByTag"
+        class="badge"
+        [class.badge--diet]="badge.tone === 'diet'"
+        [class.badge--spicy]="badge.tone === 'spicy'"
+      >
+        <i class="pi {{ badge.icon }}" aria-hidden="true"></i>{{ badge.label }}
+      </li>
+    </ul>
+
+    <div class="card__footer">
+      <span class="card__price" data-testid="menu-item-price">{{ item.priceMinor | money }}</span>
+
+      <ng-container *ngIf="item.isAvailable; else soldOut">
+        <app-quantity-stepper
+          *ngIf="quantity > 0; else addButton"
+          class="card__action"
+          size="sm"
+          [min]="0"
+          [max]="maxQuantity"
+          [quantity]="quantity"
+          [itemName]="item.name"
+          (quantityChange)="quantityChange.emit($event)"
+        ></app-quantity-stepper>
+        <ng-template #addButton>
+          <button
+            pButton
+            type="button"
+            class="card__action p-button-sm p-button-rounded"
+            icon="pi pi-plus"
+            label="Add"
+            [attr.aria-label]="addLabel"
+            data-testid="menu-item-add"
+            (click)="add.emit(item)"
+          ></button>
+        </ng-template>
+      </ng-container>
+      <ng-template #soldOut>
+        <span class="card__sold-out" data-testid="menu-item-sold-out">Sold out</span>
+      </ng-template>
+    </div>
+  </div>
+</article>
