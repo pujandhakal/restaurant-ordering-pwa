@@ -21,9 +21,10 @@
   }
 }
 
-// Keep the footer clear of the fixed bottom navigation (offset is 0 on large screens).
+// Keep the footer clear of the fixed bottom navigation and any sticky action bar (both are 0 on
+// large screens).
 .shell__footer {
-  padding-bottom: var(--app-bottom-offset);
+  padding-bottom: calc(var(--app-bottom-offset) + var(--sticky-bar-space));
 }
 
 @keyframes shell-page-in {

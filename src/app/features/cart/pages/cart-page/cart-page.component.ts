@@ -9,6 +9,7 @@ import { LoadStatus, MenuStore } from '@domain/state/menu.store';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { OrderSummaryComponent } from '@shared/components/order-summary/order-summary.component';
 import { SkeletonCardComponent } from '@shared/components/skeleton-card/skeleton-card.component';
+import { StickyActionBarComponent } from '@shared/components/sticky-action-bar/sticky-action-bar.component';
 import { MoneyPipe } from '@shared/pipes/money.pipe';
 import { ConfirmationService, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -46,6 +47,7 @@ export interface CartViewModel {
     EmptyStateComponent,
     OrderSummaryComponent,
     SkeletonCardComponent,
+    StickyActionBarComponent,
     MoneyPipe,
     CartLineComponent,
   ],

@@ -1,0 +1,51 @@
+@use 'abstracts' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.field__label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.field__optional {
+  color: var(--color-text-subtle);
+  font-weight: var(--font-weight-regular);
+}
+
+.field__hint {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-sm);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  &:empty {
+    display: none;
+  }
+
+  .pi {
+    margin-top: 0.2em;
+    font-size: var(--font-size-xs);
+  }
+}
+
+// Inputs stretch to the field width.
+:host ::ng-deep {
+  input,
+  textarea,
+  select {
+    width: 100%;
+  }
+}

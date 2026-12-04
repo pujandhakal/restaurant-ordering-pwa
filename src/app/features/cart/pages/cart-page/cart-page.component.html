@@ -1,5 +1,5 @@
 <ng-container *ngIf="vm$ | async as vm">
-  <div class="cart" [class.cart--with-footer]="!vm.isEmpty && vm.content">
+  <div class="cart">
     <h1 #heading class="cart__title" tabindex="-1">Your cart</h1>
 
     <app-empty-state
@@ -83,21 +83,18 @@
         </div>
 
         <!-- Phones and tablets: total and checkout stay in reach above the bottom navigation. -->
-        <div class="cart__footer" data-testid="cart-footer">
-          <div class="cart__footer-total">
-            <span class="cart__footer-label">Total</span>
-            <strong>{{ content.pricing.totalMinor | money }}</strong>
-            <span
-              *ngIf="!content.pricing.meetsMinimumOrder"
-              class="cart__footer-hint"
-              aria-hidden="true"
-              >{{ content.pricing.amountToMinimumMinor | money }} to minimum</span
-            >
-          </div>
+        <app-sticky-action-bar
+          [amountMinor]="content.pricing.totalMinor"
+          [hint]="
+            content.pricing.meetsMinimumOrder
+              ? ''
+              : (content.pricing.amountToMinimumMinor | money) + ' to minimum'
+          "
+          data-testid="cart-footer"
+        >
           <button
             pButton
             type="button"
-            class="cart__footer-checkout"
             icon="pi pi-arrow-right"
             iconPos="right"
             label="Checkout"
@@ -105,7 +102,7 @@
             data-testid="cart-checkout-sticky"
             (click)="checkout()"
           ></button>
-        </div>
+        </app-sticky-action-bar>
       </ng-container>
     </ng-template>
 

@@ -321,22 +321,22 @@ Also fixed along the way: the PrimeNG theme's toast and message colours failed W
 
 ---
 
-### Phase 6 — Checkout (Brief §2D, journey steps 10–14) ☐
+### Phase 6 — Checkout (Brief §2D, journey steps 10–14) ☑
 
-- [ ] **Typed reactive form**, sectioned (single scrollable page on mobile, with a step indicator):
-  1. **Customer details:** full name, phone (pattern-validated), email (optional, validated)
-  2. **Fulfilment:** Delivery / Pickup segmented control (`p-selectButton`)
-  3. **Delivery address** (only when Delivery is chosen; validators added or removed dynamically): street, area/city, landmark, delivery instructions
-  4. **Pickup:** pickup location shown and time "ASAP" or a scheduled slot within opening hours
-  5. **Payment:** Cash on Delivery / Pay at Pickup (**no card data collected**)
-- [ ] **Order review:** line items, fees recalculated live when the fulfilment type changes, final total
-- [ ] Inline validation on blur and submit, scroll-to-first-error, accessible error messages (`aria-describedby`)
-- [ ] Correct mobile keyboards: `inputmode`, `autocomplete` (`name`, `tel`, `email`, `street-address`), `enterkeyhint`
-- [ ] "Place order": loading state, **double-submit protection**, error toast with retry
-- [ ] Checkout draft persisted (excluding nothing sensitive, since no payment data exists) so a reload doesn't lose input
-- [ ] `cartNotEmptyGuard`
+- [x] **Typed reactive form** (`forms/checkout-form.ts`), one scrollable page with a step indicator that jumps to each section and marks completed ones:
+  1. **Customer details:** full name, phone (7–15 digits, common separators), email (optional, validated)
+  2. **Fulfilment:** Delivery / Pickup segmented control. Built from native radio buttons instead of `p-selectButton`: PrimeNG 15.4's version sets `aria-labelledby` to the option text (an invalid ID reference), never renders its `ariaLabelledBy` input, and ignores Space. Native radios give arrow keys, Space and a single tab stop for free. The cart owns the fulfilment type, so fees update everywhere
+  3. **Delivery address** (only for delivery; the inactive section is disabled, so its validators do not apply): street, area, city, landmark, delivery instructions
+  4. **Pickup:** restaurant address, "As soon as possible" (only while open) or a scheduled time within opening hours (`getPickupSlots`, today and tomorrow, 15-minute grid, after the prep time)
+  5. **Payment:** follows from the fulfilment type: Cash on delivery / Pay at pickup (**no card data collected**)
+- [x] **Order review:** line items with notes, "Edit cart", fees recalculated live when the fulfilment type changes, final total
+- [x] Inline validation on blur and submit (`fieldError` pipe), focus and scroll to the first error, error count announced, `aria-invalid` and `aria-describedby` (hint + error)
+- [x] Correct mobile keyboards: `type`/`inputmode`, `autocomplete` (`name`, `tel`, `email`, `address-line1`, `address-line2`, `address-level2`), `enterkeyhint`
+- [x] "Place order": loading state, **double-submit protection** (component and store), error toast with "Try again" only for unexpected failures; an expired pickup time refreshes the slots
+- [x] Checkout draft persisted (debounced) and cleared after the order; it holds no payment data
+- [x] `cartNotEmptyGuard` (empty cart → `/cart`); the confirmation replaces checkout in history, so "back" cannot resubmit
 
-**Exit criteria:** Invalid forms cannot submit. Delivery/Pickup switching updates validation and totals correctly. Form a11y has been checked with a screen reader (NVDA / TalkBack).
+**Exit criteria:** ✅ Invalid forms cannot submit (specs and a scripted Chrome run). ✅ Switching Delivery/Pickup updates validation, payment method and totals (specs). ✅ axe-core reports no WCAG 2.1 A/AA or best-practice violations on checkout (pristine, with errors, pickup). ✅ Keyboard-only run at 390 px: Tab order, arrow keys in the fulfilment control, focus never hidden behind the sticky bar (`scroll-padding-bottom` reserves its height while it is shown). ⚠️ A manual screen-reader pass (NVDA / TalkBack) is still to do; it is part of the Phase 9 accessibility audit.
 
 ---
 

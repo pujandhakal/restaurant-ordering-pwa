@@ -207,9 +207,11 @@ describe('OrderStore', () => {
     cart.add(margherita);
 
     const first = place();
+    expect(store.isPlacingNow).toBeTrue();
     const second = place();
     tick(800);
 
+    expect(store.isPlacingNow).toBeFalse();
     expect(first.order).toBeDefined();
     expect((second.error as OrderPlacementError).code).toBe('ORDER_IN_PROGRESS');
   }));

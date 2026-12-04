@@ -57,3 +57,9 @@ a.p-button:hover {
     }
   }
 }
+
+// Fields marked invalid (`aria-invalid` is set once their error message shows).
+.p-inputtext[aria-invalid='true'],
+.p-inputtext[aria-invalid='true']:enabled:hover {
+  border-color: var(--color-danger);
+}

@@ -39,8 +39,19 @@
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   // Space that fixed chrome (bottom nav) occupies, so page content is never hidden behind it.
   --app-bottom-offset: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+  // Extra space reserved at the bottom while a sticky action bar (cart, checkout) is shown.
+  --sticky-bar-space: 0px;
 
   @include respond-to('lg') {
     --app-bottom-offset: 0px;
+  }
+}
+
+// Set by StickyActionBarComponent. The bars are hidden from `lg`.
+.has-sticky-bar {
+  --sticky-bar-space: 4.75rem;
+
+  @include respond-to('lg') {
+    --sticky-bar-space: 0px;
   }
 }

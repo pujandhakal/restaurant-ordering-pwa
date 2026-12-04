@@ -1,0 +1,224 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.checkout {
+  @include container;
+
+  padding-top: var(--space-4);
+
+  @include respond-to('lg') {
+    padding-top: var(--space-8);
+  }
+}
+
+.checkout__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-3xl);
+}
+
+.checkout__steps {
+  margin-bottom: var(--space-4);
+}
+
+.checkout__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+    gap: var(--space-8);
+  }
+}
+
+.checkout__sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.checkout__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  @include respond-to('lg') {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+  }
+}
+
+// ---- Panels (one per step) ----
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  // Keep the heading visible below the sticky header when a step jumps here.
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+
+  @include respond-to('md') {
+    padding: var(--space-6);
+  }
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.panel__number {
+  @include flex-center;
+
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+.panel__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.panel__row {
+  display: grid;
+  gap: var(--space-4);
+
+  @include respond-to('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.panel__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.panel__warning {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  a {
+    color: inherit;
+  }
+}
+
+// ---- Delivery / pickup segmented control (native radios) ----
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+}
+
+.segmented__option {
+  position: relative;
+  cursor: pointer;
+}
+
+.segmented__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented__label {
+  @include flex-center(var(--space-2));
+
+  min-height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+
+  @include motion-safe {
+    transition:
+      background var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+}
+
+.segmented__input:checked + .segmented__label {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-primary);
+}
+
+.segmented__input:focus-visible + .segmented__label {
+  @include focus-ring;
+}
+
+// ---- Payment ----
+.payment {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+}
+
+.payment__icon {
+  margin-top: 0.2em;
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+}
+
+.payment__method {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.payment__note {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+// ---- Submit ----
+// The summary's button is the desktop action; the sticky footer is the phone/tablet one.
+.checkout__submit {
+  display: none;
+  justify-content: center;
+  width: 100%;
+
+  @include respond-to('lg') {
+    display: inline-flex;
+  }
+}
+
+.checkout__demo {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+.checkout__loading {
+  display: grid;
+  gap: var(--space-3);
+}

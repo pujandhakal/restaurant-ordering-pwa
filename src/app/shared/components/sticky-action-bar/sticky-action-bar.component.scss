@@ -1,0 +1,50 @@
+@use 'abstracts' as *;
+
+:host {
+  position: fixed;
+  right: 0;
+  bottom: var(--app-bottom-offset);
+  left: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-top);
+
+  @include respond-to('lg') {
+    display: none;
+  }
+
+  // The projected action button.
+  ::ng-deep > .p-button {
+    flex: none;
+    min-height: 3rem;
+    padding-inline: var(--space-6);
+  }
+}
+
+.bar__amount {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--line-height-tight);
+
+  strong {
+    font-size: var(--font-size-xl);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.bar__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.bar__hint {
+  color: var(--color-warning);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}

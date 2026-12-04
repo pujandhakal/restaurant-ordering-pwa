@@ -1,0 +1,83 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.steps__list {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps__item {
+  flex: 1;
+  min-width: 0;
+}
+
+.steps__button {
+  @include touch-target;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+
+  @include respond-to('sm') {
+    flex-direction: row;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+  }
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.steps__marker {
+  @include flex-center;
+
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: var(--font-size-xs);
+}
+
+.steps__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.steps__item--done {
+  .steps__button {
+    color: var(--color-success);
+  }
+
+  .steps__marker {
+    border-color: var(--color-success);
+    background: var(--color-success);
+    color: var(--color-on-primary);
+  }
+}

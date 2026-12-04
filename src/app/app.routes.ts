@@ -23,6 +23,10 @@ export const APP_ROUTES: Routes = [
     loadChildren: () => import('@features/cart/cart.routes').then((m) => m.CART_ROUTES),
   },
   {
+    path: 'checkout',
+    loadChildren: () => import('@features/checkout/checkout.routes').then((m) => m.CHECKOUT_ROUTES),
+  },
+  {
     path: 'credits',
     loadChildren: () => import('@features/credits/credits.routes').then((m) => m.CREDITS_ROUTES),
   },

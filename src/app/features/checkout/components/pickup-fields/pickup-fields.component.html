@@ -1,0 +1,70 @@
+<div class="pickup" [formGroup]="group" data-testid="checkout-pickup">
+  <div class="pickup__place">
+    <i class="pi pi-map-marker" aria-hidden="true"></i>
+    <div>
+      <p class="pickup__name">Pick up from {{ restaurant.name }}</p>
+      <address class="pickup__address">
+        {{ restaurant.address.line1 }}, {{ restaurant.address.city }}
+      </address>
+    </div>
+  </div>
+
+  <fieldset class="pickup__when">
+    <legend class="pickup__legend">When?</legend>
+    <label class="choice" [class.choice--disabled]="!pickup?.asapAvailable">
+      <input
+        type="radio"
+        formControlName="when"
+        value="asap"
+        [attr.disabled]="pickup?.asapAvailable ? null : ''"
+        aria-describedby="pickup-asap-hint"
+        data-testid="checkout-pickup-asap"
+      />
+      <span>
+        As soon as possible
+        <span id="pickup-asap-hint" class="choice__hint">
+          <ng-container *ngIf="pickup?.asapAvailable; else closedNow">
+            Ready in about {{ restaurant.pickupMinutes.min }}–{{ restaurant.pickupMinutes.max }}
+            minutes
+          </ng-container>
+          <ng-template #closedNow>Not available: we're closed right now</ng-template>
+        </span>
+      </span>
+    </label>
+    <label class="choice">
+      <input
+        type="radio"
+        formControlName="when"
+        value="scheduled"
+        data-testid="checkout-pickup-scheduled"
+      />
+      <span>Schedule for later</span>
+    </label>
+  </fieldset>
+
+  <app-form-field
+    *ngIf="isScheduled"
+    label="Pickup time"
+    inputId="pickupSlot"
+    [error]="group.controls.slot | fieldError: submitted : messages.slot"
+  >
+    <select
+      id="pickupSlot"
+      class="p-inputtext pickup__select"
+      formControlName="slot"
+      aria-describedby="pickupSlot-error"
+      [attr.aria-invalid]="(group.controls.slot | fieldError: submitted) ? 'true' : null"
+      data-testid="checkout-pickup-slot"
+    >
+      <option value="" disabled>Choose a time</option>
+      <optgroup *ngFor="let day of pickup?.groups; trackBy: trackByLabel" [label]="day.label">
+        <option *ngFor="let slot of day.slots; trackBy: trackByValue" [value]="slot.value">
+          {{ day.label }}, {{ slot.label }}
+        </option>
+      </optgroup>
+    </select>
+  </app-form-field>
+  <p *ngIf="isScheduled && noSlots" class="pickup__warning" data-testid="checkout-no-slots">
+    No pickup times are available in the next two days. Please choose delivery or try again later.
+  </p>
+</div>

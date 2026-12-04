@@ -46,6 +46,11 @@ export class OrderStore extends Store<OrderState> {
     }
   }
 
+  /** Whether an order is being placed right now (synchronous, for double-submit checks). */
+  get isPlacingNow(): boolean {
+    return this.snapshot.isPlacing;
+  }
+
   /** Synchronous lookup, for route guards. */
   getOrder(id: string): Order | null {
     return this.snapshot.orders.find((order) => order.id === id) ?? null;

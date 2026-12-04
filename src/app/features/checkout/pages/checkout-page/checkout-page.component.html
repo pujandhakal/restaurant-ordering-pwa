@@ -1,0 +1,367 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <div class="checkout">
+    <h1 class="checkout__title">Checkout</h1>
+
+    <ng-container *ngIf="vm.content as content; else notLoaded">
+      <app-empty-state
+        *ngIf="content.lines.length === 0; else checkout"
+        icon="pi-shopping-bag"
+        heading="Your cart is empty"
+        message="Add a few dishes from the menu before checking out."
+        data-testid="checkout-empty"
+      >
+        <a pButton routerLink="/menu" label="Browse the menu" icon="pi pi-book"></a>
+      </app-empty-state>
+
+      <ng-template #checkout>
+        <app-checkout-steps
+          class="checkout__steps"
+          [steps]="vm.steps"
+          (selectStep)="goToSection($event)"
+        ></app-checkout-steps>
+
+        <form
+          class="checkout__layout"
+          novalidate
+          [formGroup]="form"
+          (ngSubmit)="placeOrder()"
+          data-testid="checkout-form"
+        >
+          <div class="checkout__sections">
+            <!-- 1. Customer details -->
+            <section
+              id="checkout-details"
+              class="panel"
+              aria-labelledby="checkout-details-title"
+              formGroupName="customer"
+            >
+              <h2 id="checkout-details-title" class="panel__title" tabindex="-1">
+                <span class="panel__number" aria-hidden="true">1</span> Your details
+              </h2>
+              <div class="panel__fields">
+                <app-form-field
+                  label="Full name"
+                  inputId="fullName"
+                  [error]="c.fullName | fieldError: submitted : messages.fullName"
+                >
+                  <input
+                    id="fullName"
+                    pInputText
+                    type="text"
+                    formControlName="fullName"
+                    autocomplete="name"
+                    autocapitalize="words"
+                    enterkeyhint="next"
+                    [maxlength]="limits.name"
+                    aria-describedby="fullName-error"
+                    [attr.aria-invalid]="(c.fullName | fieldError: submitted) ? 'true' : null"
+                    data-testid="checkout-name"
+                  />
+                </app-form-field>
+                <app-form-field
+                  label="Phone"
+                  inputId="phone"
+                  hint="We'll only call if there's a problem with your order."
+                  [error]="c.phone | fieldError: submitted : messages.phone"
+                >
+                  <input
+                    id="phone"
+                    pInputText
+                    type="tel"
+                    formControlName="phone"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    enterkeyhint="next"
+                    aria-describedby="phone-hint phone-error"
+                    [attr.aria-invalid]="(c.phone | fieldError: submitted) ? 'true' : null"
+                    data-testid="checkout-phone"
+                  />
+                </app-form-field>
+                <app-form-field
+                  label="Email"
+                  inputId="email"
+                  hint="For your receipt."
+                  [optional]="true"
+                  [error]="c.email | fieldError: submitted : messages.email"
+                >
+                  <input
+                    id="email"
+                    pInputText
+                    type="email"
+                    formControlName="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    [maxlength]="limits.email"
+                    aria-describedby="email-hint email-error"
+                    [attr.aria-invalid]="(c.email | fieldError: submitted) ? 'true' : null"
+                    data-testid="checkout-email"
+                  />
+                </app-form-field>
+              </div>
+            </section>
+
+            <!-- 2. Delivery or pickup -->
+            <section
+              id="checkout-fulfilment"
+              class="panel"
+              aria-labelledby="checkout-fulfilment-title"
+            >
+              <h2 id="checkout-fulfilment-title" class="panel__title" tabindex="-1">
+                <span class="panel__number" aria-hidden="true">2</span> Delivery or pickup
+              </h2>
+              <!-- Native radios (arrow keys, Space, one tab stop) styled as a segmented control. -->
+              <div
+                class="segmented"
+                role="radiogroup"
+                aria-labelledby="checkout-fulfilment-title"
+                data-testid="checkout-fulfilment"
+              >
+                <label
+                  *ngFor="let option of fulfilmentOptions; trackBy: trackByValue"
+                  class="segmented__option"
+                >
+                  <input
+                    type="radio"
+                    class="segmented__input"
+                    formControlName="fulfilmentType"
+                    [value]="option.value"
+                    [attr.data-testid]="'checkout-fulfilment-' + option.value"
+                  />
+                  <span class="segmented__label">
+                    <i [class]="option.icon" aria-hidden="true"></i>{{ option.label }}
+                  </span>
+                </label>
+              </div>
+
+              <div
+                *ngIf="vm.fulfilmentType === 'delivery'; else pickupFields"
+                class="panel__fields"
+                formGroupName="address"
+                data-testid="checkout-address"
+              >
+                <p class="panel__note">
+                  <i class="pi pi-clock" aria-hidden="true"></i>
+                  Delivered in about {{ content.restaurant.deliveryMinutes.min }}–{{
+                    content.restaurant.deliveryMinutes.max
+                  }}
+                  minutes.
+                </p>
+                <app-form-field
+                  label="Street and house or flat number"
+                  inputId="street"
+                  [error]="c.street | fieldError: submitted : messages.street"
+                >
+                  <input
+                    id="street"
+                    pInputText
+                    type="text"
+                    formControlName="street"
+                    autocomplete="address-line1"
+                    enterkeyhint="next"
+                    [maxlength]="limits.address"
+                    aria-describedby="street-error"
+                    [attr.aria-invalid]="(c.street | fieldError: submitted) ? 'true' : null"
+                    data-testid="checkout-street"
+                  />
+                </app-form-field>
+                <div class="panel__row">
+                  <app-form-field
+                    label="Area"
+                    inputId="area"
+                    [error]="c.area | fieldError: submitted : messages.area"
+                  >
+                    <input
+                      id="area"
+                      pInputText
+                      type="text"
+                      formControlName="area"
+                      autocomplete="address-line2"
+                      enterkeyhint="next"
+                      [maxlength]="limits.address"
+                      aria-describedby="area-error"
+                      [attr.aria-invalid]="(c.area | fieldError: submitted) ? 'true' : null"
+                      data-testid="checkout-area"
+                    />
+                  </app-form-field>
+                  <app-form-field
+                    label="City"
+                    inputId="city"
+                    [error]="c.city | fieldError: submitted : messages.city"
+                  >
+                    <input
+                      id="city"
+                      pInputText
+                      type="text"
+                      formControlName="city"
+                      autocomplete="address-level2"
+                      enterkeyhint="next"
+                      [maxlength]="limits.address"
+                      aria-describedby="city-error"
+                      [attr.aria-invalid]="(c.city | fieldError: submitted) ? 'true' : null"
+                      data-testid="checkout-city"
+                    />
+                  </app-form-field>
+                </div>
+                <app-form-field
+                  label="Landmark"
+                  inputId="landmark"
+                  hint="Something nearby that helps the driver find you."
+                  [optional]="true"
+                  [error]="c.landmark | fieldError: submitted : messages.landmark"
+                >
+                  <input
+                    id="landmark"
+                    pInputText
+                    type="text"
+                    formControlName="landmark"
+                    enterkeyhint="next"
+                    [maxlength]="limits.address"
+                    aria-describedby="landmark-hint landmark-error"
+                    data-testid="checkout-landmark"
+                  />
+                </app-form-field>
+                <app-form-field
+                  label="Delivery instructions"
+                  inputId="instructions"
+                  [optional]="true"
+                  [error]="c.instructions | fieldError: submitted : messages.instructions"
+                >
+                  <textarea
+                    id="instructions"
+                    pInputTextarea
+                    rows="2"
+                    formControlName="instructions"
+                    placeholder="e.g. Ring the bell, 2nd floor"
+                    enterkeyhint="done"
+                    [maxlength]="limits.instructions"
+                    aria-describedby="instructions-error"
+                    data-testid="checkout-instructions"
+                  ></textarea>
+                </app-form-field>
+              </div>
+
+              <ng-template #pickupFields>
+                <app-pickup-fields
+                  [group]="form.controls.pickup"
+                  [restaurant]="content.restaurant"
+                  [pickup]="vm.pickup"
+                  [submitted]="submitted"
+                ></app-pickup-fields>
+              </ng-template>
+            </section>
+
+            <!-- 3. Payment -->
+            <section id="checkout-payment" class="panel" aria-labelledby="checkout-payment-title">
+              <h2 id="checkout-payment-title" class="panel__title" tabindex="-1">
+                <span class="panel__number" aria-hidden="true">3</span> Payment
+              </h2>
+              <div class="payment" data-testid="checkout-payment-method">
+                <i class="pi pi-wallet payment__icon" aria-hidden="true"></i>
+                <div>
+                  <p class="payment__method">
+                    {{ vm.fulfilmentType === 'delivery' ? 'Cash on delivery' : 'Pay at pickup' }}
+                  </p>
+                  <p class="payment__note">
+                    Pay when you receive your order. No card details are needed here.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- 4. Review -->
+          <aside class="checkout__aside">
+            <section
+              id="checkout-review"
+              class="panel review"
+              aria-labelledby="checkout-review-title"
+            >
+              <h2 id="checkout-review-title" class="panel__title" tabindex="-1">
+                <span class="panel__number" aria-hidden="true">4</span> Review your order
+              </h2>
+              <app-checkout-review [lines]="content.lines"></app-checkout-review>
+            </section>
+
+            <app-order-summary
+              heading="Total"
+              [headingLevel]="3"
+              [pricing]="content.pricing"
+              [fulfilmentType]="vm.fulfilmentType"
+              [taxRateBasisPoints]="content.restaurant.fees.taxRateBasisPoints"
+            >
+              <p
+                *ngIf="!content.pricing.meetsMinimumOrder"
+                class="panel__warning"
+                data-testid="checkout-minimum"
+              >
+                The minimum order is {{ content.restaurant.fees.minimumOrderMinor | money }}.
+                <a routerLink="/cart">Add more items</a>.
+              </p>
+              <button
+                pButton
+                type="submit"
+                class="p-button-lg checkout__submit"
+                icon="pi pi-check"
+                [label]="'Place order · ' + (content.pricing.totalMinor | money)"
+                [loading]="vm.isPlacing"
+                [disabled]="vm.isPlacing || !content.pricing.meetsMinimumOrder"
+                data-testid="checkout-submit"
+              ></button>
+              <p class="checkout__demo">
+                Demo restaurant: the order is not sent anywhere and nothing is charged.
+              </p>
+            </app-order-summary>
+          </aside>
+
+          <!-- Phones and tablets: the total and the submit button stay in reach. -->
+          <app-sticky-action-bar [amountMinor]="content.pricing.totalMinor">
+            <button
+              pButton
+              type="submit"
+              icon="pi pi-check"
+              label="Place order"
+              [loading]="vm.isPlacing"
+              [disabled]="vm.isPlacing || !content.pricing.meetsMinimumOrder"
+              data-testid="checkout-submit-sticky"
+            ></button>
+          </app-sticky-action-bar>
+        </form>
+
+        <p class="visually-hidden" role="alert" data-testid="checkout-error-announcement">
+          {{ errorAnnouncement }}
+        </p>
+      </ng-template>
+    </ng-container>
+
+    <ng-template #notLoaded>
+      <app-empty-state
+        *ngIf="vm.status === 'error'; else loading"
+        icon="pi-wifi"
+        heading="We couldn't load checkout"
+        message="Prices come from the menu, which didn't load. Check your connection and try again."
+        data-testid="checkout-error"
+      >
+        <button
+          pButton
+          type="button"
+          label="Try again"
+          icon="pi pi-refresh"
+          (click)="retry()"
+        ></button>
+      </app-empty-state>
+    </ng-template>
+
+    <ng-template #loading>
+      <div class="checkout__loading" aria-busy="true" data-testid="checkout-loading">
+        <p class="visually-hidden" role="status">Loading checkout…</p>
+        <app-skeleton-card
+          *ngFor="let s of skeletons; trackBy: trackByIndex"
+          variant="row"
+        ></app-skeleton-card>
+      </div>
+    </ng-template>
+  </div>
+</ng-container>
