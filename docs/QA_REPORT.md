@@ -1,7 +1,8 @@
 # QA Report — Phase 9 Quality Gate
 
 Date: 4 December 2026 · Build: production (`npm run build`), Angular 15.2, served by
-`scripts/serve-dist.mjs` with the real Netlify headers (`src/_headers`) and Brotli compression.
+`scripts/serve-dist.mjs`, the production server (Railway), with the real headers (`src/_headers`) and
+Brotli compression.
 
 ## 1. Summary
 
@@ -101,7 +102,7 @@ cart (with long note), checkout, orders.
 
 **Security.**
 
-- Headers (`src/_headers`, Netlify format; applied locally by `npm run serve:prod` and in e2e):
+- Headers (`src/_headers`; applied by the production server, by `npm run serve:prod` and in e2e):
   - `Content-Security-Policy`: `default-src 'self'`, `script-src 'self'` plus the hash of the one
     inline script, no `unsafe-inline` or `unsafe-eval` for scripts, `object-src 'none'`, `base-uri
 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `require-trusted-types-for 'script'`.
@@ -140,9 +141,20 @@ cart (with long note), checkout, orders.
 - **Screen readers:** NVDA, VoiceOver, TalkBack. Structure, names and live regions are checked by
   axe and unit tests, but nobody has listened to the journey yet.
 - **Real Safari** (macOS/iOS). WebKit is the same engine, but not the same browser.
-- **securityheaders.com grade and Lighthouse on the live, compressed Netlify deploy** (Phase 10).
+- **securityheaders.com grade and Lighthouse on the live Railway deploy** (Phase 10).
 
-## 8. How to reproduce
+## 8. Known minor issues
+
+- **Firefox downloads the menu data twice on a cold start.** `index.html` preloads the three JSON files
+  with `<link rel="preload" as="fetch">`. Chrome reuses these responses for Angular's `HttpClient`
+  requests (XMLHttpRequest); Firefox does not, and logs a "preload not used" warning. The cost is
+  about 4 kB. Angular 15 has no `fetch` backend for `HttpClient` (added in Angular 16.1), which would
+  let Firefox reuse the preloads.
+- **Rare e2e stalls in Firefox when run locally with every core busy** (a `page.evaluate` call that
+  does not return). Not seen in CI. Tests get one retry, and Playwright reports such a test as
+  "flaky".
+
+## 9. How to reproduce
 
 ```bash
 npm ci

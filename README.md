@@ -6,7 +6,7 @@ A modern, **mobile-first** restaurant ordering Progressive Web App built with **
 Customers can browse the menu, search dishes, manage a cart, choose delivery or pickup, and place an order.
 No backend is needed: data comes from mock JSON and state persists in LocalStorage.
 
-> **Live demo:** _the Netlify URL is added here after the first deploy_
+> **Live demo:** _the Railway URL is added here after the first deploy_
 
 "Ember & Thyme" is a fictional restaurant used for demonstration.
 
@@ -86,11 +86,11 @@ flowchart LR
 | RxJS stores over NgRx (ADR-0003)                     | Three small stores do not need actions, reducers and effects                                 | Fewer dev tools                                                                                       |
 | Mock JSON + LocalStorage                             | No backend in scope; a `MenuRepository` interface makes a real API a drop-in change          | Orders exist only in the browser that placed them                                                     |
 | Client-side rendering                                | Simple static hosting; the whole app works offline                                           | Lighthouse performance 86 (home) and 74 (menu) on a slow phone profile; prerendering is the next step |
-| Netlify (ADR-0004)                                   | HTTPS, deploy previews, file-based headers                                                   | Headers live in `src/_headers` (Netlify format)                                                       |
+| Railway + a small Node server (ADR-0005)             | Chosen host; one server for production, local runs and e2e tests                             | The server (about 200 lines) is maintained in this repo; no CDN                                       |
 
 ### Future work
 
-Prerender `/` and `/menu` (Angular Universal) for a faster first paint · a real ordering API and payment ·
+Prerender `/` and `/menu` (Angular Universal) for a faster first paint · a CDN in front of Railway · a real ordering API and payment ·
 item options (sizes, add-ons) · accounts and order tracking · dark mode · i18n.
 
 ## Testing and quality
@@ -105,10 +105,21 @@ item options (sizes, add-ons) · accounts and order tracking · dark mode · i18
 
 ## Deployment
 
-Netlify builds `main` (production) and every pull request (deploy previews) with the settings in
-[`netlify.toml`](netlify.toml): `npm run build` on Node 18.20.8, publishing `dist/restaurant-ordering-pwa`.
-Headers and the SPA fallback come with the build ([`src/_headers`](src/_headers), [`src/_redirects`](src/_redirects)).
-To try the production build locally with the same headers: `npm run build && npm run serve:prod`.
+The app runs on [Railway](https://railway.com) from the [`Dockerfile`](Dockerfile) (ADR-0005):
+
+1. **Build stage:** `npm ci`, `npm run build` and `npm run csp:check` on Node 18.20.8.
+2. **Run stage:** Node 18 Alpine with only the build and [`scripts/serve-dist.mjs`](scripts/serve-dist.mjs), a
+   small server (Node built-ins only) that applies [`src/_headers`](src/_headers), serves deep links,
+   compresses responses, and caches hashed files for a year.
+
+[`railway.json`](railway.json) selects the Dockerfile and a health check on `/`; Railway sets `PORT` and
+provides HTTPS.
+
+**First deploy:** in Railway, create a project from this GitHub repository, then in the service settings
+generate a public domain and turn on **Wait for CI**, so `main` deploys only after the GitHub Actions
+checks pass.
+
+To run the production build locally exactly as in production: `npm run build && npm run serve:prod`.
 
 ## Tech Stack
 
@@ -143,21 +154,21 @@ npm start        # dev server at http://localhost:4200
 
 ## Scripts
 
-| Script               | Purpose                                                                                        |
-| -------------------- | ---------------------------------------------------------------------------------------------- |
-| `npm start`          | Dev server with live reload                                                                    |
-| `npm run build`      | Production build (with service worker and bundle budgets) → `dist/`                            |
-| `npm run serve:prod` | Serve the production build at `http://127.0.0.1:8080` with the Netlify headers and compression |
-| `npm test`           | Unit tests in watch mode                                                                       |
-| `npm run test:ci`    | Headless unit tests with coverage thresholds                                                   |
-| `npm run e2e`        | Playwright tests against the production build (run `npm run build` first)                      |
-| `npm run e2e:report` | Open the last Playwright HTML report                                                           |
-| `npm run lint`       | ESLint (TS + templates, layer-boundary rules, e2e tests)                                       |
-| `npm run format`     | Format all files with Prettier                                                                 |
-| `npm run audit:ci`   | Production dependency audit (fails on new high/critical advisories)                            |
-| `npm run csp:check`  | Built `index.html` matches the Content-Security-Policy in `src/_headers`                       |
-| `npm run lcp:check`  | LCP image preloads in `index.html` match the menu data                                         |
-| `npm run verify`     | Everything the CI `verify` job runs: format, checks, lint, unit tests, build                   |
+| Script               | Purpose                                                                          |
+| -------------------- | -------------------------------------------------------------------------------- |
+| `npm start`          | Dev server with live reload                                                      |
+| `npm run build`      | Production build (with service worker and bundle budgets) → `dist/`              |
+| `npm run serve:prod` | Serve the production build at `http://127.0.0.1:8080` with the production server |
+| `npm test`           | Unit tests in watch mode                                                         |
+| `npm run test:ci`    | Headless unit tests with coverage thresholds                                     |
+| `npm run e2e`        | Playwright tests against the production build (run `npm run build` first)        |
+| `npm run e2e:report` | Open the last Playwright HTML report                                             |
+| `npm run lint`       | ESLint (TS + templates, layer-boundary rules, e2e tests)                         |
+| `npm run format`     | Format all files with Prettier                                                   |
+| `npm run audit:ci`   | Production dependency audit (fails on new high/critical advisories)              |
+| `npm run csp:check`  | Built `index.html` matches the Content-Security-Policy in `src/_headers`         |
+| `npm run lcp:check`  | LCP image preloads in `index.html` match the menu data                           |
+| `npm run verify`     | Everything the CI `verify` job runs: format, checks, lint, unit tests, build     |
 
 Before the first `npm run e2e`, install the browsers once: `npx playwright install chromium firefox webkit`.
 

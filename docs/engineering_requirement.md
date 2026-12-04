@@ -180,7 +180,7 @@ A component **MUST** be promoted from a feature to `shared/` only once a second 
 │   ├── manifest.webmanifest
 │   └── styles.scss                # entry: @use the partials above
 ├── .editorconfig · .eslintrc.json · .prettierrc · .nvmrc · .gitignore
-├── angular.json · tsconfig*.json · ngsw-config.json · netlify.toml
+├── angular.json · tsconfig*.json · ngsw-config.json · Dockerfile · railway.json
 └── package.json · package-lock.json · README.md
 ```
 

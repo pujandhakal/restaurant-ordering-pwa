@@ -64,23 +64,23 @@ ending with an order confirmation. The app must feel like a native food-ordering
 
 ## 2. Technology Decisions
 
-| Concern          | Decision                                                   | Version (pinned)   | Rationale                                                                                                                    |
-| ---------------- | ---------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Framework        | Angular                                                    | `15.2.x`           | Newest version allowed by the brief (13–15). Standalone APIs, typed forms, functional guards, `NgOptimizedImage` all stable. |
-| UI library       | PrimeNG + PrimeIcons                                       | `15.4.x` / `6.0.x` | Preferred by the brief. Major version matches Angular 15.                                                                    |
-| Layout utilities | Custom SCSS mixins + CSS Grid/Flexbox (no PrimeFlex)       | n/a                | PrimeFlex 3 is 360 KB minified and would break the initial bundle budget; the few utilities needed are written in SCSS.      |
-| Language         | TypeScript (strict)                                        | `~4.9.5`           | Angular 15 supports TS `>=4.8 <5.0`.                                                                                         |
-| Reactive         | RxJS                                                       | `~7.8`             | Angular 15 has no Signals, so state is RxJS-based.                                                                           |
-| State management | Lightweight RxJS stores (`BehaviorSubject` + selectors)    | n/a                | Domain is small (menu, cart, order). NgRx would add boilerplate the brief doesn't call for. See ADR-0003.                    |
-| Styling          | SCSS, design tokens as CSS custom properties               | n/a                | Mobile-first `min-width` media queries, themable PrimeNG.                                                                    |
-| PWA              | `@angular/pwa` / `@angular/service-worker`                 | `15.2.x`           | First-party, config-driven caching (`ngsw-config.json`).                                                                     |
-| Unit tests       | Jasmine + Karma (ChromeHeadless in CI)                     | Angular 15 default | Works with Angular 15 out of the box, with no extra config.                                                                  |
-| E2E tests        | Playwright                                                 | latest 1.x         | Mobile device emulation (iPhone/Pixel), runs in CI, covers the 15-step journey.                                              |
-| Lint / format    | `@angular-eslint` 15, ESLint 8, Prettier 3                 | pinned             | Enforces the rules in the engineering doc.                                                                                   |
-| Git hooks        | Husky + lint-staged + commitlint                           | latest             | Conventional Commits, pre-commit lint/format.                                                                                |
-| Runtime (dev/CI) | **Node.js 18 LTS** (`18.20.x`)                             | `.nvmrc`           | Angular 15 supports Node `^14.20 \|\| ^16.13 \|\| ^18.10`. **Node 24 (installed locally) is NOT supported.**                 |
-| Hosting          | Netlify (primary) — Vercel / Firebase Hosting as fallbacks | n/a                | Free HTTPS, SPA rewrites, custom security headers, preview deploys per PR.                                                   |
-| CI               | GitHub Actions                                             | n/a                | Lint → unit test → build → e2e → deploy.                                                                                     |
+| Concern          | Decision                                                                                        | Version (pinned)   | Rationale                                                                                                                    |
+| ---------------- | ----------------------------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Framework        | Angular                                                                                         | `15.2.x`           | Newest version allowed by the brief (13–15). Standalone APIs, typed forms, functional guards, `NgOptimizedImage` all stable. |
+| UI library       | PrimeNG + PrimeIcons                                                                            | `15.4.x` / `6.0.x` | Preferred by the brief. Major version matches Angular 15.                                                                    |
+| Layout utilities | Custom SCSS mixins + CSS Grid/Flexbox (no PrimeFlex)                                            | n/a                | PrimeFlex 3 is 360 KB minified and would break the initial bundle budget; the few utilities needed are written in SCSS.      |
+| Language         | TypeScript (strict)                                                                             | `~4.9.5`           | Angular 15 supports TS `>=4.8 <5.0`.                                                                                         |
+| Reactive         | RxJS                                                                                            | `~7.8`             | Angular 15 has no Signals, so state is RxJS-based.                                                                           |
+| State management | Lightweight RxJS stores (`BehaviorSubject` + selectors)                                         | n/a                | Domain is small (menu, cart, order). NgRx would add boilerplate the brief doesn't call for. See ADR-0003.                    |
+| Styling          | SCSS, design tokens as CSS custom properties                                                    | n/a                | Mobile-first `min-width` media queries, themable PrimeNG.                                                                    |
+| PWA              | `@angular/pwa` / `@angular/service-worker`                                                      | `15.2.x`           | First-party, config-driven caching (`ngsw-config.json`).                                                                     |
+| Unit tests       | Jasmine + Karma (ChromeHeadless in CI)                                                          | Angular 15 default | Works with Angular 15 out of the box, with no extra config.                                                                  |
+| E2E tests        | Playwright                                                                                      | latest 1.x         | Mobile device emulation (iPhone/Pixel), runs in CI, covers the 15-step journey.                                              |
+| Lint / format    | `@angular-eslint` 15, ESLint 8, Prettier 3                                                      | pinned             | Enforces the rules in the engineering doc.                                                                                   |
+| Git hooks        | Husky + lint-staged + commitlint                                                                | latest             | Conventional Commits, pre-commit lint/format.                                                                                |
+| Runtime (dev/CI) | **Node.js 18 LTS** (`18.20.x`)                                                                  | `.nvmrc`           | Angular 15 supports Node `^14.20 \|\| ^16.13 \|\| ^18.10`. **Node 24 (installed locally) is NOT supported.**                 |
+| Hosting          | **Railway** (Docker image + small Node server, ADR-0005); Netlify was the first plan (ADR-0004) | n/a                | HTTPS, health checks, deploys from `main` after CI passes, same server in production and e2e.                                |
+| CI               | GitHub Actions                                                                                  | n/a                | Lint → unit test → build → e2e → deploy.                                                                                     |
 
 > ⚠️ **Lifecycle note:** Angular 15 reached end of long-term support in May 2024, and Node 18 reached end of life in April 2025.
 > The brief requires Angular ≤ 15, so we accept this. To limit the risk we keep dependencies few and run `audit-ci` in CI.
@@ -221,7 +221,7 @@ A phase is complete only when its **exit criteria** and the global **Definition 
 - [x] GitHub Actions `ci.yml`: `npm ci` → format check → lint → test (headless + coverage) → build (prod) → `audit-ci`
 - [x] `audit-ci` gate with a reviewed allowlist of unfixable Angular 15 advisories (ADR-0002)
 - [x] `README.md` (setup, scripts, structure), `LICENSE` (MIT), PR template
-- [x] ADRs: 0001 record architecture decisions, 0002 Angular 15 + standalone (+ accepted security risk), 0003 RxJS stores over NgRx, 0004 Netlify hosting
+- [x] ADRs: 0001 record architecture decisions, 0002 Angular 15 + standalone (+ accepted security risk), 0003 RxJS stores over NgRx, 0004 Netlify hosting (superseded by 0005 Railway in Phase 10)
 
 **Exit criteria:** `npm run lint`, `npm run test:ci`, `npm run build` and `npm run audit:ci` pass locally ✅ and in CI (pending the GitHub push).
 The app runs on `localhost:4200`, and the production build emits `ngsw-worker.js`/`ngsw.json`. Service worker registration is checked in the browser through `npm run serve:prod`.
@@ -249,7 +249,7 @@ The app runs on `localhost:4200`, and the production build emits `ngsw-worker.js
 
 **Exit criteria:** ✅ Shell verified at 360, 390, 768, 1024 and 1440 px with no horizontal overflow and no console errors.
 ✅ Lighthouse (mobile): **Accessibility 100**, Best Practices 100, CLS 0. ✅ 49 unit tests, 91.7 % statement coverage.
-Performance is 66 locally because `http-server` serves uncompressed files; it is re-measured on the compressed Netlify deploy in Phase 9.
+Performance is 66 locally because `http-server` serves uncompressed files; it was re-measured with compression in Phase 9 (see the QA report).
 
 ---
 
@@ -386,9 +386,9 @@ Results and evidence: [`docs/QA_REPORT.md`](QA_REPORT.md).
 
 ### Phase 10 — Deployment & Submission (Brief §6–8) ☐
 
-- [ ] Netlify site connected to GitHub: production deploy from `main`, **preview deploys on PRs**
-- [x] `netlify.toml` (build command, publish directory, Node 18). The SPA fallback (`src/_redirects`) and security headers (`src/_headers`) ship with the build since Phase 9
-- [x] Deploy safety instead of a hard CI gate: Netlify builds independently, so `main` only receives commits verified locally (`npm run verify`), CI with e2e runs on every push, and a bad deploy is rolled back in one click (ADR-0004)
+- [x] Hosting moved to **Railway** at the owner's request (ADR-0005): two-stage `Dockerfile` (build on Node 18, run Node 18 Alpine as a non-root user), `railway.json` (health check, restart policy), `.dockerignore`
+- [x] Production server `scripts/serve-dist.mjs`: `_headers`, SPA fallback, 404 for missing files, Brotli/gzip, ETag/304, one-year cache for hashed files and `no-cache` for the rest, GET/HEAD only, graceful shutdown; covered by `e2e/specs/server.spec.ts`
+- [ ] Railway project connected to GitHub: production deploy from `main` with **Wait for CI**; public domain generated (needs the owner's Railway account)
 - [x] Final **README**: screenshots (mobile and desktop), features, architecture diagram, tech decisions, run/test/build instructions, folder structure, trade-offs and future work. Live URL to add after the first deploy
 - [ ] Repository hygiene: description, topics, license, no secrets, clean history with Conventional Commits, tagged `v1.0.0` release
 - [ ] Verify the live URL in an incognito window on mobile data: install the PWA and place an order
@@ -438,7 +438,7 @@ config/data change (`APP_CONFIG` or `assets/data/restaurant.json`) and can be re
 | 1   | Restaurant brand         | **Ember & Thyme**, a fictional wood-fired kitchen (pizza, burgers, bowls, sides, desserts, drinks). Brand colour `#c2410c` | `restaurant.json`, manifest, `index.html` |
 | 2   | Currency & locale        | **USD**, `en-US`                                                                                                           | `APP_CONFIG`                              |
 | 3   | Tax & fees               | Tax **8 %** · delivery fee **$2.99** · free delivery from **$35.00** · minimum order **$10.00** · pickup fee $0            | `restaurant.json` (minor units)           |
-| 4   | Hosting                  | **Netlify** (ADR-0004)                                                                                                     | `netlify.toml` (Phase 10)                 |
+| 4   | Hosting                  | **Railway** (ADR-0005; Netlify in ADR-0004 superseded)                                                                     | `Dockerfile`, `railway.json`              |
 | 5   | Item detail presentation | Full page on mobile/tablet, centred panel layout on `lg+` (same route `/menu/:itemSlug`)                                   | `features/menu`                           |
 | 6   | Restaurant timings       | Prep 15–20 min (pickup), delivery 30–40 min; open daily 11:00–22:00                                                        | `restaurant.json`                         |
 | 7   | Food imagery             | **Licensed stock photos** (CC0 / CC BY via Openverse), one per item + hero; replace with the restaurant's own photos later | `assets/images`, `IMAGE_CREDITS.md`       |

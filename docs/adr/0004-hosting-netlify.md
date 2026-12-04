@@ -1,6 +1,6 @@
 # 0004. Host on Netlify
 
-- **Status:** Accepted
+- **Status:** Superseded by [0005](0005-hosting-railway.md) (the owner chose Railway)
 - **Date:** 2026-12-03
 
 ## Context
