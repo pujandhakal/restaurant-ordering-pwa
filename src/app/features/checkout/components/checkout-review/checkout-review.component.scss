@@ -45,7 +45,11 @@
 }
 
 .review__edit {
+  display: inline-flex;
   align-self: flex-start;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
   color: var(--color-primary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);

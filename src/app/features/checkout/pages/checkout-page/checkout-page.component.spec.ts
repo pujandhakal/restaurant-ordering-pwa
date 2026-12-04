@@ -174,6 +174,19 @@ describe('CheckoutPageComponent', () => {
     discardPeriodicTasks(); // pending draft save
   }));
 
+  it('should group each set of radios by name (arrow keys move between them)', fakeAsync(() => {
+    cart.add(margherita, 2);
+    open();
+    choosePickup();
+
+    const names = Array.from(
+      el().querySelectorAll<HTMLInputElement>('input[type="radio"]'),
+      (radio) => radio.name,
+    );
+    expect(names).toEqual(['fulfilmentType', 'fulfilmentType', 'when', 'when']);
+    discardPeriodicTasks();
+  }));
+
   it('should place a delivery order once and go to the confirmation', fakeAsync(() => {
     cart.add(pepperoni);
     open();
