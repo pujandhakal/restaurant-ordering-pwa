@@ -35,6 +35,11 @@ const COLOR_MAP = {
   '#F8F9FA': '#FBF8F5', // subtle background
   '#CED4DA': '#D6CEC5', // input borders
   '#B1B3F8': '#FDBA74', // button focus ring (outer)
+  // Danger buttons: Lara's #EF4444 is 3.6:1 on the page background (text buttons) and 3.8:1 under
+  // white text. One step darker each. Order matters: replacements run top to bottom.
+  '#B91C1C': '#7F1D1D', // danger active
+  '#DC2626': '#991B1B', // danger hover
+  '#EF4444': '#B91C1C', // danger (6.4:1 with white text)
   // Message / toast text: Lara's severity colours fail WCAG AA on their tinted backgrounds
   // (2.7–3.5:1). These reach at least 4.5:1 on the same backgrounds.
   '#696CFF': '#1D4ED8', // info (on #EFF6FF)
@@ -46,6 +51,7 @@ const COLOR_MAP = {
 
 const RGBA_MAP = {
   'rgba(99, 102, 241,': 'rgba(194, 65, 12,',
+  'rgba(239, 68, 68,': 'rgba(185, 28, 28,',
 };
 
 const SYSTEM_FONT_QUOTED =

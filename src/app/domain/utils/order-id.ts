@@ -18,3 +18,10 @@ export function generateOrderId(random: RandomSource, length = 6): string {
   }
   return `ORD-${suffix}`;
 }
+
+const ORDER_ID = new RegExp(`^ORD-[${ALPHABET}]{6}$`);
+
+/** Whether `value` looks like an order reference we issue (for validating links before lookup). */
+export function isOrderId(value: unknown): value is string {
+  return typeof value === 'string' && ORDER_ID.test(value);
+}

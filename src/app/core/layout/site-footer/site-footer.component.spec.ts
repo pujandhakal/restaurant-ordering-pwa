@@ -15,6 +15,7 @@ describe('SiteFooterComponent', () => {
     const el: HTMLElement = fixture.nativeElement;
 
     expect(el.textContent).toContain('© 2031 Ember & Thyme');
+    expect(el.querySelector('[data-testid="footer-orders"]')?.getAttribute('href')).toBe('/orders');
     expect(el.querySelector('[data-testid="footer-credits"]')?.getAttribute('href')).toBe(
       '/credits',
     );

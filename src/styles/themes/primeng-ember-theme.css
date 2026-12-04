@@ -2288,51 +2288,51 @@ p-treeselect.p-treeselect-clearable .p-treeselect-clear-icon {
 
 .p-button.p-button-danger, .p-buttonset.p-button-danger > .p-button, .p-splitbutton.p-button-danger > .p-button {
   color: #ffffff;
-  background: #EF4444;
-  border: 1px solid #EF4444;
+  background: #B91C1C;
+  border: 1px solid #B91C1C;
 }
 .p-button.p-button-danger:enabled:hover, .p-buttonset.p-button-danger > .p-button:enabled:hover, .p-splitbutton.p-button-danger > .p-button:enabled:hover {
-  background: #DC2626;
+  background: #991B1B;
   color: #ffffff;
-  border-color: #DC2626;
+  border-color: #991B1B;
 }
 .p-button.p-button-danger:enabled:focus, .p-buttonset.p-button-danger > .p-button:enabled:focus, .p-splitbutton.p-button-danger > .p-button:enabled:focus {
   box-shadow: 0 0 0 0.2rem #FECACA;
 }
 .p-button.p-button-danger:enabled:active, .p-buttonset.p-button-danger > .p-button:enabled:active, .p-splitbutton.p-button-danger > .p-button:enabled:active {
-  background: #B91C1C;
+  background: #7F1D1D;
   color: #ffffff;
-  border-color: #B91C1C;
+  border-color: #7F1D1D;
 }
 .p-button.p-button-danger.p-button-outlined, .p-buttonset.p-button-danger > .p-button.p-button-outlined, .p-splitbutton.p-button-danger > .p-button.p-button-outlined {
   background-color: transparent;
-  color: #EF4444;
+  color: #B91C1C;
   border: 1px solid;
 }
 .p-button.p-button-danger.p-button-outlined:enabled:hover, .p-buttonset.p-button-danger > .p-button.p-button-outlined:enabled:hover, .p-splitbutton.p-button-danger > .p-button.p-button-outlined:enabled:hover {
-  background: rgba(239, 68, 68, 0.04);
-  color: #EF4444;
+  background: rgba(185, 28, 28, 0.04);
+  color: #B91C1C;
   border: 1px solid;
 }
 .p-button.p-button-danger.p-button-outlined:enabled:active, .p-buttonset.p-button-danger > .p-button.p-button-outlined:enabled:active, .p-splitbutton.p-button-danger > .p-button.p-button-outlined:enabled:active {
-  background: rgba(239, 68, 68, 0.16);
-  color: #EF4444;
+  background: rgba(185, 28, 28, 0.16);
+  color: #B91C1C;
   border: 1px solid;
 }
 .p-button.p-button-danger.p-button-text, .p-buttonset.p-button-danger > .p-button.p-button-text, .p-splitbutton.p-button-danger > .p-button.p-button-text {
   background-color: transparent;
-  color: #EF4444;
+  color: #B91C1C;
   border-color: transparent;
 }
 .p-button.p-button-danger.p-button-text:enabled:hover, .p-buttonset.p-button-danger > .p-button.p-button-text:enabled:hover, .p-splitbutton.p-button-danger > .p-button.p-button-text:enabled:hover {
-  background: rgba(239, 68, 68, 0.04);
+  background: rgba(185, 28, 28, 0.04);
   border-color: transparent;
-  color: #EF4444;
+  color: #B91C1C;
 }
 .p-button.p-button-danger.p-button-text:enabled:active, .p-buttonset.p-button-danger > .p-button.p-button-text:enabled:active, .p-splitbutton.p-button-danger > .p-button.p-button-text:enabled:active {
-  background: rgba(239, 68, 68, 0.16);
+  background: rgba(185, 28, 28, 0.16);
   border-color: transparent;
-  color: #EF4444;
+  color: #B91C1C;
 }
 
 .p-button.p-button-link {
@@ -2652,31 +2652,31 @@ p-treeselect.p-treeselect-clearable .p-treeselect-clear-icon {
 
 .p-splitbutton.p-button-danger.p-button-outlined > .p-button {
   background-color: transparent;
-  color: #EF4444;
+  color: #B91C1C;
   border: 1px solid;
 }
 .p-splitbutton.p-button-danger.p-button-outlined > .p-button:enabled:hover, .p-splitbutton.p-button-danger.p-button-outlined > .p-button:not(button):not(a):not(.p-disabled):hover {
-  background: rgba(239, 68, 68, 0.04);
-  color: #EF4444;
+  background: rgba(185, 28, 28, 0.04);
+  color: #B91C1C;
 }
 .p-splitbutton.p-button-danger.p-button-outlined > .p-button:enabled:active, .p-splitbutton.p-button-danger.p-button-outlined > .p-button:not(button):not(a):not(.p-disabled):active {
-  background: rgba(239, 68, 68, 0.16);
-  color: #EF4444;
+  background: rgba(185, 28, 28, 0.16);
+  color: #B91C1C;
 }
 .p-splitbutton.p-button-danger.p-button-text > .p-button {
   background-color: transparent;
-  color: #EF4444;
+  color: #B91C1C;
   border-color: transparent;
 }
 .p-splitbutton.p-button-danger.p-button-text > .p-button:enabled:hover, .p-splitbutton.p-button-danger.p-button-text > .p-button:not(button):not(a):not(.p-disabled):hover {
-  background: rgba(239, 68, 68, 0.04);
+  background: rgba(185, 28, 28, 0.04);
   border-color: transparent;
-  color: #EF4444;
+  color: #B91C1C;
 }
 .p-splitbutton.p-button-danger.p-button-text > .p-button:enabled:active, .p-splitbutton.p-button-danger.p-button-text > .p-button:not(button):not(a):not(.p-disabled):active {
-  background: rgba(239, 68, 68, 0.16);
+  background: rgba(185, 28, 28, 0.16);
   border-color: transparent;
-  color: #EF4444;
+  color: #B91C1C;
 }
 
 .p-carousel .p-carousel-content .p-carousel-prev,
@@ -6181,7 +6181,7 @@ p-treeselect.p-treeselect-clearable .p-treeselect-clear-icon {
   color: #ffffff;
 }
 .p-badge.p-badge-danger {
-  background-color: #EF4444;
+  background-color: #B91C1C;
   color: #ffffff;
 }
 .p-badge.p-badge-lg {
@@ -6312,7 +6312,7 @@ p-treeselect.p-treeselect-clearable .p-treeselect-clear-icon {
   color: #ffffff;
 }
 .p-tag.p-tag-danger {
-  background-color: #EF4444;
+  background-color: #B91C1C;
   color: #ffffff;
 }
 .p-tag .p-tag-icon {

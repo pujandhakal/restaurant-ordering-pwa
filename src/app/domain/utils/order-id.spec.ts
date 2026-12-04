@@ -1,4 +1,4 @@
-import { generateOrderId } from './order-id';
+import { generateOrderId, isOrderId } from './order-id';
 
 describe('generateOrderId', () => {
   it('should produce ORD- followed by unambiguous characters', () => {
@@ -19,5 +19,21 @@ describe('generateOrderId', () => {
 
     expect(generateOrderId(source, 4)).toBe('ORD-3333');
     expect(call).toBe(2);
+  });
+
+  it('should recognise issued order references only', () => {
+    expect(isOrderId('ORD-7K3F9Q')).toBeTrue();
+    for (const bad of [
+      'ORD-7K3F9',
+      'ORD-7K3F9QQ',
+      'ord-7k3f9q',
+      'ORD-0K3F9Q',
+      'ORD-7K3F9U',
+      '',
+      null,
+      42,
+    ]) {
+      expect(isOrderId(bad)).withContext(String(bad)).toBeFalse();
+    }
   });
 });

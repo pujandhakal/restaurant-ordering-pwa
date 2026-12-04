@@ -1,0 +1,195 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.confirm {
+  @include container;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.confirm__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+// Success mark: the circle and tick draw themselves (skipped with reduced motion).
+.confirm__check {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-2);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.confirm__check-circle {
+  stroke: var(--color-success);
+  stroke-width: 3;
+  fill: var(--color-success-soft);
+}
+
+.confirm__check-mark {
+  stroke: var(--color-success);
+  stroke-width: 4;
+}
+
+@include motion-safe {
+  .confirm__check-circle {
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+    animation: draw 600ms var(--ease-emphasized) forwards;
+  }
+
+  .confirm__check-mark {
+    stroke-dasharray: 34;
+    stroke-dashoffset: 34;
+    animation: draw 360ms var(--ease-emphasized) 450ms forwards;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.confirm__title {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+}
+
+.confirm__lead {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.confirm__reference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.confirm__reference-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.confirm__reference-value {
+  font-size: var(--font-size-xl);
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm__eta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.confirm__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+
+  @include respond-to('md') {
+    padding: var(--space-6);
+  }
+
+  // The summary sits inside this panel: drop its own card frame.
+  ::ng-deep .summary {
+    padding: 0;
+    border: 0;
+  }
+}
+
+.panel__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+
+  @include respond-to('sm') {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  dd {
+    margin: 0 0 var(--space-3);
+    overflow-wrap: anywhere;
+  }
+}
+
+.details__note {
+  display: block;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.confirm__link {
+  @include touch-target;
+
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.confirm__demo {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}

@@ -19,7 +19,8 @@ import { MoneyPipe } from '../../pipes/money.pipe';
 export class OrderSummaryComponent {
   @Input() pricing!: PriceBreakdown;
   @Input() fulfilmentType: FulfilmentType = 'delivery';
-  @Input() taxRateBasisPoints: BasisPoints = 0;
+  /** Shown next to "Tax" when known; `null` for snapshots that only store the amount. */
+  @Input() taxRateBasisPoints: BasisPoints | null = null;
   @Input() heading = 'Order summary';
   @Input() headingLevel: 2 | 3 = 2;
   /** Show "Add $x more for free delivery" when it applies. */
@@ -30,9 +31,11 @@ export class OrderSummaryComponent {
     return `${count} ${count === 1 ? 'item' : 'items'}`;
   }
 
-  /** "8%", "8.75%". */
-  get taxRateLabel(): string {
-    return `${Number((this.taxRateBasisPoints / 100).toFixed(2))}%`;
+  /** "Tax (8%)", "Tax (8.75%)", or "Tax" when the rate is unknown. */
+  get taxLabel(): string {
+    return this.taxRateBasisPoints === null
+      ? 'Tax'
+      : `Tax (${Number((this.taxRateBasisPoints / 100).toFixed(2))}%)`;
   }
 
   get isDelivery(): boolean {

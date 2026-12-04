@@ -27,6 +27,11 @@ export const APP_ROUTES: Routes = [
     loadChildren: () => import('@features/checkout/checkout.routes').then((m) => m.CHECKOUT_ROUTES),
   },
   {
+    path: 'orders',
+    loadChildren: () =>
+      import('@features/order-confirmation/order-confirmation.routes').then((m) => m.ORDER_ROUTES),
+  },
+  {
     path: 'credits',
     loadChildren: () => import('@features/credits/credits.routes').then((m) => m.CREDITS_ROUTES),
   },

@@ -22,7 +22,7 @@ const PRICING: PriceBreakdown = {
     <app-order-summary
       [pricing]="pricing"
       [fulfilmentType]="type"
-      [taxRateBasisPoints]="825"
+      [taxRateBasisPoints]="taxRate"
       [headingLevel]="level"
       [showFreeDeliveryHint]="hint"
     >
@@ -35,6 +35,7 @@ class HostComponent {
   type: FulfilmentType = 'delivery';
   level: 2 | 3 = 2;
   hint = true;
+  taxRate: number | null = 825;
 }
 
 describe('OrderSummaryComponent', () => {
@@ -82,10 +83,12 @@ describe('OrderSummaryComponent', () => {
     expect(text('summary-delivery')).toBe('No fee');
   });
 
-  it('should hide the free-delivery hint on request', () => {
+  it('should hide the free-delivery hint and an unknown tax rate on request', () => {
     fixture.componentInstance.hint = false;
+    fixture.componentInstance.taxRate = null;
     fixture.detectChanges();
 
     expect(text('summary-free-delivery')).toBe('');
+    expect((fixture.nativeElement as HTMLElement).textContent).toMatch(/Tax\s*\$2\.00/);
   });
 });

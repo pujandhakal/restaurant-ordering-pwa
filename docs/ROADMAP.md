@@ -340,15 +340,15 @@ Also fixed along the way: the PrimeNG theme's toast and message colours failed W
 
 ---
 
-### Phase 7 — Order Confirmation (journey step 15) ☐
+### Phase 7 — Order Confirmation (journey step 15) ☑
 
-- [ ] Success illustration/animation, **order number**, estimated ready/delivery time
-- [ ] Order summary snapshot (prices as charged), customer and fulfilment details
-- [ ] "Back to home" / "Order again" actions; browser back does not resubmit
-- [ ] `orderExistsGuard` (invalid or unknown ID → not-found or home)
-- [ ] Optional: "Recent orders" list from LocalStorage
+- [x] Success mark (drawn with SVG; static with reduced motion), **order number** with "Copy", estimated time: a delivery window, an ASAP pickup window or the chosen pickup time (`getOrderEta`; an order placed while closed counts from the next opening)
+- [x] Order summary snapshot (prices as charged, not current menu prices), customer and fulfilment details, payment method
+- [x] "Order again" (re-adds the dishes still on the menu, with their notes), "Back to home", "All your orders"; checkout is replaced in history, so browser back cannot resubmit
+- [x] `orderExistsGuard`: a malformed or unknown reference goes to `/orders`, which says the order is not on this device (orders live only in this browser)
+- [x] "Your orders" page (`/orders`, linked from the footer): newest first, opens each confirmation, "Clear history" with confirmation
 
-**Exit criteria:** The confirmation survives a page reload. The cart is empty after the order. The journey's 15 steps pass manually on a real phone.
+**Exit criteria:** ✅ The confirmation survives a page reload (scripted Chrome run). ✅ The cart is empty after the order. ✅ axe reports no violations on the confirmation and order pages; this also caught a contrast failure in PrimeNG's danger colour (3.6:1, also on "Clear cart"), now darkened in the theme generator. ⚠️ The 15-step journey on a real phone is still to do; it is part of the Phase 9 device pass.
 
 ---
 
@@ -375,7 +375,7 @@ completes a full order in **airplane mode** after the first visit. The update to
 - [ ] **Responsive matrix:** 320, 360, 390, 414 (phones) · 768, 820 (tablets) · 1024, 1280, 1440+ (desktop), portrait and landscape
 - [ ] **Real devices:** Android Chrome, iOS Safari (installed PWA mode as well)
 - [ ] **Accessibility (WCAG 2.1 AA):** axe scan has 0 serious issues; keyboard-only run of the full journey; focus management on route change; colour contrast; touch targets ≥ 44 px
-- [ ] **Performance:** Lighthouse mobile — Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90; bundle within budgets; `source-map-explorer` review
+- [ ] **Performance:** Lighthouse mobile — Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90; bundle within budgets (at Phase 7, `main` is 420.1 kB against a 420 kB warning: `@angular/core` 110 kB, `@angular/router` 70 kB, `@angular/animations` 60 kB for the toast, PrimeNG 45 kB, so animations and the toast are the first candidates for lazy loading); `source-map-explorer` review
 - [ ] **Security:** CSP and security headers verified (securityheaders.com grade A; allow the inline hero-preload script in `index.html` by hash); `npm audit --omit=dev` shows no high or critical issues; no `bypassSecurityTrust*`; LocalStorage tamper tests
 - [ ] **Playwright e2e:** full 15-step journey on _Pixel 7_ and _iPhone 14_ emulation + desktop Chrome; empty-cart guard; delivery vs pickup totals; offline reload
 - [ ] Cross-browser smoke test: Chrome, Edge, Firefox, Safari

@@ -1,0 +1,63 @@
+<div class="orders" *ngIf="vm$ | async as vm">
+  <h1 class="orders__title">Your orders</h1>
+
+  <div *ngIf="vm.missing" class="orders__notice" role="status" data-testid="orders-missing">
+    <i class="pi pi-info-circle" aria-hidden="true"></i>
+    <p>
+      We couldn't find order <strong>{{ vm.missing }}</strong> on this device. Orders are saved only
+      in the browser they were placed in.
+    </p>
+  </div>
+
+  <app-empty-state
+    *ngIf="vm.orders.length === 0; else list"
+    icon="pi-history"
+    heading="No orders yet"
+    message="Orders you place on this device will appear here."
+    data-testid="orders-empty"
+  >
+    <a pButton routerLink="/menu" label="Browse the menu" icon="pi pi-book"></a>
+  </app-empty-state>
+
+  <ng-template #list>
+    <ul class="orders__list" data-testid="orders-list">
+      <li *ngFor="let order of vm.orders; trackBy: trackById">
+        <a
+          class="order"
+          [routerLink]="['/orders', order.id]"
+          [attr.data-testid]="'orders-item-' + order.id"
+        >
+          <span class="order__main">
+            <strong class="order__id">{{ order.id }}</strong>
+            <span class="order__meta">{{ order.placedAt | date: 'MMM d, y, h:mm a' }}</span>
+            <span class="order__meta">
+              {{ order.fulfilmentLabel }} · {{ order.itemCount }}
+              {{ order.itemCount === 1 ? 'item' : 'items' }}
+            </span>
+          </span>
+          <span class="order__total">{{ order.totalMinor | money }}</span>
+          <i class="pi pi-angle-right order__chevron" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+
+    <div class="orders__footer">
+      <p class="orders__privacy">Saved only in this browser.</p>
+      <button
+        pButton
+        type="button"
+        class="p-button-text p-button-danger p-button-sm"
+        icon="pi pi-trash"
+        label="Clear history"
+        data-testid="orders-clear"
+        (click)="confirmClear()"
+      ></button>
+    </div>
+  </ng-template>
+</div>
+
+<p-confirmDialog [breakpoints]="dialogBreakpoints" [style]="{ width: '28rem' }">
+  <!-- Icon templates: PrimeNG 15 renders string icons twice in this dialog. -->
+  <ng-template pTemplate="accepticon"><i class="pi pi-trash" aria-hidden="true"></i></ng-template>
+  <ng-template pTemplate="rejecticon"><i class="pi pi-times" aria-hidden="true"></i></ng-template>
+</p-confirmDialog>

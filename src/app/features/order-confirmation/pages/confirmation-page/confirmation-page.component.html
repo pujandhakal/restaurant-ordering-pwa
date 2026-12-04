@@ -1,0 +1,118 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <div class="confirm" [attr.data-testid]="'order-' + vm.order.id">
+    <header class="confirm__hero">
+      <svg class="confirm__check" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+        <circle class="confirm__check-circle" cx="26" cy="26" r="24" />
+        <path class="confirm__check-mark" d="M15 27l7 7 15-15" />
+      </svg>
+      <h1 class="confirm__title">Thank you{{ vm.firstName ? ', ' + vm.firstName : '' }}!</h1>
+      <p class="confirm__lead">Your order is confirmed.</p>
+
+      <div class="confirm__reference">
+        <span class="confirm__reference-label">Order number</span>
+        <strong class="confirm__reference-value" data-testid="order-number">{{
+          vm.order.id
+        }}</strong>
+        <button
+          *ngIf="canCopy"
+          pButton
+          type="button"
+          class="p-button-text p-button-sm"
+          icon="pi pi-copy"
+          label="Copy"
+          [attr.aria-label]="'Copy order number ' + vm.order.id"
+          data-testid="order-copy"
+          (click)="copyReference(vm.order.id)"
+        ></button>
+      </div>
+
+      <p class="confirm__eta" data-testid="order-eta">
+        <i class="pi pi-clock" aria-hidden="true"></i>{{ vm.etaLabel }}
+      </p>
+    </header>
+
+    <div class="confirm__layout">
+      <section class="panel" aria-labelledby="order-details-title">
+        <h2 id="order-details-title" class="panel__title">Details</h2>
+        <dl class="details">
+          <ng-container *ngIf="vm.order.fulfilment.type === 'delivery'; else pickup">
+            <dt>Delivery to</dt>
+            <dd data-testid="order-fulfilment">
+              {{ vm.order.fulfilment.address.street }}<br />
+              {{ vm.order.fulfilment.address.area }}, {{ vm.order.fulfilment.address.city }}
+              <ng-container *ngIf="vm.order.fulfilment.address.landmark">
+                <br />Near {{ vm.order.fulfilment.address.landmark }}
+              </ng-container>
+              <span *ngIf="vm.order.fulfilment.address.instructions" class="details__note">
+                “{{ vm.order.fulfilment.address.instructions }}”
+              </span>
+            </dd>
+          </ng-container>
+          <ng-template #pickup>
+            <dt>Pickup from</dt>
+            <dd data-testid="order-fulfilment">
+              <ng-container *ngIf="vm.restaurant; else restaurantName">
+                {{ vm.restaurant.name }}<br />
+                {{ vm.restaurant.address.line1 }}, {{ vm.restaurant.address.city }}
+              </ng-container>
+              <ng-template #restaurantName>The restaurant</ng-template>
+            </dd>
+          </ng-template>
+
+          <dt>Contact</dt>
+          <dd data-testid="order-contact">
+            {{ vm.order.customer.fullName }}<br />
+            {{ vm.order.customer.phone }}
+            <ng-container *ngIf="vm.order.customer.email">
+              <br />{{ vm.order.customer.email }}
+            </ng-container>
+          </dd>
+
+          <dt>Payment</dt>
+          <dd data-testid="order-payment">{{ vm.paymentLabel }}</dd>
+
+          <dt>Placed</dt>
+          <dd>{{ vm.order.placedAt | date: 'MMM d, y, h:mm a' }}</dd>
+        </dl>
+      </section>
+
+      <section class="panel" aria-labelledby="order-items-title">
+        <h2 id="order-items-title" class="panel__title">Your order</h2>
+        <app-order-lines [lines]="vm.order.lines"></app-order-lines>
+        <app-order-summary
+          heading="Total"
+          [headingLevel]="3"
+          [pricing]="vm.order.pricing"
+          [fulfilmentType]="vm.order.fulfilment.type"
+          [showFreeDeliveryHint]="false"
+        ></app-order-summary>
+      </section>
+    </div>
+
+    <div class="confirm__actions">
+      <button
+        pButton
+        type="button"
+        icon="pi pi-replay"
+        label="Order again"
+        data-testid="order-again"
+        [disabled]="!vm.restaurant"
+        (click)="orderAgain(vm.order.lines)"
+      ></button>
+      <a
+        pButton
+        class="p-button-outlined"
+        routerLink="/"
+        icon="pi pi-home"
+        label="Back to home"
+        data-testid="order-home"
+      ></a>
+      <a class="confirm__link" routerLink="/orders" data-testid="order-history">
+        All your orders
+      </a>
+    </div>
+    <p class="confirm__demo">
+      Demo restaurant: this order was not sent anywhere. It is saved only in this browser.
+    </p>
+  </div>
+</ng-container>

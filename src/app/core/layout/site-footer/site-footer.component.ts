@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { APP_CONFIG } from '../../config/app-config';
 import { CLOCK } from '../../config/platform.tokens';
 
-/** Site-wide footer: copyright, the fictional-business notice and the (licence-required) image credits link. */
+/** Site-wide footer: copyright, the fictional-business notice, past orders and the (licence-required) image credits. */
 @Component({
   selector: 'app-site-footer',
   standalone: true,
@@ -15,7 +15,12 @@ import { CLOCK } from '../../config/platform.tokens';
         <p class="footer__copy">
           © {{ year }} {{ appName }}. A demo restaurant; orders are not sent anywhere.
         </p>
-        <a class="footer__link" routerLink="/credits" data-testid="footer-credits">Image credits</a>
+        <nav class="footer__links" aria-label="More">
+          <a class="footer__link" routerLink="/orders" data-testid="footer-orders">Your orders</a>
+          <a class="footer__link" routerLink="/credits" data-testid="footer-credits">
+            Image credits
+          </a>
+        </nav>
       </div>
     </footer>
   `,
