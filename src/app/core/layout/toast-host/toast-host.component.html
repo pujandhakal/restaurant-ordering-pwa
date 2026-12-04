@@ -1,0 +1,36 @@
+<div class="toasts" aria-live="polite" aria-relevant="additions" data-testid="toasts">
+  <div
+    *ngFor="let toast of toasts$ | async; trackBy: trackById"
+    class="toast toast--{{ toast.severity }}"
+    [attr.role]="toast.severity === 'error' || toast.severity === 'warn' ? 'alert' : 'status'"
+    data-testid="toast"
+    (mouseenter)="notifications.pause(toast.id)"
+    (mouseleave)="notifications.resume(toast.id)"
+    (focusin)="notifications.pause(toast.id)"
+    (focusout)="notifications.resume(toast.id)"
+  >
+    <i class="toast__icon pi {{ toast.icon }}" aria-hidden="true"></i>
+    <div class="toast__text">
+      <p class="toast__summary">{{ toast.summary }}</p>
+      <p *ngIf="toast.detail" class="toast__detail">{{ toast.detail }}</p>
+    </div>
+    <button
+      *ngIf="toast.actionLabel"
+      type="button"
+      class="toast__action"
+      data-testid="toast-action"
+      (click)="notifications.runAction(toast.id)"
+    >
+      {{ toast.actionLabel }}
+    </button>
+    <button
+      type="button"
+      class="toast__close"
+      aria-label="Dismiss notification"
+      data-testid="toast-close"
+      (click)="notifications.dismiss(toast.id)"
+    >
+      <i class="pi pi-times" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>

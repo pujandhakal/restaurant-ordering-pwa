@@ -1,0 +1,36 @@
+<dialog
+  #dialog
+  class="dialog"
+  [attr.aria-labelledby]="id + '-title'"
+  [attr.aria-describedby]="id + '-message'"
+  (close)="onClose()"
+>
+  <div class="dialog__panel">
+    <div class="dialog__body">
+      <i class="dialog__icon pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <h2 [id]="id + '-title'" class="dialog__title">{{ heading }}</h2>
+      <p [id]="id + '-message'" class="dialog__message">{{ message }}</p>
+    </div>
+    <!-- The safe choice comes first: showModal() focuses the first focusable element. -->
+    <form method="dialog" class="dialog__actions">
+      <button
+        pButton
+        type="submit"
+        value="cancel"
+        class="p-button-text"
+        icon="pi pi-times"
+        [label]="rejectLabel"
+        data-testid="confirm-reject"
+      ></button>
+      <button
+        pButton
+        type="submit"
+        value="confirm"
+        class="p-button-danger"
+        [icon]="acceptIcon"
+        [label]="acceptLabel"
+        data-testid="confirm-accept"
+      ></button>
+    </form>
+  </div>
+</dialog>

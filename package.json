@@ -24,7 +24,8 @@
     "audit:ci": "audit-ci --config audit-ci.jsonc",
     "theme:build": "node scripts/generate-primeng-theme.mjs",
     "theme:check": "node scripts/generate-primeng-theme.mjs --check",
-    "verify": "npm run format:check && npm run theme:check && npm run lint && npm run test:ci && npm run build",
+    "lcp:check": "node scripts/check-lcp-preloads.mjs",
+    "verify": "npm run format:check && npm run theme:check && npm run lcp:check && npm run lint && npm run test:ci && npm run build",
     "prepare": "husky"
   },
   "lint-staged": {

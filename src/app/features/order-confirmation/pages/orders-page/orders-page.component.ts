@@ -4,11 +4,10 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NotificationService } from '@core/services/notification.service';
 import { Order } from '@domain/models';
 import { OrderStore } from '@domain/state/order.store';
+import { ConfirmDialogComponent } from '@shared/components/confirm-dialog/confirm-dialog.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { MoneyPipe } from '@shared/pipes/money.pipe';
-import { ConfirmationService, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { combineLatest, map, Observable } from 'rxjs';
 
 export interface OrderListItem {
@@ -37,12 +36,10 @@ export interface OrdersViewModel {
     NgIf,
     RouterLink,
     ButtonModule,
-    ConfirmDialogModule,
-    SharedModule,
+    ConfirmDialogComponent,
     EmptyStateComponent,
     MoneyPipe,
   ],
-  providers: [ConfirmationService],
   templateUrl: './orders-page.component.html',
   styleUrls: ['./orders-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,10 +47,7 @@ export interface OrdersViewModel {
 export class OrdersPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly orders = inject(OrderStore);
-  private readonly confirmation = inject(ConfirmationService);
   private readonly notifications = inject(NotificationService);
-
-  readonly dialogBreakpoints = { '575px': 'calc(100vw - 2rem)' };
 
   readonly vm$: Observable<OrdersViewModel> = combineLatest([
     this.orders.orders$,
@@ -69,21 +63,10 @@ export class OrdersPageComponent {
     return order.id;
   }
 
-  confirmClear(): void {
-    this.confirmation.confirm({
-      header: 'Clear your order history?',
-      message: 'Your past orders will be removed from this device. This cannot be undone.',
-      icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Clear history',
-      rejectLabel: 'Keep orders',
-      acceptButtonStyleClass: 'p-button-danger',
-      rejectButtonStyleClass: 'p-button-text',
-      defaultFocus: 'reject',
-      accept: () => {
-        this.orders.clearHistory();
-        this.notifications.info('Order history cleared');
-      },
-    });
+  /** Called once the "Clear your order history?" dialog is confirmed. */
+  clearHistory(): void {
+    this.orders.clearHistory();
+    this.notifications.info('Order history cleared');
   }
 }
 

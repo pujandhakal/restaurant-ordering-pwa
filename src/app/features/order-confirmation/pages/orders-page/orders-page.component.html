@@ -50,14 +50,18 @@
         icon="pi pi-trash"
         label="Clear history"
         data-testid="orders-clear"
-        (click)="confirmClear()"
+        (click)="clearDialog.open()"
       ></button>
     </div>
   </ng-template>
 </div>
 
-<p-confirmDialog [breakpoints]="dialogBreakpoints" [style]="{ width: '28rem' }">
-  <!-- Icon templates: PrimeNG 15 renders string icons twice in this dialog. -->
-  <ng-template pTemplate="accepticon"><i class="pi pi-trash" aria-hidden="true"></i></ng-template>
-  <ng-template pTemplate="rejecticon"><i class="pi pi-times" aria-hidden="true"></i></ng-template>
-</p-confirmDialog>
+<app-confirm-dialog
+  #clearDialog
+  heading="Clear your order history?"
+  message="Your past orders will be removed from this device. This cannot be undone."
+  acceptLabel="Clear history"
+  acceptIcon="pi pi-trash"
+  rejectLabel="Keep orders"
+  (confirmed)="clearHistory()"
+></app-confirm-dialog>

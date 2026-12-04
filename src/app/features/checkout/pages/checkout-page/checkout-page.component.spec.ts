@@ -1,7 +1,6 @@
 import { provideLocationMocks } from '@angular/common/testing';
 import { Component } from '@angular/core';
 import { discardPeriodicTasks, fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { CLOCK } from '@core/config/platform.tokens';
@@ -51,7 +50,6 @@ describe('CheckoutPageComponent', () => {
     ]);
     TestBed.configureTestingModule({
       providers: [
-        provideNoopAnimations(),
         provideLocationMocks(),
         provideRouter([
           { path: 'checkout', component: CheckoutPageComponent },

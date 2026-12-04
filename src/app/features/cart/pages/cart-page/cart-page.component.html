@@ -28,7 +28,7 @@
                 icon="pi pi-trash"
                 label="Clear cart"
                 data-testid="cart-clear"
-                (click)="confirmClear()"
+                (click)="clearDialog.open()"
               ></button>
             </div>
 
@@ -137,12 +137,12 @@
   </div>
 </ng-container>
 
-<p-confirmDialog
-  [breakpoints]="dialogBreakpoints"
-  [style]="{ width: '28rem' }"
-  styleClass="cart__dialog"
->
-  <!-- Icon templates: PrimeNG 15 renders string icons twice in this dialog. -->
-  <ng-template pTemplate="accepticon"><i class="pi pi-trash" aria-hidden="true"></i></ng-template>
-  <ng-template pTemplate="rejecticon"><i class="pi pi-times" aria-hidden="true"></i></ng-template>
-</p-confirmDialog>
+<app-confirm-dialog
+  #clearDialog
+  heading="Clear your cart?"
+  message="Every item will be removed from your cart."
+  acceptLabel="Clear cart"
+  acceptIcon="pi pi-trash"
+  rejectLabel="Keep items"
+  (confirmed)="clearCart()"
+></app-confirm-dialog>

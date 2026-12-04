@@ -6,14 +6,13 @@ import { NotificationService } from '@core/services/notification.service';
 import { CartLine, CartLineView, FeeRules, FulfilmentType, PriceBreakdown } from '@domain/models';
 import { CartStore } from '@domain/state/cart.store';
 import { LoadStatus, MenuStore } from '@domain/state/menu.store';
+import { ConfirmDialogComponent } from '@shared/components/confirm-dialog/confirm-dialog.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { OrderSummaryComponent } from '@shared/components/order-summary/order-summary.component';
 import { SkeletonCardComponent } from '@shared/components/skeleton-card/skeleton-card.component';
 import { StickyActionBarComponent } from '@shared/components/sticky-action-bar/sticky-action-bar.component';
 import { MoneyPipe } from '@shared/pipes/money.pipe';
-import { ConfirmationService, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { combineLatest, map, Observable, startWith } from 'rxjs';
 
 import { CartLineComponent } from '../../components/cart-line/cart-line.component';
@@ -42,8 +41,7 @@ export interface CartViewModel {
     NgFor,
     RouterLink,
     ButtonModule,
-    ConfirmDialogModule,
-    SharedModule,
+    ConfirmDialogComponent,
     EmptyStateComponent,
     OrderSummaryComponent,
     SkeletonCardComponent,
@@ -51,7 +49,6 @@ export interface CartViewModel {
     MoneyPipe,
     CartLineComponent,
   ],
-  providers: [ConfirmationService],
   templateUrl: './cart-page.component.html',
   styleUrls: ['./cart-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,12 +60,10 @@ export class CartPageComponent {
   private readonly menu = inject(MenuStore);
   private readonly router = inject(Router);
   private readonly notifications = inject(NotificationService);
-  private readonly confirmation = inject(ConfirmationService);
 
   readonly maxQuantity = inject(APP_CONFIG).maxItemQuantity;
   readonly skeletons = [0, 1];
   /** The dialog is narrower than the screen on phones. */
-  readonly dialogBreakpoints = { '575px': 'calc(100vw - 2rem)' }; // widths, unlike p-toast's
 
   readonly vm$: Observable<CartViewModel> = combineLatest([
     this.menu.status$,
@@ -102,22 +97,11 @@ export class CartPageComponent {
     this.focusHeading();
   }
 
-  confirmClear(): void {
-    this.confirmation.confirm({
-      header: 'Clear your cart?',
-      message: 'Every item will be removed from your cart.',
-      icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Clear cart',
-      rejectLabel: 'Keep items',
-      acceptButtonStyleClass: 'p-button-danger',
-      rejectButtonStyleClass: 'p-button-text',
-      defaultFocus: 'reject',
-      accept: () => {
-        this.cart.clear();
-        this.notifications.info('Your cart is empty');
-        this.focusHeading();
-      },
-    });
+  /** Called once the "Clear your cart?" dialog is confirmed. */
+  clearCart(): void {
+    this.cart.clear();
+    this.notifications.info('Your cart is empty');
+    this.focusHeading();
   }
 
   checkout(): void {

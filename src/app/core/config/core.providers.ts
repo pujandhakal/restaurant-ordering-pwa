@@ -1,6 +1,5 @@
 import { DEFAULT_CURRENCY_CODE, ErrorHandler, inject, LOCALE_ID, Provider } from '@angular/core';
 import { TitleStrategy } from '@angular/router';
-import { MessageService } from 'primeng/api';
 
 import { GlobalErrorHandler } from '../error-handling/global-error-handler';
 import { AppTitleStrategy } from '../services/app-title.strategy';
@@ -13,7 +12,6 @@ import { APP_CONFIG } from './app-config';
  */
 export function provideCore(): Provider[] {
   return [
-    MessageService,
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
     { provide: TitleStrategy, useClass: AppTitleStrategy },
     { provide: LOCALE_ID, useFactory: () => inject(APP_CONFIG).locale },

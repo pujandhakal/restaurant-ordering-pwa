@@ -1,71 +1,103 @@
-import { TestBed } from '@angular/core/testing';
-import { Message, MessageService } from 'primeng/api';
+import { discardPeriodicTasks, fakeAsync, TestBed, tick } from '@angular/core/testing';
 
-import { NotificationService } from './notification.service';
+import { NotificationService, Toast } from './notification.service';
 
 describe('NotificationService', () => {
-  let messages: jasmine.SpyObj<MessageService>;
   let service: NotificationService;
-  const shown = (index: number): Message => messages.add.calls.argsFor(index)[0];
+  let toasts: readonly Toast[];
 
   beforeEach(() => {
-    messages = jasmine.createSpyObj<MessageService>('MessageService', ['add', 'clear']);
-    TestBed.configureTestingModule({
-      providers: [{ provide: MessageService, useValue: messages }],
-    });
     service = TestBed.inject(NotificationService);
+    service.toasts$.subscribe((value) => (toasts = value));
   });
 
-  it('should show each severity with an icon and a sensible lifetime', () => {
+  afterEach(() => service.clear());
+
+  it('should show each severity with an icon, then hide it after its lifetime', fakeAsync(() => {
     service.success('Added');
     service.info('FYI', 'details');
-    service.warn('Careful');
     service.error('Failed');
 
-    const severities = messages.add.calls.allArgs().map(([m]) => m.severity);
-    expect(severities).toEqual(['success', 'info', 'warn', 'error']);
-    expect(shown(1)).toEqual(
+    expect(toasts.map((t) => t.severity)).toEqual(['success', 'info', 'error']);
+    expect(toasts[1]).toEqual(
       jasmine.objectContaining({ summary: 'FYI', detail: 'details', icon: 'pi-info-circle' }),
     );
-    expect(messages.add.calls.allArgs().every(([m]) => (m.life ?? 0) > 0)).toBeTrue();
-    expect(new Set(messages.add.calls.allArgs().map(([m]) => m.id)).size).toBe(4);
-  });
+    expect(new Set(toasts.map((t) => t.id)).size).toBe(3);
 
-  it('should run a toast action once and dismiss the toasts', () => {
+    tick(2500);
+    expect(toasts.map((t) => t.summary)).toEqual(['FYI', 'Failed']); // success: 2.5 s
+    tick(3500);
+    expect(toasts.map((t) => t.summary)).toEqual([]); // info 3.5 s, error 6 s
+  }));
+
+  it('should keep at most three toasts, dropping the oldest', fakeAsync(() => {
+    ['a', 'b', 'c', 'd'].forEach((s) => service.warn(s));
+
+    expect(toasts.map((t) => t.summary)).toEqual(['b', 'c', 'd']);
+    tick(5000);
+    expect(toasts).toEqual([]);
+  }));
+
+  it('should run a toast action once and close the toast', fakeAsync(() => {
     const undo = jasmine.createSpy('undo');
     service.info('Removed', 'Margherita', { label: 'Undo', run: undo });
-    const message = shown(0);
+    const [toast] = toasts;
 
-    expect(message.data).toEqual({ actionLabel: 'Undo' });
-    expect(message.life).toBe(8000);
-    expect(message.sticky).toBeFalse();
+    expect(toast.actionLabel).toBe('Undo');
+    tick(7999);
+    expect(toasts.length).toBe(1); // action toasts stay 8 s
 
-    service.runAction(message);
-    service.runAction(message);
+    service.runAction(toast.id);
+    service.runAction(toast.id);
 
     expect(undo).toHaveBeenCalledTimes(1);
-    expect(messages.clear).toHaveBeenCalled();
-  });
+    expect(toasts).toEqual([]);
+  }));
 
-  it('should keep a sticky toast until the user acts on it', () => {
+  it('should keep a sticky toast until it is closed', fakeAsync(() => {
     service.info('Update', undefined, { label: 'Reload', run: () => undefined, sticky: true });
+    tick(60_000);
 
-    expect(shown(0).sticky).toBeTrue();
-  });
+    expect(toasts.length).toBe(1);
+    expect(toasts[0].sticky).toBeTrue();
+    service.dismiss(toasts[0].id);
+    expect(toasts).toEqual([]);
+  }));
 
-  it('should forget the action of a toast that closed', () => {
+  it('should pause the countdown and resume with the time that was left', fakeAsync(() => {
+    service.success('Added'); // 2.5 s
+    const [toast] = toasts;
+
+    tick(1000);
+    service.pause(toast.id);
+    tick(10_000);
+    expect(toasts.length).toBe(1);
+
+    service.resume(toast.id);
+    service.resume(toast.id); // no second timer
+    tick(1499);
+    expect(toasts.length).toBe(1);
+    tick(1);
+    expect(toasts).toEqual([]);
+    discardPeriodicTasks();
+  }));
+
+  it('should forget the action of a closed toast', () => {
     const undo = jasmine.createSpy('undo');
     service.warn('Removed', undefined, { label: 'Undo', run: undo });
+    const [toast] = toasts;
 
-    service.dismiss(shown(0));
-    service.runAction(shown(0));
+    service.dismiss(toast.id);
+    service.runAction(toast.id);
 
     expect(undo).not.toHaveBeenCalled();
   });
 
   it('should clear all notifications', () => {
+    service.info('a');
+    service.error('b');
     service.clear();
 
-    expect(messages.clear).toHaveBeenCalled();
+    expect(toasts).toEqual([]);
   });
 });

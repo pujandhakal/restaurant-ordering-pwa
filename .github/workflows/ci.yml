@@ -37,6 +37,9 @@ jobs:
       - name: Generated theme is up to date
         run: npm run theme:check
 
+      - name: LCP image preloads match the data
+        run: npm run lcp:check
+
       - name: Lint
         run: npm run lint
 

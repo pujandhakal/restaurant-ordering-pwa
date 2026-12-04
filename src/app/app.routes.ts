@@ -3,7 +3,9 @@ import { HOME_TITLE } from '@features/home/home.routes';
 
 /**
  * Top-level routes. Each feature is lazy-loaded through its own `<feature>.routes.ts` (see
- * docs/ROADMAP.md §3.2); the home page loads its component directly to save a round trip.
+ * docs/ROADMAP.md §3.2). Feature route files import their pages statically, so opening a feature
+ * costs one chunk request, not two (a route chunk, then a page chunk); the home page loads its
+ * component directly for the same reason.
  */
 export const APP_ROUTES: Routes = [
   {

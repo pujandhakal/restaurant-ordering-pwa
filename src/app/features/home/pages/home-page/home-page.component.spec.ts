@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 import { CLOCK } from '@core/config/platform.tokens';
 import { NotificationService } from '@core/services/notification.service';
@@ -10,7 +9,6 @@ import { CartStore } from '@domain/state/cart.store';
 import { MenuStore } from '@domain/state/menu.store';
 import { makeCatalog, makeItem, TEST_ITEMS } from '@testing/catalog.fixture';
 import { FakeStorage } from '@testing/fake-storage';
-import { MessageService } from 'primeng/api';
 import { Subject } from 'rxjs';
 
 import { HomePageComponent, POPULAR_LIMIT } from './home-page.component';
@@ -34,8 +32,6 @@ describe('HomePageComponent', () => {
     await TestBed.configureTestingModule({
       imports: [HomePageComponent, RouterTestingModule],
       providers: [
-        provideNoopAnimations(),
-        MessageService,
         { provide: MenuRepository, useValue: { getCatalog: () => catalog$ } },
         { provide: BROWSER_STORAGE, useValue: new FakeStorage() },
         { provide: NotificationService, useValue: notifications },

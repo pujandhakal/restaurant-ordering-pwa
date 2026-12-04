@@ -1,16 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
 import { importProvidersFrom } from '@angular/core';
 import { ApplicationConfig } from '@angular/platform-browser';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import {
-  PreloadAllModules,
-  provideRouter,
-  withInMemoryScrolling,
-  withPreloading,
-} from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withPreloading } from '@angular/router';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { provideCore } from '@core/config/core.providers';
 import { providePwa } from '@core/config/pwa.providers';
+import { IdlePreloadingStrategy } from '@core/services/idle-preloading.strategy';
 import { provideDomain } from '@domain/domain.providers';
 import { environment } from '@env/environment';
 
@@ -26,11 +21,10 @@ export const appConfig: ApplicationConfig = {
     ...provideDomain(),
     provideRouter(
       APP_ROUTES,
-      withPreloading(PreloadAllModules),
+      withPreloading(IdlePreloadingStrategy),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
     provideHttpClient(),
-    provideAnimations(),
     importProvidersFrom(
       ServiceWorkerModule.register('ngsw-worker.js', {
         enabled: environment.serviceWorkerEnabled,

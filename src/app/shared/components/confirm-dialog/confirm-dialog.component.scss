@@ -1,0 +1,85 @@
+@use 'abstracts' as *;
+
+.dialog {
+  width: min(28rem, calc(100% - 2rem));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+
+  &::backdrop {
+    background: rgba(28, 25, 23, 0.5);
+  }
+}
+
+@include motion-safe {
+  .dialog[open] {
+    animation: dialog-in var(--duration-base) var(--ease-emphasized);
+  }
+
+  .dialog[open]::backdrop {
+    animation: dialog-fade var(--duration-base) ease-out;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+}
+
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.dialog__panel {
+  padding: var(--space-6) var(--space-5) var(--space-5);
+}
+
+.dialog__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+
+.dialog__icon {
+  color: var(--color-warning);
+  font-size: 1.5rem;
+}
+
+.dialog__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.dialog__message {
+  grid-column: 2;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+// Equal-width buttons side by side on phones, right-aligned from `sm`.
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+
+  .p-button {
+    flex: 1 1 0;
+    justify-content: center;
+    white-space: nowrap;
+
+    @include respond-to('sm') {
+      flex: none;
+    }
+  }
+}

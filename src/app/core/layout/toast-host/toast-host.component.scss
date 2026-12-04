@@ -1,0 +1,117 @@
+@use 'abstracts' as *;
+
+.toasts {
+  position: fixed;
+  top: calc(var(--safe-area-top) + var(--space-3));
+  left: 50%;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(26rem, calc(100% - 1.5rem));
+  transform: translateX(-50%);
+  pointer-events: none; // the empty container must not block the page
+}
+
+.toast {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  border-left: 4px solid currentColor;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+}
+
+@include motion-safe {
+  .toast {
+    animation: toast-in var(--duration-base) var(--ease-emphasized);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+// Text colours reach at least 4.5:1 on their tinted backgrounds.
+.toast--success {
+  background: var(--color-success-soft);
+  color: #166534;
+}
+
+.toast--info {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.toast--warn {
+  background: var(--color-warning-soft);
+  color: #92400e;
+}
+
+.toast--error {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.toast__icon {
+  flex: none;
+  margin-top: 0.15rem;
+  font-size: 1.25rem;
+}
+
+.toast__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast__summary,
+.toast__detail {
+  margin: 0;
+}
+
+.toast__summary {
+  font-weight: var(--font-weight-semibold);
+}
+
+.toast__detail {
+  font-size: var(--font-size-sm);
+}
+
+.toast__action,
+.toast__close {
+  flex: none;
+  align-self: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.toast__action {
+  padding: 0 var(--space-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+}
+
+.toast__close {
+  align-self: flex-start;
+  border-radius: var(--radius-pill);
+}

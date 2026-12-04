@@ -1,17 +1,17 @@
 import { provideLocationMocks } from '@angular/common/testing';
 import { Component } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
+import { By } from '@angular/platform-browser';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { NotificationService } from '@core/services/notification.service';
 import { BROWSER_STORAGE } from '@core/services/storage.service';
 import { Order } from '@domain/models';
 import { MenuRepository } from '@domain/repositories/menu.repository';
 import { OrderStore, ORDERS_STORAGE_KEY } from '@domain/state/order.store';
+import { ConfirmDialogComponent } from '@shared/components/confirm-dialog/confirm-dialog.component';
 import { FakeStorage } from '@testing/fake-storage';
 import { makeOrder } from '@testing/order.fixture';
-import { Confirmation, ConfirmationService } from 'primeng/api';
 import { NEVER } from 'rxjs';
 
 import { OrdersPageComponent } from './orders-page.component';
@@ -32,7 +32,6 @@ describe('OrdersPageComponent', () => {
     notifications = jasmine.createSpyObj<NotificationService>('NotificationService', ['info']);
     TestBed.configureTestingModule({
       providers: [
-        provideNoopAnimations(),
         provideLocationMocks(),
         provideRouter([
           { path: 'orders', component: OrdersPageComponent },
@@ -86,16 +85,17 @@ describe('OrdersPageComponent', () => {
 
   it('should clear the history after confirmation', fakeAsync(() => {
     open([makeOrder(new Date(2026, 11, 7, 12))]);
-    const confirmation = harness.routeDebugElement?.injector.get(ConfirmationService);
-    let request: Confirmation | undefined;
-    spyOn(confirmation as ConfirmationService, 'confirm').and.callFake((c: Confirmation) => {
-      request = c;
-      return confirmation as ConfirmationService;
-    });
+    const dialog = el().querySelector('dialog') as HTMLDialogElement;
+    const confirmDialog = harness.routeDebugElement
+      ?.query(By.directive(ConfirmDialogComponent))
+      .injector.get(ConfirmDialogComponent);
 
     query('orders-clear')?.click();
-    expect(request?.defaultFocus).toBe('reject');
-    request?.accept?.();
+    expect(dialog.open).toBeTrue();
+    expect(dialog.textContent).toContain('Clear your order history?');
+    dialog.close();
+
+    confirmDialog?.confirmed.emit();
     harness.detectChanges();
 
     expect(TestBed.inject(OrderStore).getOrder('ORD-7K3F9Q')).toBeNull();

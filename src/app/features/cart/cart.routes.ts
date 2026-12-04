@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
+import { CartPageComponent } from './pages/cart-page/cart-page.component';
 
 export const CART_ROUTES: Routes = [
   {
     path: '',
     title: 'Your cart',
-    loadComponent: () =>
-      import('./pages/cart-page/cart-page.component').then((m) => m.CartPageComponent),
+    component: CartPageComponent,
   },
 ];

@@ -2,7 +2,6 @@ import { Location } from '@angular/common';
 import { provideLocationMocks } from '@angular/common/testing';
 import { Component } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { APP_CONFIG, DEFAULT_APP_CONFIG } from '@core/config/app-config';
@@ -39,7 +38,6 @@ describe('MenuPageComponent', () => {
     haptics = jasmine.createSpyObj<HapticsService>('HapticsService', ['tap']);
     TestBed.configureTestingModule({
       providers: [
-        provideNoopAnimations(),
         provideLocationMocks(),
         provideRouter([
           { path: 'menu', component: MenuPageComponent },

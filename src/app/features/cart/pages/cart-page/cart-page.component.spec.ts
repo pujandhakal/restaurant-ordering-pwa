@@ -1,8 +1,8 @@
 import { provideLocationMocks } from '@angular/common/testing';
 import { Component } from '@angular/core';
-import { fakeAsync, flush, TestBed, tick } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { By } from '@angular/platform-browser';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { NotificationAction, NotificationService } from '@core/services/notification.service';
 import { BROWSER_STORAGE } from '@core/services/storage.service';
@@ -10,6 +10,7 @@ import { Catalog } from '@domain/models';
 import { MenuRepository } from '@domain/repositories/menu.repository';
 import { CartStore } from '@domain/state/cart.store';
 import { MenuStore } from '@domain/state/menu.store';
+import { ConfirmDialogComponent } from '@shared/components/confirm-dialog/confirm-dialog.component';
 import { makeCatalog, TEST_ITEMS } from '@testing/catalog.fixture';
 import { FakeStorage } from '@testing/fake-storage';
 import { Subject } from 'rxjs';
@@ -37,7 +38,6 @@ describe('CartPageComponent', () => {
     notifications = jasmine.createSpyObj<NotificationService>('NotificationService', ['info']);
     TestBed.configureTestingModule({
       providers: [
-        provideNoopAnimations(),
         provideLocationMocks(),
         provideRouter([
           { path: 'cart', component: CartPageComponent },
@@ -149,24 +149,19 @@ describe('CartPageComponent', () => {
   it('should clear the cart only after confirmation', fakeAsync(() => {
     cart.add(margherita);
     open();
-    const dialogButton = (label: string): HTMLButtonElement | undefined =>
-      Array.from(document.querySelectorAll<HTMLButtonElement>('.p-confirm-dialog button')).find(
-        (b) => b.textContent?.includes(label),
-      );
+    const dialog = el().querySelector('dialog') as HTMLDialogElement;
+    const confirmDialog = harness.routeDebugElement
+      ?.query(By.directive(ConfirmDialogComponent))
+      .injector.get(ConfirmDialogComponent);
 
     query('cart-clear')?.click();
-    harness.detectChanges();
-    expect(document.querySelector('.p-confirm-dialog')?.textContent).toContain('Clear your cart?');
-    dialogButton('Keep items')?.click();
-    harness.detectChanges();
-    flush();
+    expect(dialog.open).toBeTrue();
+    expect(dialog.textContent).toContain('Clear your cart?');
     expect(cart.currentState.lines.length).toBe(1);
+    dialog.close();
 
-    query('cart-clear')?.click();
+    confirmDialog?.confirmed.emit();
     harness.detectChanges();
-    dialogButton('Clear cart')?.click();
-    harness.detectChanges();
-    flush();
 
     expect(cart.currentState.lines).toEqual([]);
     expect(query('cart-empty')).not.toBeNull();

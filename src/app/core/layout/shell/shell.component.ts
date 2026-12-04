@@ -9,18 +9,19 @@ import {
   ViewChild,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { ToastModule } from 'primeng/toast';
 import { distinctUntilChanged, filter, map, skip, Subject, takeUntil } from 'rxjs';
 
 import { APP_CONFIG } from '../../config/app-config';
 import { NetworkStatusService } from '../../services/network-status.service';
-import { NotificationService } from '../../services/notification.service';
 import { BottomNavComponent } from '../bottom-nav/bottom-nav.component';
 import { CART_ITEM_COUNT } from '../cart-count.token';
 import { PRIMARY_NAV } from '../navigation';
 import { OfflineBannerComponent } from '../offline-banner/offline-banner.component';
 import { SiteFooterComponent } from '../site-footer/site-footer.component';
+import { ToastHostComponent } from '../toast-host/toast-host.component';
 import { TopBarComponent } from '../top-bar/top-bar.component';
+
+export const PAGE_ANIMATION_CLASS = 'shell__main--animated';
 
 /**
  * Application frame: skip link, header, routed content, mobile bottom navigation and toasts.
@@ -33,11 +34,11 @@ import { TopBarComponent } from '../top-bar/top-bar.component';
     AsyncPipe,
     NgIf,
     RouterOutlet,
-    ToastModule,
     TopBarComponent,
     BottomNavComponent,
     OfflineBannerComponent,
     SiteFooterComponent,
+    ToastHostComponent,
   ],
   templateUrl: './shell.component.html',
   styleUrls: ['./shell.component.scss'],
@@ -50,12 +51,6 @@ export class ShellComponent implements OnInit, OnDestroy {
   readonly navItems = PRIMARY_NAV;
   readonly isOnline$ = inject(NetworkStatusService).isOnline$;
   readonly cartCount$ = inject(CART_ITEM_COUNT);
-  readonly notifications = inject(NotificationService);
-  /** Toasts span the screen width (with gutters) on small phones. */
-  readonly toastBreakpoints = {
-    // `top-center` centres with translateX(-50%); undo it when pinning the toast to the edges.
-    '575px': { width: 'calc(100% - 1.5rem)', left: '0.75rem', right: '0.75rem', transform: 'none' },
-  };
 
   private readonly router = inject(Router);
   private readonly destroy$ = new Subject<void>();
@@ -70,7 +65,12 @@ export class ShellComponent implements OnInit, OnDestroy {
         skip(1), // keep the browser's default focus on the initial page load
         takeUntil(this.destroy$),
       )
-      .subscribe(() => this.focusMain());
+      .subscribe(() => {
+        // Pages fade in only after the first one: on the initial load the animation would hold
+        // back the first paint of the content (the LCP).
+        this.mainRef?.nativeElement.classList.add(PAGE_ANIMATION_CLASS);
+        this.focusMain();
+      });
   }
 
   ngOnDestroy(): void {
