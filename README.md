@@ -1,15 +1,114 @@
 # Ember & Thyme: Restaurant Online Ordering PWA
 
+[![CI](https://github.com/pujandhakal/restaurant-ordering-pwa/actions/workflows/ci.yml/badge.svg)](https://github.com/pujandhakal/restaurant-ordering-pwa/actions/workflows/ci.yml)
+
 A modern, **mobile-first** restaurant ordering Progressive Web App built with **Angular 15** and **PrimeNG**.
 Customers can browse the menu, search dishes, manage a cart, choose delivery or pickup, and place an order.
 No backend is needed: data comes from mock JSON and state persists in LocalStorage.
 
-> **Status:** 🚧 In development. See [`docs/ROADMAP.md`](docs/ROADMAP.md) for phase progress.
-> **Live demo:** _coming in Phase 10_
+> **Live demo:** _the Netlify URL is added here after the first deploy_
 
 "Ember & Thyme" is a fictional restaurant used for demonstration.
 
+<p align="center">
+  <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone: hero, opening status and order button" width="200" />
+  <img src="docs/screenshots/mobile-menu.jpg" alt="Menu on a phone: category tabs, search and dish cards with quantity steppers" width="200" />
+  <img src="docs/screenshots/mobile-checkout.jpg" alt="Checkout on a phone: step indicator, details form and sticky Place order bar" width="200" />
+  <img src="docs/screenshots/mobile-confirmation.jpg" alt="Order confirmation: order number, arrival time and details" width="200" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/desktop-menu.jpg" alt="Menu on a desktop screen: four-column grid of dishes" width="820" />
+</p>
+
 ---
+
+## Features
+
+The whole user journey from the brief (15 steps), on phones first and on every screen size:
+
+- **Home:** restaurant details, live "open now" status and opening hours, popular dishes, install card.
+- **Menu:** category tabs, debounced search over names, descriptions, tags and categories (matches highlighted), filters kept in the
+  URL (shareable, back button works), dietary badges, sold-out state, item pages with quantity and a note.
+- **Cart:** quantity steppers, remove with **Undo**, order summary (subtotal, 8 % tax, delivery fee, free
+  delivery from $35), minimum order, persisted in LocalStorage and synced across tabs.
+- **Checkout:** typed reactive form with inline validation, **Delivery or Pickup** (ASAP or a scheduled
+  slot), cash on delivery / pay at pickup, draft saved on reload, double-submit protection.
+- **Confirmation:** order number with copy, arrival window, full summary, **order history** and "order again".
+- **PWA:** installable (maskable icons, screenshots, shortcuts), works **offline** after the first visit,
+  including placing an order; update prompt; iOS "Add to Home Screen" help.
+- **Accessible:** WCAG 2.1 AA (axe: 0 violations), full keyboard journey, skip link, focus management,
+  live announcements, 44 px touch targets, reduced-motion support.
+- **Secure by default:** strict Content-Security-Policy with Trusted Types, security headers, every stored
+  value validated, prices always taken from the menu (never from storage).
+
+## Screenshots
+
+| Home                                      | Menu                                      | Item                                      | Cart                                      |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| ![Home](docs/screenshots/mobile-home.jpg) | ![Menu](docs/screenshots/mobile-menu.jpg) | ![Item](docs/screenshots/mobile-item.jpg) | ![Cart](docs/screenshots/mobile-cart.jpg) |
+
+Desktop: [home](docs/screenshots/desktop-home.jpg) · [menu](docs/screenshots/desktop-menu.jpg). The food
+photos are licensed third-party works (see [Image credits](docs/IMAGE_CREDITS.md)).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    direction LR
+    F["features/<br/>home · menu · cart · checkout · order-confirmation<br/>(lazy routes, OnPush pages)"]
+    S["shared/<br/>stateless UI: cards, steppers, dialogs, pipes"]
+    D["domain/<br/>models · pricing · validation<br/>RxJS stores: Menu, Cart, Order"]
+    C["core/<br/>shell · storage · notifications · PWA services"]
+    F --> S
+    F --> D
+    F --> C
+    D --> C
+  end
+  D -- HttpClient --> J[("assets/data/*.json<br/>mock catalogue")]
+  C -- validated read/write --> L[("LocalStorage<br/>cart · orders · draft")]
+  SW["Angular service worker"] -. caches app shell and data .-> J
+```
+
+- **Layers** (enforced by ESLint): `features` may use `shared`, `domain` and `core`; features never import
+  each other; `shared` holds no state.
+- **State:** small RxJS stores (`BehaviorSubject` + selectors) instead of NgRx (ADR-0003). Money is integer
+  minor units; prices are always recalculated from the catalogue.
+- **Routing:** each feature is one lazy chunk, preloaded when the browser is idle; guards for an empty cart
+  and unknown orders.
+
+### Key decisions and trade-offs
+
+| Decision                                             | Why                                                                                          | Trade-off                                                                                             |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Angular 15 + standalone components (ADR-0002)        | Required by the brief (Angular 13–15); standalone APIs keep features self-contained          | Node 18 only; Angular 15 advisories with no 15.x fix are reviewed and allowlisted                     |
+| PrimeNG for form controls, native elements elsewhere | PrimeNG theming for inputs and buttons; native `<dialog>` and a small toast host are lighter | Toast and dialog are maintained in this repo                                                          |
+| RxJS stores over NgRx (ADR-0003)                     | Three small stores do not need actions, reducers and effects                                 | Fewer dev tools                                                                                       |
+| Mock JSON + LocalStorage                             | No backend in scope; a `MenuRepository` interface makes a real API a drop-in change          | Orders exist only in the browser that placed them                                                     |
+| Client-side rendering                                | Simple static hosting; the whole app works offline                                           | Lighthouse performance 86 (home) and 74 (menu) on a slow phone profile; prerendering is the next step |
+| Netlify (ADR-0004)                                   | HTTPS, deploy previews, file-based headers                                                   | Headers live in `src/_headers` (Netlify format)                                                       |
+
+### Future work
+
+Prerender `/` and `/menu` (Angular Universal) for a faster first paint · a real ordering API and payment ·
+item options (sizes, add-ons) · accounts and order tracking · dark mode · i18n.
+
+## Testing and quality
+
+- **Unit:** 303 Jasmine specs, 97.8 % statement coverage (CI enforces 80 % overall and 90 % per `domain/` file).
+- **End-to-end:** Playwright on Pixel 7 (Chromium), iPhone 14 (WebKit), desktop Chrome and Firefox: the
+  15-step journey, guards, delivery vs pickup totals, LocalStorage tampering, security headers, axe on every
+  page, a keyboard-only run, 13 viewports from 320 px to 1920 px, and an offline order.
+- **CI** (GitHub Actions): format, generated-file checks, lint, unit tests with coverage, production build
+  with bundle budgets, CSP check, dependency audit, then the e2e suite against the built artifact.
+- Full results, Lighthouse numbers and known limitations: [QA report](docs/QA_REPORT.md).
+
+## Deployment
+
+Netlify builds `main` (production) and every pull request (deploy previews) with the settings in
+[`netlify.toml`](netlify.toml): `npm run build` on Node 18.20.8, publishing `dist/restaurant-ordering-pwa`.
+Headers and the SPA fallback come with the build ([`src/_headers`](src/_headers), [`src/_redirects`](src/_redirects)).
+To try the production build locally with the same headers: `npm run build && npm run serve:prod`.
 
 ## Tech Stack
 

@@ -387,9 +387,9 @@ Results and evidence: [`docs/QA_REPORT.md`](QA_REPORT.md).
 ### Phase 10 — Deployment & Submission (Brief §6–8) ☐
 
 - [ ] Netlify site connected to GitHub: production deploy from `main`, **preview deploys on PRs**
-- [ ] `netlify.toml` (build command, publish directory, Node 18). The SPA fallback (`src/_redirects`) and security headers (`src/_headers`) ship with the build since Phase 9
-- [ ] Gate deploys on green CI (the e2e job exists since Phase 9)
-- [ ] Final **README**: live URL, screenshots/GIF (mobile and desktop), features, architecture diagram, tech decisions, run/test/build instructions, folder structure, trade-offs and future work
+- [x] `netlify.toml` (build command, publish directory, Node 18). The SPA fallback (`src/_redirects`) and security headers (`src/_headers`) ship with the build since Phase 9
+- [x] Deploy safety instead of a hard CI gate: Netlify builds independently, so `main` only receives commits verified locally (`npm run verify`), CI with e2e runs on every push, and a bad deploy is rolled back in one click (ADR-0004)
+- [x] Final **README**: screenshots (mobile and desktop), features, architecture diagram, tech decisions, run/test/build instructions, folder structure, trade-offs and future work. Live URL to add after the first deploy
 - [ ] Repository hygiene: description, topics, license, no secrets, clean history with Conventional Commits, tagged `v1.0.0` release
 - [ ] Verify the live URL in an incognito window on mobile data: install the PWA and place an order
 - [ ] **Submission:** full name · GitHub public repository URL · live application URL

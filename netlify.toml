@@ -1,0 +1,14 @@
+# Netlify build settings (docs/adr/0004-hosting-netlify.md).
+# Production deploys from `main`; every pull request gets a deploy preview.
+# Response headers (CSP and the rest) and the SPA fallback ship with the build:
+# src/_headers and src/_redirects, which `npm run serve:prod` and the e2e tests apply too.
+
+[build]
+  command = "npm run build"
+  publish = "dist/restaurant-ordering-pwa"
+
+[build.environment]
+  # Angular 15 supports Node 18 only (same version as .nvmrc and CI).
+  NODE_VERSION = "18.20.8"
+  # The e2e tests run in GitHub Actions; the build does not need the browsers.
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
