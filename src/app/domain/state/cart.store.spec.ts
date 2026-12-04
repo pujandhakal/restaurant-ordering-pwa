@@ -185,6 +185,27 @@ describe('CartStore', () => {
       expect(cart.currentState).toEqual(saved);
     });
 
+    it('should apply the cart limits to a stored cart (it can be edited by hand)', () => {
+      const cart = setup({
+        stored: {
+          lines: [
+            { itemId: 'item-1', quantity: 1_000_000, note: `  ${'x'.repeat(500)}  ` },
+            { itemId: 'item-2', quantity: 2, note: 'first', extra: 'dropped' },
+            { itemId: 'item-2', quantity: 2, note: 'second' },
+          ],
+          fulfilmentType: 'pickup',
+        },
+      });
+
+      expect(cart.currentState).toEqual({
+        lines: [
+          { itemId: 'item-1', quantity: 5, note: 'x'.repeat(MAX_NOTE_LENGTH) }, // max is 5 here
+          { itemId: 'item-2', quantity: 4, note: 'first' },
+        ],
+        fulfilmentType: 'pickup',
+      });
+    });
+
     it('should ignore a tampered stored cart', () => {
       const cart = setup({
         stored: { lines: [{ itemId: 'item-1', quantity: -3, priceMinor: 1 }] },

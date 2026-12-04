@@ -73,14 +73,14 @@ export class CartStore extends Store<CartState> implements OnDestroy {
     super(EMPTY_CART);
     const stored = this.storage.read(CART_STORAGE_KEY, isCartState);
     if (stored) {
-      this.setState(() => stored);
+      this.setState(() => this.normalise(stored));
     }
 
     // Another tab changed the cart: adopt its state (no write-back, which would echo the event).
     this.storage
       .externalChanges(CART_STORAGE_KEY, isCartState)
       .pipe(takeUntil(this.destroy$))
-      .subscribe((state) => this.setState(() => state ?? EMPTY_CART));
+      .subscribe((state) => this.setState(() => (state ? this.normalise(state) : EMPTY_CART)));
 
     // Drop lines whose item no longer exists or is sold out, once the catalogue is known.
     this.menu.itemsById$
@@ -219,6 +219,20 @@ export class CartStore extends Store<CartState> implements OnDestroy {
       );
       this.update((s) => ({ ...s, lines: kept }));
     }
+  }
+
+  /**
+   * Stored carts are user-editable, so they get the same limits as carts built in the app:
+   * quantities capped at the maximum, notes trimmed and shortened, one line per item.
+   */
+  private normalise(state: CartState): CartState {
+    const lines = new Map<string, CartLine>();
+    for (const line of state.lines) {
+      const quantity = this.clamp((lines.get(line.itemId)?.quantity ?? 0) + line.quantity);
+      const note = lines.get(line.itemId)?.note ?? cleanNote(line.note);
+      lines.set(line.itemId, { itemId: line.itemId, quantity, note });
+    }
+    return { lines: [...lines.values()], fulfilmentType: state.fulfilmentType };
   }
 
   private clamp(quantity: number): number {
