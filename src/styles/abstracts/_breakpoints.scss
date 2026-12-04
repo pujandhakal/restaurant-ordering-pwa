@@ -2,6 +2,7 @@
 
 // Mobile-first breakpoints. Use ONLY through `respond-to` (min-width queries).
 $breakpoints: (
+  'xs': 360px,
   'sm': 576px,
   'md': 768px,
   'lg': 992px,
@@ -9,7 +10,7 @@ $breakpoints: (
 );
 
 /// Applies styles from the given breakpoint upwards.
-/// @param {String} $name - one of sm, md, lg, xl
+/// @param {String} $name - one of xs, sm, md, lg, xl
 @mixin respond-to($name) {
   $value: map.get($breakpoints, $name);
 

@@ -118,6 +118,8 @@
 
 .card__footer {
   display: flex;
+  // On the narrowest phones the stepper moves below the price instead of overflowing.
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -163,9 +165,13 @@
   flex-direction: row;
 
   .card__media {
-    flex: 0 0 7.5rem;
+    flex: 0 0 6rem;
     aspect-ratio: auto;
     min-height: 100%;
+
+    @include respond-to('xs') {
+      flex-basis: 7.5rem;
+    }
   }
 
   .card__body {

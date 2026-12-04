@@ -20,6 +20,8 @@
 
 .detail__layout {
   display: grid;
+  // minmax(0, …): long content shrinks or wraps instead of widening the page.
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   margin-top: var(--space-2);
 
@@ -56,7 +58,11 @@
 }
 
 .detail__category {
+  display: inline-flex;
   align-self: flex-start;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
   color: var(--color-primary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
@@ -190,10 +196,16 @@
   flex: 1;
   justify-content: space-between;
   gap: var(--space-3);
+  min-width: 0;
   min-height: 3rem;
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
-  white-space: nowrap;
+  text-align: start;
+
+  // Below 360 px (320 px phones) the label may wrap next to the stepper.
+  @include respond-to('xs') {
+    white-space: nowrap;
+  }
 }
 
 .detail__add-total {
