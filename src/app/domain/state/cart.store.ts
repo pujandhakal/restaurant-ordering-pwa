@@ -158,6 +158,28 @@ export class CartStore extends Store<CartState> implements OnDestroy {
     }
   }
 
+  /**
+   * Puts a removed line back at its former position ("Undo"). Returns `false`, changing nothing,
+   * when the item is in the cart again already or is no longer available.
+   */
+  restore(line: CartLine, index: number): boolean {
+    const item = this.menu.currentCatalog?.items.find((i) => i.id === line.itemId);
+    if (!item?.isAvailable || this.snapshot.lines.some((l) => l.itemId === line.itemId)) {
+      return false;
+    }
+    this.update((s) => {
+      const lines = [...s.lines];
+      const at = Math.min(Math.max(Math.floor(index), 0), lines.length);
+      lines.splice(at, 0, {
+        itemId: line.itemId,
+        quantity: this.clamp(Math.floor(line.quantity)),
+        note: cleanNote(line.note),
+      });
+      return { ...s, lines };
+    });
+    return true;
+  }
+
   setFulfilmentType(fulfilmentType: FulfilmentType): void {
     if (this.snapshot.fulfilmentType !== fulfilmentType) {
       this.update((s) => ({ ...s, fulfilmentType }));

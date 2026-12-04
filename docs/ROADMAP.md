@@ -305,17 +305,19 @@ and PrimeNG are ~110 KB raw: bundle reduction is carried into **Phase 9**.
 
 ---
 
-### Phase 5 — Shopping Cart (Brief §2C, journey steps 8–9) ☐
+### Phase 5 — Shopping Cart (Brief §2C, journey steps 8–9) ☑
 
-- [ ] Cart lines: thumbnail, name, unit price, **quantity stepper**, line total, remove (with "Undo" toast)
-- [ ] **Order summary** component (reused in checkout): subtotal, delivery fee (estimated), tax, total
-- [ ] Minimum order warning, which disables checkout until it is met
-- [ ] Empty-cart state with CTA back to the menu
-- [ ] "Clear cart" with confirmation (PrimeNG `ConfirmDialog`, not a native `confirm()`)
-- [ ] Sticky "Proceed to checkout" footer on mobile; two-column layout (lines | summary) on `lg+`
-- [ ] Badge count in the navigation stays in sync everywhere
+- [x] Cart lines: thumbnail, name (links to the dish), unit price, note, **quantity stepper**, line total, remove with an "Undo" toast that puts the line back in place (`CartStore.restore`); focus moves to the page heading after a removal
+- [x] **Order summary** component (`shared/`, reused in checkout): subtotal, delivery fee or "Free", pickup, tax with its rate, total, free-delivery hint
+- [x] Minimum order warning, which disables checkout until it is met (also shown in the sticky footer)
+- [x] Empty-cart state with CTA back to the menu; loading and error states while prices are unknown
+- [x] "Clear cart" with confirmation (PrimeNG `ConfirmDialog`, focus starts on "Keep items", Escape cancels)
+- [x] Sticky "Checkout" footer (total + button) below `lg`; two-column layout (lines | sticky summary) on `lg+`
+- [x] Badge count in the navigation stays in sync everywhere (header, bottom nav, menu bar)
 
-**Exit criteria:** Totals are always consistent with `PricingService`. The cart survives reloads, offline use and multiple tabs.
+**Exit criteria:** ✅ Totals come only from `calculatePriceBreakdown` (component specs assert subtotal, fee, tax and total). ✅ The cart survives reloads (scripted in Chrome); cross-tab sync and tamper-proof restore are covered by `CartStore` specs. ✅ No overflow or clipped content at 320/390/768/1280; the check script now also flags elements clipped by overflow hiding, which caught a 320 px cart layout bug.
+
+Also fixed along the way: the PrimeNG theme's toast and message colours failed WCAG AA (2.7–3.5:1); the generator now maps them to ≥ 5.4:1. Toasts are opaque and support one action button. Programmatic focus targets no longer show a focus box-shadow. The hero image is preloaded only on the home page (other entry pages wasted the request and logged a warning).
 
 ---
 
@@ -374,7 +376,7 @@ completes a full order in **airplane mode** after the first visit. The update to
 - [ ] **Real devices:** Android Chrome, iOS Safari (installed PWA mode as well)
 - [ ] **Accessibility (WCAG 2.1 AA):** axe scan has 0 serious issues; keyboard-only run of the full journey; focus management on route change; colour contrast; touch targets ≥ 44 px
 - [ ] **Performance:** Lighthouse mobile — Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90; bundle within budgets; `source-map-explorer` review
-- [ ] **Security:** CSP and security headers verified (securityheaders.com grade A); `npm audit --omit=dev` shows no high or critical issues; no `bypassSecurityTrust*`; LocalStorage tamper tests
+- [ ] **Security:** CSP and security headers verified (securityheaders.com grade A; allow the inline hero-preload script in `index.html` by hash); `npm audit --omit=dev` shows no high or critical issues; no `bypassSecurityTrust*`; LocalStorage tamper tests
 - [ ] **Playwright e2e:** full 15-step journey on _Pixel 7_ and _iPhone 14_ emulation + desktop Chrome; empty-cart guard; delivery vs pickup totals; offline reload
 - [ ] Cross-browser smoke test: Chrome, Edge, Firefox, Safari
 - [ ] Bug bash, then fix all P0/P1 issues

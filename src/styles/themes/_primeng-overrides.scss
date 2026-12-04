@@ -1,6 +1,8 @@
 // Scoped adjustments on top of the generated PrimeNG theme (primeng-ember-theme.css).
 // Keep this file small; colours come from the generator, not from here.
 
+@use '../abstracts' as *;
+
 :root {
   --border-radius: var(--radius-md);
   --focus-ring: 0 0 0 0.2rem var(--color-primary-muted);
@@ -17,7 +19,11 @@
   font-weight: var(--font-weight-semibold);
 }
 
-// Toasts: full-width (inset) on small screens and clear of the safe area.
+// Toasts: opaque (the theme's 0.9 lets page text show through), clear of the safe area.
+.p-toast {
+  opacity: 1;
+}
+
 .p-toast.p-toast-top-center {
   top: calc(var(--space-3) + var(--safe-area-top));
 }
@@ -31,4 +37,23 @@
 a.p-button,
 a.p-button:hover {
   text-decoration: none;
+}
+
+// Dialog actions: equal-width buttons side by side on phones, right-aligned from `sm`.
+.p-dialog .p-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+
+  .p-button {
+    flex: 1 1 0;
+    justify-content: center;
+    margin: 0;
+    white-space: nowrap;
+
+    @include respond-to('sm') {
+      flex: none;
+    }
+  }
 }

@@ -1,0 +1,151 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <div class="cart" [class.cart--with-footer]="!vm.isEmpty && vm.content">
+    <h1 #heading class="cart__title" tabindex="-1">Your cart</h1>
+
+    <app-empty-state
+      *ngIf="vm.isEmpty; else notEmpty"
+      icon="pi-shopping-bag"
+      heading="Your cart is empty"
+      message="Add a few dishes from the menu and they will appear here."
+      data-testid="cart-empty"
+    >
+      <a pButton routerLink="/menu" label="Browse the menu" icon="pi pi-book"></a>
+    </app-empty-state>
+
+    <ng-template #notEmpty>
+      <ng-container *ngIf="vm.content as content; else notLoaded">
+        <div class="cart__layout">
+          <section class="cart__items" aria-label="Items in your cart">
+            <div class="cart__toolbar">
+              <p class="cart__count" data-testid="cart-count">
+                {{ content.pricing.itemCount }}
+                {{ content.pricing.itemCount === 1 ? 'item' : 'items' }}
+              </p>
+              <button
+                pButton
+                type="button"
+                class="p-button-text p-button-danger p-button-sm"
+                icon="pi pi-trash"
+                label="Clear cart"
+                data-testid="cart-clear"
+                (click)="confirmClear()"
+              ></button>
+            </div>
+
+            <ul class="cart__lines">
+              <li *ngFor="let line of content.lines; trackBy: trackByItem; let i = index">
+                <app-cart-line
+                  [line]="line"
+                  [maxQuantity]="maxQuantity"
+                  (quantityChange)="changeQuantity(line, $event)"
+                  (remove)="removeLine(line, i)"
+                ></app-cart-line>
+              </li>
+            </ul>
+
+            <a class="cart__more" routerLink="/menu" data-testid="cart-add-more">
+              <i class="pi pi-plus" aria-hidden="true"></i> Add more dishes
+            </a>
+          </section>
+
+          <aside class="cart__aside">
+            <app-order-summary
+              [pricing]="content.pricing"
+              [fulfilmentType]="vm.fulfilmentType"
+              [taxRateBasisPoints]="content.fees.taxRateBasisPoints"
+            >
+              <div aria-live="polite">
+                <p
+                  *ngIf="!content.pricing.meetsMinimumOrder"
+                  class="cart__minimum"
+                  data-testid="cart-minimum"
+                >
+                  <i class="pi pi-info-circle" aria-hidden="true"></i>
+                  <span>
+                    The minimum order is {{ content.fees.minimumOrderMinor | money }}. Add
+                    {{ content.pricing.amountToMinimumMinor | money }} more to check out.
+                  </span>
+                </p>
+              </div>
+              <button
+                pButton
+                type="button"
+                class="p-button-lg cart__checkout"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                label="Go to checkout"
+                [disabled]="!content.pricing.meetsMinimumOrder"
+                data-testid="cart-checkout"
+                (click)="checkout()"
+              ></button>
+            </app-order-summary>
+          </aside>
+        </div>
+
+        <!-- Phones and tablets: total and checkout stay in reach above the bottom navigation. -->
+        <div class="cart__footer" data-testid="cart-footer">
+          <div class="cart__footer-total">
+            <span class="cart__footer-label">Total</span>
+            <strong>{{ content.pricing.totalMinor | money }}</strong>
+            <span
+              *ngIf="!content.pricing.meetsMinimumOrder"
+              class="cart__footer-hint"
+              aria-hidden="true"
+              >{{ content.pricing.amountToMinimumMinor | money }} to minimum</span
+            >
+          </div>
+          <button
+            pButton
+            type="button"
+            class="cart__footer-checkout"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            label="Checkout"
+            [disabled]="!content.pricing.meetsMinimumOrder"
+            data-testid="cart-checkout-sticky"
+            (click)="checkout()"
+          ></button>
+        </div>
+      </ng-container>
+    </ng-template>
+
+    <ng-template #notLoaded>
+      <app-empty-state
+        *ngIf="vm.status === 'error'; else loading"
+        icon="pi-wifi"
+        heading="We couldn't load your cart"
+        message="Prices come from the menu, which didn't load. Check your connection and try again."
+        data-testid="cart-error"
+      >
+        <button
+          pButton
+          type="button"
+          label="Try again"
+          icon="pi pi-refresh"
+          data-testid="cart-retry"
+          (click)="retry()"
+        ></button>
+      </app-empty-state>
+    </ng-template>
+
+    <ng-template #loading>
+      <div class="cart__loading" aria-busy="true" data-testid="cart-loading">
+        <p class="visually-hidden" role="status">Loading your cart…</p>
+        <app-skeleton-card
+          *ngFor="let s of skeletons; trackBy: trackByIndex"
+          variant="row"
+        ></app-skeleton-card>
+      </div>
+    </ng-template>
+  </div>
+</ng-container>
+
+<p-confirmDialog
+  [breakpoints]="dialogBreakpoints"
+  [style]="{ width: '28rem' }"
+  styleClass="cart__dialog"
+>
+  <!-- Icon templates: PrimeNG 15 renders string icons twice in this dialog. -->
+  <ng-template pTemplate="accepticon"><i class="pi pi-trash" aria-hidden="true"></i></ng-template>
+  <ng-template pTemplate="rejecticon"><i class="pi pi-times" aria-hidden="true"></i></ng-template>
+</p-confirmDialog>

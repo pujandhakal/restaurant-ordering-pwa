@@ -1,5 +1,5 @@
 import { Component, NgZone } from '@angular/core';
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, flush, TestBed, tick } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -7,6 +7,7 @@ import { MessageService } from 'primeng/api';
 import { BehaviorSubject } from 'rxjs';
 
 import { NetworkStatusService } from '../../services/network-status.service';
+import { NotificationService } from '../../services/notification.service';
 import { ShellComponent } from './shell.component';
 
 @Component({ standalone: true, template: '<h1>Page</h1>' })
@@ -82,4 +83,22 @@ describe('ShellComponent', () => {
     expect(event.defaultPrevented).toBeTrue();
     expect(document.activeElement).toBe(main());
   });
+
+  it('should render toast actions and run them', fakeAsync(() => {
+    const undo = jasmine.createSpy('undo');
+    TestBed.inject(NotificationService).info('Removed', 'Margherita', { label: 'Undo', run: undo });
+    fixture.detectChanges();
+
+    const action = host.querySelector<HTMLButtonElement>('[data-testid="toast-action"]');
+    expect(host.querySelector('.p-toast-summary')?.textContent).toContain('Removed');
+    expect(host.querySelector('.p-toast-message-icon')?.classList).toContain('pi-info-circle');
+    expect(action?.textContent?.trim()).toBe('Undo');
+
+    action?.click();
+    fixture.detectChanges();
+    flush();
+
+    expect(undo).toHaveBeenCalledTimes(1);
+    expect(host.querySelector('[data-testid="toast-action"]')).toBeNull();
+  }));
 });

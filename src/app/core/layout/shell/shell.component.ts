@@ -14,6 +14,7 @@ import { distinctUntilChanged, filter, map, skip, Subject, takeUntil } from 'rxj
 
 import { APP_CONFIG } from '../../config/app-config';
 import { NetworkStatusService } from '../../services/network-status.service';
+import { NotificationService } from '../../services/notification.service';
 import { BottomNavComponent } from '../bottom-nav/bottom-nav.component';
 import { CART_ITEM_COUNT } from '../cart-count.token';
 import { PRIMARY_NAV } from '../navigation';
@@ -49,6 +50,7 @@ export class ShellComponent implements OnInit, OnDestroy {
   readonly navItems = PRIMARY_NAV;
   readonly isOnline$ = inject(NetworkStatusService).isOnline$;
   readonly cartCount$ = inject(CART_ITEM_COUNT);
+  readonly notifications = inject(NotificationService);
   /** Toasts span the screen width (with gutters) on small phones. */
   readonly toastBreakpoints = {
     // `top-center` centres with translateX(-50%); undo it when pinning the toast to the edges.

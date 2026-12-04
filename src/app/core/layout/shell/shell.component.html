@@ -16,4 +16,26 @@
 
 <app-bottom-nav [navItems]="navItems" [cartCount]="(cartCount$ | async) ?? 0"></app-bottom-nav>
 
-<p-toast position="top-center" [breakpoints]="toastBreakpoints"></p-toast>
+<p-toast
+  position="top-center"
+  [breakpoints]="toastBreakpoints"
+  (onClose)="notifications.dismiss($event.message)"
+>
+  <!-- Same structure as PrimeNG's default toast, plus an optional action button (e.g. "Undo"). -->
+  <ng-template let-message pTemplate="message">
+    <span class="p-toast-message-icon pi {{ message.icon }}" aria-hidden="true"></span>
+    <div class="p-toast-message-text">
+      <div class="p-toast-summary">{{ message.summary }}</div>
+      <div *ngIf="message.detail" class="p-toast-detail">{{ message.detail }}</div>
+    </div>
+    <button
+      *ngIf="message.data?.actionLabel"
+      type="button"
+      class="shell__toast-action"
+      data-testid="toast-action"
+      (click)="notifications.runAction(message)"
+    >
+      {{ message.data.actionLabel }}
+    </button>
+  </ng-template>
+</p-toast>

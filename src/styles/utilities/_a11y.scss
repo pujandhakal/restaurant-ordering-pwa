@@ -22,3 +22,10 @@
     transform: none;
   }
 }
+
+// Elements that receive focus from code (the main landmark after navigation, a page heading after
+// a removal) are not interactive: they move the reading position and need no focus ring.
+[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}

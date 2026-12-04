@@ -261,6 +261,52 @@ describe('CartStore', () => {
     });
   });
 
+  describe('undoing a removal', () => {
+    it('should put the line back where it was', async () => {
+      const cart = setup();
+      loadCatalog();
+      cart.add(margherita);
+      cart.add(pepperoni, 2, 'well done');
+      cart.add(lemonade);
+
+      cart.remove(pepperoni.id);
+      expect(cart.restore({ itemId: pepperoni.id, quantity: 2, note: 'well done' }, 1)).toBeTrue();
+
+      expect(await value(cart.lines$)).toEqual([
+        { itemId: 'item-1', quantity: 1, note: '' },
+        { itemId: 'item-2', quantity: 2, note: 'well done' },
+        { itemId: 'item-3', quantity: 1, note: '' },
+      ]);
+      expect(stored().lines.length).toBe(3);
+    });
+
+    it('should clamp the position and quantity', async () => {
+      const cart = setup();
+      loadCatalog();
+      cart.add(margherita);
+
+      cart.restore({ itemId: pepperoni.id, quantity: 50, note: '' }, 9);
+      cart.restore({ itemId: lemonade.id, quantity: 1, note: '' }, -3);
+
+      expect((await value(cart.lines$)).map((l) => [l.itemId, l.quantity])).toEqual([
+        ['item-3', 1],
+        ['item-1', 1],
+        ['item-2', 5],
+      ]);
+    });
+
+    it('should not duplicate a line that is back in the cart, or restore unavailable items', () => {
+      const cart = setup();
+      cart.add(margherita);
+      expect(cart.restore({ itemId: pepperoni.id, quantity: 1, note: '' }, 0)).toBeFalse(); // menu not loaded
+
+      loadCatalog();
+      expect(cart.restore({ itemId: margherita.id, quantity: 3, note: '' }, 0)).toBeFalse();
+      expect(cart.restore({ itemId: soldOut.id, quantity: 1, note: '' }, 0)).toBeFalse();
+      expect(cart.currentState.lines).toEqual([{ itemId: 'item-1', quantity: 1, note: '' }]);
+    });
+  });
+
   it('should stop listening when destroyed', () => {
     const cart = setup();
     const add = (item: MenuItem): boolean => cart.add(item);

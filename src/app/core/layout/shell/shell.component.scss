@@ -13,10 +13,6 @@
   min-height: 100vh;
   min-height: 100dvh;
 
-  &:focus {
-    outline: none;
-  }
-
   // Gentle entrance for each routed page.
   @include motion-safe {
     > :not(router-outlet) {
@@ -34,5 +30,29 @@
   from {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+
+// Action button inside a toast ("Undo"). The template is declared here, so these styles apply.
+.shell__toast-action {
+  flex: none;
+  align-self: center;
+  min-height: var(--touch-target);
+  margin-left: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
   }
 }

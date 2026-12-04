@@ -22,14 +22,20 @@
       crossorigin
     />
     <!-- The home page's hero is the LCP image: fetch it alongside the JS instead of after the
-         route renders. Keep in sync with assets/data/restaurant.json (heroImage.src). -->
-    <link
-      rel="preload"
-      as="image"
-      href="assets/images/brand/hero.webp"
-      type="image/webp"
-      fetchpriority="high"
-    />
+         route renders. Only on the home page: other routes never show it. Keep the path in sync
+         with assets/data/restaurant.json (heroImage.src). If a Content-Security-Policy is added,
+         allow this script by hash. -->
+    <script>
+      if (location.pathname === '/') {
+        var hero = document.createElement('link');
+        hero.rel = 'preload';
+        hero.as = 'image';
+        hero.type = 'image/webp';
+        hero.href = 'assets/images/brand/hero.webp';
+        hero.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(hero);
+      }
+    </script>
     <!-- Mock backend: start the catalogue requests during HTML parsing (matched by HttpClient's XHR).
          Remove these when the menu comes from a real API. -->
     <link rel="preload" href="assets/data/restaurant.json" as="fetch" crossorigin="anonymous" />

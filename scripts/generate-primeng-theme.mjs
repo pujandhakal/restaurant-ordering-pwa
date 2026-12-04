@@ -34,6 +34,14 @@ const COLOR_MAP = {
   '#E9ECEF': '#F1ECE6', // hover / subtle surfaces
   '#F8F9FA': '#FBF8F5', // subtle background
   '#CED4DA': '#D6CEC5', // input borders
+  '#B1B3F8': '#FDBA74', // button focus ring (outer)
+  // Message / toast text: Lara's severity colours fail WCAG AA on their tinted backgrounds
+  // (2.7–3.5:1). These reach at least 4.5:1 on the same backgrounds.
+  '#696CFF': '#1D4ED8', // info (on #EFF6FF)
+  '#E9E9FF': '#EFF6FF', // info background
+  '#1EA97C': '#166534', // success
+  '#CC8925': '#92400E', // warn
+  '#FF5757': '#B91C1C', // error
 };
 
 const RGBA_MAP = {

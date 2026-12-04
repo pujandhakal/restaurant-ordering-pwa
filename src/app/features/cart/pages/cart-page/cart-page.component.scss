@@ -1,0 +1,175 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.cart {
+  @include container;
+
+  padding-top: var(--space-4);
+
+  @include respond-to('lg') {
+    padding-top: var(--space-8);
+  }
+}
+
+// Room for the sticky checkout footer below `lg`.
+.cart--with-footer {
+  padding-bottom: 6rem;
+
+  @include respond-to('lg') {
+    padding-bottom: 0;
+  }
+}
+
+.cart__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-3xl);
+}
+
+.cart__layout {
+  display: grid;
+  // minmax(0, …): an implicit `auto` column would grow to the lines' min-content width.
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+    gap: var(--space-10);
+  }
+}
+
+.cart__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart__count {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.cart__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li + li {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.cart__more {
+  @include touch-target;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.cart__aside {
+  @include respond-to('lg') {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+  }
+}
+
+.cart__minimum {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  .pi {
+    margin-top: 0.15em;
+  }
+}
+
+// The summary's button is the desktop action; the sticky footer is the phone/tablet one.
+.cart__checkout {
+  display: none;
+  justify-content: center;
+  width: 100%;
+
+  @include respond-to('lg') {
+    display: inline-flex;
+  }
+}
+
+.cart__footer {
+  position: fixed;
+  right: 0;
+  bottom: var(--app-bottom-offset);
+  left: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-top);
+
+  @include respond-to('lg') {
+    display: none;
+  }
+}
+
+.cart__footer-total {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--line-height-tight);
+
+  strong {
+    font-size: var(--font-size-xl);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.cart__footer-label,
+.cart__footer-hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.cart__footer-hint {
+  color: var(--color-warning);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cart__footer-checkout {
+  flex: none;
+  min-height: 3rem;
+  padding-inline: var(--space-6);
+}
+
+.cart__loading {
+  display: grid;
+  gap: var(--space-3);
+}

@@ -1,0 +1,46 @@
+<article class="line" [attr.data-testid]="'cart-line-' + line.item.slug">
+  <div class="line__media">
+    <img
+      class="line__image"
+      [ngSrc]="line.item.image.src"
+      [width]="line.item.image.width"
+      [height]="line.item.image.height"
+      alt=""
+    />
+  </div>
+
+  <div class="line__body">
+    <div class="line__top">
+      <h2 class="line__name">
+        <a class="line__link" [routerLink]="detailLink">{{ line.item.name }}</a>
+      </h2>
+      <p class="line__total" data-testid="cart-line-total">{{ line.lineTotalMinor | money }}</p>
+    </div>
+    <p class="line__unit">{{ line.item.priceMinor | money }} each</p>
+    <p *ngIf="line.note" class="line__note" data-testid="cart-line-note">
+      <i class="pi pi-comment" aria-hidden="true"></i>
+      <span><span class="visually-hidden">Note: </span>{{ line.note }}</span>
+    </p>
+
+    <div class="line__controls">
+      <app-quantity-stepper
+        size="sm"
+        [quantity]="line.quantity"
+        [min]="1"
+        [max]="maxQuantity"
+        [itemName]="line.item.name"
+        (quantityChange)="quantityChange.emit($event)"
+      ></app-quantity-stepper>
+      <button
+        type="button"
+        class="line__remove"
+        [attr.aria-label]="removeLabel"
+        data-testid="cart-line-remove"
+        (click)="remove.emit()"
+      >
+        <i class="pi pi-trash" aria-hidden="true"></i>
+        <span class="line__remove-text" aria-hidden="true">Remove</span>
+      </button>
+    </div>
+  </div>
+</article>

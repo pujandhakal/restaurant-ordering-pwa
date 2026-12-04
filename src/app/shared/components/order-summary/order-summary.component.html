@@ -1,0 +1,43 @@
+<section class="summary" aria-labelledby="order-summary-heading" data-testid="order-summary">
+  <h2 *ngIf="headingLevel === 2; else h3" id="order-summary-heading" class="summary__heading">
+    {{ heading }}
+  </h2>
+  <ng-template #h3>
+    <h3 id="order-summary-heading" class="summary__heading">{{ heading }}</h3>
+  </ng-template>
+
+  <dl class="summary__rows">
+    <div class="summary__row">
+      <dt>Subtotal ({{ itemsLabel }})</dt>
+      <dd data-testid="summary-subtotal">{{ pricing.subtotalMinor | money }}</dd>
+    </div>
+    <div *ngIf="isDelivery; else pickup" class="summary__row">
+      <dt>Delivery fee</dt>
+      <dd data-testid="summary-delivery">
+        <span *ngIf="deliveryIsFree; else fee" class="summary__free">Free</span>
+        <ng-template #fee>{{ pricing.deliveryFeeMinor | money }}</ng-template>
+      </dd>
+    </div>
+    <ng-template #pickup>
+      <div class="summary__row">
+        <dt>Pickup</dt>
+        <dd class="summary__free" data-testid="summary-delivery">No fee</dd>
+      </div>
+    </ng-template>
+    <div class="summary__row">
+      <dt>Tax ({{ taxRateLabel }})</dt>
+      <dd data-testid="summary-tax">{{ pricing.taxMinor | money }}</dd>
+    </div>
+    <div class="summary__row summary__row--total">
+      <dt>Total</dt>
+      <dd data-testid="summary-total">{{ pricing.totalMinor | money }}</dd>
+    </div>
+  </dl>
+
+  <p *ngIf="amountToFreeDelivery > 0" class="summary__hint" data-testid="summary-free-delivery">
+    <i class="pi pi-truck" aria-hidden="true"></i>
+    Add {{ amountToFreeDelivery | money }} more for free delivery.
+  </p>
+
+  <ng-content></ng-content>
+</section>
