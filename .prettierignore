@@ -5,3 +5,8 @@ node_modules/
 package-lock.json
 *.pdf
 src/styles/themes/primeng-ember-theme.css
+
+# Playwright
+/playwright-report/
+/test-results/
+/blob-report/

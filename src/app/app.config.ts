@@ -5,6 +5,7 @@ import { provideRouter, withInMemoryScrolling, withPreloading } from '@angular/r
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { provideCore } from '@core/config/core.providers';
 import { providePwa } from '@core/config/pwa.providers';
+import { SERVICE_WORKER_URL } from '@core/config/trusted-types';
 import { IdlePreloadingStrategy } from '@core/services/idle-preloading.strategy';
 import { provideDomain } from '@domain/domain.providers';
 import { environment } from '@env/environment';
@@ -26,7 +27,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(),
     importProvidersFrom(
-      ServiceWorkerModule.register('ngsw-worker.js', {
+      ServiceWorkerModule.register(SERVICE_WORKER_URL, {
         enabled: environment.serviceWorkerEnabled,
         // Register once the app is stable, or after 30 seconds, whichever comes first.
         registrationStrategy: 'registerWhenStable:30000',

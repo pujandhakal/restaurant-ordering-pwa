@@ -49,6 +49,9 @@ jobs:
       - name: Production build (enforces bundle budgets)
         run: npm run build
 
+      - name: Inline scripts match the Content-Security-Policy
+        run: npm run csp:check
+
       - name: Dependency audit (production deps)
         run: npm run audit:ci
 
@@ -67,3 +70,46 @@ jobs:
           path: coverage/restaurant-ordering-pwa
           retention-days: 7
           if-no-files-found: ignore
+
+  e2e:
+    name: E2E · Chrome · Safari (WebKit) · Firefox
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node (from .nvmrc)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download the production build
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/restaurant-ordering-pwa
+
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Type-check the tests
+        run: npm run e2e:typecheck
+
+      - name: Playwright (Pixel 7, iPhone 14, desktop Chrome and Firefox)
+        run: npm run e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

@@ -2,6 +2,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 
 import { AppComponent } from './app/app.component';
 import { appConfig } from './app/app.config';
+import { installTrustedTypesPolicy } from './app/core/config/trusted-types';
 
 /**
  * Bootstraps after the next frame, so the loading screen in index.html is painted first. Without
@@ -15,4 +16,5 @@ function bootstrap(): void {
   });
 }
 
+installTrustedTypesPolicy();
 requestAnimationFrame(() => setTimeout(bootstrap));
