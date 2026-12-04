@@ -25,7 +25,7 @@
          the JS instead of after the route renders (saves a request round trip on slow networks).
          Only for these exact pages without query parameters: other pages never show them.
          `npm run lcp:check` keeps the paths in sync with assets/data. With a Content-Security-
-         Policy, this script is allowed by its hash (netlify.toml). -->
+         Policy, this script is allowed by its hash (src/_headers). -->
     <script>
       (function () {
         var LCP_IMAGES = {

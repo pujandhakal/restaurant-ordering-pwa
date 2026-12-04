@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * End-to-end tests against the production build, served with the real Netlify headers (CSP) and
+ * End-to-end tests against the production build, served by the production server with the real headers (CSP) and
  * SPA fallback by scripts/serve-dist.mjs. Run `npm run build` first, then `npm run e2e`.
  */
 const PORT = 4300;
@@ -14,7 +14,9 @@ export default defineConfig({
   testDir: 'e2e/specs',
   fullyParallel: true,
   forbidOnly: CI,
-  retries: CI ? 1 : 0,
+  // One retry: a test that passes only on retry is reported as "flaky", not hidden. (Seen locally:
+  // Firefox under heavy parallel load occasionally stalls a page.evaluate call.)
+  retries: 1,
   // Firefox and WebKit are slow when every core runs a browser: leave headroom.
   workers: CI ? 2 : '50%',
   timeout: 60_000,

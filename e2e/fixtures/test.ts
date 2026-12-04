@@ -17,7 +17,9 @@ export const test = base.extend<Fixtures>({
       const errors: string[] = [];
       page.on('console', (message) => {
         if (message.type() === 'error') {
-          errors.push(message.text());
+          const { url, lineNumber } = message.location();
+          const where = url ? ` (${url.split('/').pop()}:${lineNumber}, page ${page.url()})` : '';
+          errors.push(`${message.text()}${where}`);
         }
       });
       page.on('pageerror', (error) => errors.push(error.message));

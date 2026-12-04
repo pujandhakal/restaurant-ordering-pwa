@@ -1,5 +1,6 @@
-# Netlify response headers (https://docs.netlify.com/routing/headers/). Copied to the build root.
-# `npm run serve:prod` applies the same file locally, and the e2e tests run against it.
+# Response headers, in Netlify's `_headers` format (https://docs.netlify.com/routing/headers/).
+# Copied to the build root and applied by scripts/serve-dist.mjs: in production (Railway),
+# by `npm run serve:prod` and in the e2e tests.
 #
 # Content-Security-Policy:
 # - script-src: the app's own files plus the inline LCP-preload script in index.html, by hash.

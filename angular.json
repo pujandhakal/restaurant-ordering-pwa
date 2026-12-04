@@ -41,7 +41,6 @@
               "src/favicon.svg",
               "src/robots.txt",
               "src/_headers",
-              "src/_redirects",
               "src/assets",
               "src/manifest.webmanifest"
             ],

@@ -1,3 +1,0 @@
-# Netlify (https://docs.netlify.com/routing/redirects/): existing files are served as they are;
-# every other path gets the app, which shows its own "page not found" for unknown routes.
-/*  /index.html  200

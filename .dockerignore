@@ -1,0 +1,16 @@
+# Only what `npm ci` and `npm run build` need goes into the build context.
+.git
+.github
+.husky
+.angular
+.vscode
+node_modules
+dist
+coverage
+docs
+e2e
+playwright-report
+test-results
+blob-report
+*.pdf
+*.md
