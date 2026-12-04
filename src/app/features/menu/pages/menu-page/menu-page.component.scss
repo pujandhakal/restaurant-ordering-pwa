@@ -1,0 +1,111 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.menu {
+  @include container;
+
+  padding-top: var(--space-4);
+
+  @include respond-to('lg') {
+    padding-top: var(--space-8);
+  }
+}
+
+// Room for the floating "View cart" bar on phones and tablets.
+.menu--with-bar {
+  padding-bottom: 5rem;
+
+  @include respond-to('lg') {
+    padding-bottom: 0;
+  }
+}
+
+.menu__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+
+  @include respond-to('md') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.menu__title {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+}
+
+.menu__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  @include respond-to('md') {
+    width: 24rem;
+  }
+}
+
+.menu__search-field {
+  width: 100%;
+}
+
+.menu__search-input {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding-right: 3rem;
+  border-radius: var(--radius-pill);
+
+  // Hide the browser's own clear button: we render an accessible one.
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.menu__search-clear {
+  position: absolute;
+  right: 0;
+}
+
+.menu__section {
+  padding-top: var(--space-6);
+  // Headings stay visible below the sticky header and tabs when scrolled to.
+  scroll-margin-top: calc(var(--header-height) + 4rem);
+}
+
+.menu__section-title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.menu__section-description {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.menu__grid {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include respond-to('xl') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

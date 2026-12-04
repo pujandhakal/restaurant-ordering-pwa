@@ -12,10 +12,12 @@ import { MenuItem } from '@domain/models';
 import { ButtonModule } from 'primeng/button';
 
 import { MoneyPipe } from '../../pipes/money.pipe';
+import { highlightSegments, TextSegment, trackBySegment } from '../../utils/highlight';
 import { TagBadge, toTagBadges, trackByTag } from '../../utils/menu-item-tags';
 import { QuantityStepperComponent } from '../quantity-stepper/quantity-stepper.component';
 
-export type MenuItemCardLayout = 'card' | 'row';
+/** `adaptive`: compact row on phones, full card from tablets up. */
+export type MenuItemCardLayout = 'card' | 'row' | 'adaptive';
 
 /**
  * A menu item with its price, badges and an add / quantity control. Presentational: it emits
@@ -48,12 +50,17 @@ export class MenuItemCardComponent implements OnChanges {
   @Input() priority = false;
   /** Heading level of the item name, to fit the surrounding document outline. */
   @Input() headingLevel: 2 | 3 = 3;
+  /** Search words to highlight in the name and description. */
+  @Input() highlight = '';
 
   @Output() readonly add = new EventEmitter<MenuItem>();
   @Output() readonly quantityChange = new EventEmitter<number>();
 
   badges: readonly TagBadge[] = [];
+  nameSegments: readonly TextSegment[] = [];
+  descriptionSegments: readonly TextSegment[] = [];
   readonly trackByTag = trackByTag;
+  readonly trackBySegment = trackBySegment;
 
   get detailLink(): string {
     return `/menu/${this.item.slug}`;
@@ -64,6 +71,8 @@ export class MenuItemCardComponent implements OnChanges {
   }
 
   ngOnChanges(): void {
-    this.badges = toTagBadges(this.item.tags, this.layout === 'row' ? 2 : 3);
+    this.badges = toTagBadges(this.item.tags, this.layout === 'card' ? 3 : 2);
+    this.nameSegments = highlightSegments(this.item.name, this.highlight);
+    this.descriptionSegments = highlightSegments(this.item.description, this.highlight);
   }
 }

@@ -1,0 +1,161 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <div class="detail">
+    <button
+      pButton
+      type="button"
+      class="p-button-text detail__back"
+      icon="pi pi-arrow-left"
+      label="Back"
+      data-testid="detail-back"
+      (click)="goBack()"
+    ></button>
+
+    <ng-container *ngIf="vm.detail as detail; else notReady">
+      <article class="detail__layout" [attr.data-testid]="'item-detail-' + detail.item.slug">
+        <div class="detail__media">
+          <img
+            class="detail__image"
+            [ngSrc]="detail.item.image.src"
+            [width]="detail.item.image.width"
+            [height]="detail.item.image.height"
+            [alt]="detail.item.image.alt"
+            priority
+          />
+        </div>
+
+        <div class="detail__content">
+          <a
+            *ngIf="detail.category"
+            class="detail__category"
+            routerLink="/menu"
+            [queryParams]="{ category: detail.category.slug }"
+            >{{ detail.category.name }}</a
+          >
+          <h1 class="detail__title">{{ detail.item.name }}</h1>
+          <p class="detail__price" data-testid="detail-price">
+            {{ detail.item.priceMinor | money }}
+          </p>
+          <p class="detail__description">{{ detail.item.description }}</p>
+
+          <ul
+            *ngIf="detail.badges.length > 0"
+            class="detail__badges"
+            aria-label="Dietary and other information"
+          >
+            <li
+              *ngFor="let badge of detail.badges; trackBy: trackByTag"
+              class="detail__badge"
+              [class.detail__badge--diet]="badge.tone === 'diet'"
+              [class.detail__badge--spicy]="badge.tone === 'spicy'"
+            >
+              <i class="pi {{ badge.icon }}" aria-hidden="true"></i>{{ badge.label }}
+            </li>
+          </ul>
+          <p *ngIf="detail.item.calories !== null" class="detail__calories">
+            {{ detail.item.calories }} kcal
+          </p>
+
+          <ng-container *ngIf="detail.item.isAvailable; else soldOut">
+            <div class="detail__field">
+              <label for="item-note" class="detail__label">
+                Special instructions <span class="detail__optional">(optional)</span>
+              </label>
+              <textarea
+                id="item-note"
+                pInputTextarea
+                rows="3"
+                class="detail__note"
+                placeholder="e.g. no onions, extra crispy"
+                [maxlength]="maxNoteLength"
+                [formControl]="note"
+                aria-describedby="item-note-count"
+                data-testid="detail-note"
+              ></textarea>
+              <p id="item-note-count" class="detail__hint">
+                {{ noteLength }}/{{ maxNoteLength }} characters
+              </p>
+            </div>
+
+            <p *ngIf="detail.inCart > 0" class="detail__in-cart" data-testid="detail-in-cart">
+              <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+              {{ detail.inCart }} already in your cart
+            </p>
+
+            <div class="detail__actions">
+              <app-quantity-stepper
+                [quantity]="quantity"
+                [min]="1"
+                [max]="maxQuantity"
+                [itemName]="detail.item.name"
+                (quantityChange)="setQuantity($event)"
+              ></app-quantity-stepper>
+              <button
+                type="button"
+                class="p-button detail__add"
+                data-testid="detail-add"
+                (click)="addToCart(detail.item)"
+              >
+                <span class="detail__add-label">Add to cart</span>
+                <span class="detail__add-total">{{
+                  detail.item.priceMinor * quantity | money
+                }}</span>
+              </button>
+            </div>
+          </ng-container>
+
+          <ng-template #soldOut>
+            <p class="detail__sold-out" data-testid="detail-sold-out">
+              <i class="pi pi-ban" aria-hidden="true"></i>
+              Sold out today. Please choose something else from the menu.
+            </p>
+          </ng-template>
+        </div>
+      </article>
+    </ng-container>
+
+    <ng-template #notReady>
+      <app-empty-state
+        *ngIf="vm.detail === null"
+        icon="pi-compass"
+        heading="We couldn't find that dish"
+        message="It may have been removed from the menu."
+        [headingLevel]="1"
+        data-testid="detail-not-found"
+      >
+        <a pButton routerLink="/menu" label="Browse the menu" icon="pi pi-book"></a>
+      </app-empty-state>
+
+      <app-empty-state
+        *ngIf="vm.detail === undefined && vm.status === 'error'"
+        icon="pi-wifi"
+        heading="We couldn't load the menu"
+        message="Check your connection and try again."
+        [headingLevel]="1"
+        data-testid="detail-error"
+      >
+        <button
+          pButton
+          type="button"
+          label="Try again"
+          icon="pi pi-refresh"
+          (click)="retry()"
+        ></button>
+      </app-empty-state>
+
+      <div
+        *ngIf="vm.detail === undefined && vm.status !== 'error'"
+        class="detail__layout"
+        aria-busy="true"
+        data-testid="detail-loading"
+      >
+        <p class="visually-hidden" role="status">Loading the dish…</p>
+        <p-skeleton height="16rem" borderRadius="16px"></p-skeleton>
+        <div class="detail__content">
+          <p-skeleton width="60%" height="2rem"></p-skeleton>
+          <p-skeleton width="30%" height="1.5rem"></p-skeleton>
+          <p-skeleton height="4rem"></p-skeleton>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</ng-container>

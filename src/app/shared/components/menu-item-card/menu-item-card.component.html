@@ -1,6 +1,7 @@
 <article
   class="card"
   [class.card--row]="layout === 'row'"
+  [class.card--adaptive]="layout === 'adaptive'"
   [class.card--unavailable]="!item.isAvailable"
   [attr.data-testid]="'menu-item-' + item.slug"
 >
@@ -18,16 +19,33 @@
   <div class="card__body">
     <ng-container>
       <h2 *ngIf="headingLevel === 2; else h3" class="card__title">
-        <a class="card__link" [routerLink]="detailLink">{{ item.name }}</a>
+        <a class="card__link" [routerLink]="detailLink"
+          ><ng-container *ngFor="let segment of nameSegments; trackBy: trackBySegment"
+            ><mark *ngIf="segment.match; else plainName" class="card__mark">{{ segment.text }}</mark
+            ><ng-template #plainName>{{ segment.text }}</ng-template></ng-container
+          ></a
+        >
       </h2>
       <ng-template #h3>
         <h3 class="card__title">
-          <a class="card__link" [routerLink]="detailLink">{{ item.name }}</a>
+          <a class="card__link" [routerLink]="detailLink"
+            ><ng-container *ngFor="let segment of nameSegments; trackBy: trackBySegment"
+              ><mark *ngIf="segment.match; else plainName" class="card__mark">{{
+                segment.text
+              }}</mark
+              ><ng-template #plainName>{{ segment.text }}</ng-template></ng-container
+            ></a
+          >
         </h3>
       </ng-template>
     </ng-container>
 
-    <p class="card__description">{{ item.description }}</p>
+    <p class="card__description">
+      <ng-container *ngFor="let segment of descriptionSegments; trackBy: trackBySegment"
+        ><mark *ngIf="segment.match; else plainText" class="card__mark">{{ segment.text }}</mark
+        ><ng-template #plainText>{{ segment.text }}</ng-template></ng-container
+      >
+    </p>
 
     <ul *ngIf="badges.length > 0" class="card__badges" aria-label="Dietary and other information">
       <li

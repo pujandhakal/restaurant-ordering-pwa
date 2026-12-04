@@ -16,6 +16,7 @@ import { MenuItemCardComponent, MenuItemCardLayout } from './menu-item-card.comp
       [quantity]="quantity"
       [layout]="layout"
       [headingLevel]="headingLevel"
+      [highlight]="highlight"
       (add)="added = $event"
       (quantityChange)="changed = $event"
     ></app-menu-item-card>
@@ -26,6 +27,7 @@ class HostComponent {
   quantity = 0;
   layout: MenuItemCardLayout = 'card';
   headingLevel: 2 | 3 = 3;
+  highlight = '';
   added: MenuItem | null = null;
   changed: number | null = null;
 }
@@ -90,5 +92,21 @@ describe('MenuItemCardComponent', () => {
 
     expect(el().querySelector('.card--row h2')).not.toBeNull();
     expect(fixture.debugElement.queryAll(By.css('.badge')).length).toBe(2);
+  });
+
+  it('should highlight search matches in the name and description', () => {
+    host.highlight = 'marg basil';
+    fixture.detectChanges();
+
+    const marks = Array.from(el().querySelectorAll('mark')).map((m) => m.textContent);
+    expect(marks).toEqual(['Marg', 'basil']);
+    expect(el().querySelector('h3')?.textContent?.trim()).toBe('Margherita');
+  });
+
+  it('should render the adaptive layout', () => {
+    host.layout = 'adaptive';
+    fixture.detectChanges();
+
+    expect(el().querySelector('.card--adaptive')).not.toBeNull();
   });
 });

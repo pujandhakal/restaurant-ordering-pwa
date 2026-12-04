@@ -1,0 +1,135 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <div class="menu" [class.menu--with-bar]="vm.cartCount > 0">
+    <header class="menu__header">
+      <h1 class="menu__title">Menu</h1>
+      <div class="menu__search" role="search">
+        <label for="menu-search" class="visually-hidden">Search the menu</label>
+        <span class="p-input-icon-left menu__search-field">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <input
+            id="menu-search"
+            pInputText
+            type="search"
+            class="menu__search-input"
+            placeholder="Search dishes or ingredients"
+            autocomplete="off"
+            enterkeyhint="search"
+            [formControl]="search"
+            data-testid="menu-search"
+          />
+        </span>
+        <button
+          *ngIf="vm.query.term"
+          pButton
+          type="button"
+          class="p-button-text p-button-rounded menu__search-clear"
+          icon="pi pi-times"
+          aria-label="Clear search"
+          data-testid="menu-search-clear"
+          (click)="clearSearch()"
+        ></button>
+      </div>
+    </header>
+
+    <ng-container *ngIf="vm.menu as menu; else notLoaded">
+      <app-category-tabs
+        [categories]="menu.categories"
+        [activeSlug]="vm.query.categorySlug"
+      ></app-category-tabs>
+
+      <p class="visually-hidden" role="status" aria-live="polite" data-testid="menu-results-status">
+        {{ vm.resultsMessage }}
+      </p>
+
+      <app-empty-state
+        *ngIf="menu.resultCount === 0; else results"
+        icon="pi-search"
+        [heading]="menu.unknownCategory ? 'That category does not exist' : 'No dishes match'"
+        [message]="
+          vm.query.term
+            ? 'Try a different word, or check the spelling.'
+            : 'Try another category or browse the full menu.'
+        "
+        data-testid="menu-no-results"
+      >
+        <button
+          pButton
+          type="button"
+          label="Show all dishes"
+          icon="pi pi-th-large"
+          data-testid="menu-clear-filters"
+          (click)="clearFilters()"
+        ></button>
+      </app-empty-state>
+
+      <ng-template #results>
+        <section
+          *ngFor="let section of menu.sections; trackBy: trackBySection; let first = first"
+          class="menu__section"
+          [attr.aria-labelledby]="'section-' + section.category.slug"
+          [attr.data-testid]="'menu-section-' + section.category.slug"
+        >
+          <h2 [id]="'section-' + section.category.slug" class="menu__section-title">
+            {{ section.category.name }}
+          </h2>
+          <p *ngIf="section.category.description" class="menu__section-description">
+            {{ section.category.description }}
+          </p>
+          <ul class="menu__grid">
+            <li
+              *ngFor="let view of section.items; trackBy: trackByItem; let i = index"
+              class="menu__grid-item"
+            >
+              <app-menu-item-card
+                layout="adaptive"
+                [item]="view.item"
+                [quantity]="view.quantity"
+                [maxQuantity]="maxQuantity"
+                [highlight]="vm.query.term"
+                [priority]="first && i < 2"
+                (add)="addToCart($event)"
+                (quantityChange)="changeQuantity(view.item, $event)"
+              ></app-menu-item-card>
+            </li>
+          </ul>
+        </section>
+      </ng-template>
+    </ng-container>
+
+    <ng-template #notLoaded>
+      <app-empty-state
+        *ngIf="vm.status === 'error'; else loading"
+        icon="pi-wifi"
+        heading="We couldn't load the menu"
+        message="Check your connection and try again."
+        data-testid="menu-error"
+      >
+        <button
+          pButton
+          type="button"
+          label="Try again"
+          icon="pi pi-refresh"
+          data-testid="menu-retry"
+          (click)="retry()"
+        ></button>
+      </app-empty-state>
+    </ng-template>
+
+    <ng-template #loading>
+      <div aria-busy="true" data-testid="menu-loading">
+        <p class="visually-hidden" role="status">Loading the menu…</p>
+        <ul class="menu__grid">
+          <li *ngFor="let s of skeletons; trackBy: trackByIndex" class="menu__grid-item">
+            <app-skeleton-card variant="row"></app-skeleton-card>
+          </li>
+        </ul>
+      </div>
+    </ng-template>
+  </div>
+
+  <app-view-cart-bar
+    *ngIf="vm.cartCount > 0"
+    [count]="vm.cartCount"
+    [subtotalMinor]="vm.subtotalMinor"
+  ></app-view-cart-bar>
+</ng-container>

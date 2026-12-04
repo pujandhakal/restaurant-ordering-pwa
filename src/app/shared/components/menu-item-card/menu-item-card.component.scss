@@ -150,8 +150,16 @@
   opacity: 0.7;
 }
 
-// Compact horizontal layout (menu list on small screens).
-.card--row {
+// Search matches.
+.card__mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: var(--color-primary-muted);
+  color: inherit;
+}
+
+// Compact horizontal layout (menu list on phones).
+@mixin row-layout {
   flex-direction: row;
 
   .card__media {
@@ -163,5 +171,28 @@
   .card__body {
     min-width: 0;
     padding: var(--space-3);
+  }
+}
+
+.card--row {
+  @include row-layout;
+}
+
+// Row on phones, full card from tablets up.
+.card--adaptive {
+  @include row-layout;
+
+  @include respond-to('md') {
+    flex-direction: column;
+
+    .card__media {
+      flex: none;
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+
+    .card__body {
+      padding: var(--space-3) var(--space-4) var(--space-4);
+    }
   }
 }

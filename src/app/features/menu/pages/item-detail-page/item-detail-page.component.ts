@@ -1,0 +1,133 @@
+import { AsyncPipe, Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { APP_CONFIG } from '@core/config/app-config';
+import { HapticsService } from '@core/services/haptics.service';
+import { NotificationService } from '@core/services/notification.service';
+import { Category, MenuItem } from '@domain/models';
+import { CartStore, MAX_NOTE_LENGTH } from '@domain/state/cart.store';
+import { LoadStatus, MenuStore } from '@domain/state/menu.store';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
+import { QuantityStepperComponent } from '@shared/components/quantity-stepper/quantity-stepper.component';
+import { MoneyPipe } from '@shared/pipes/money.pipe';
+import { TagBadge, toTagBadges, trackByTag } from '@shared/utils/menu-item-tags';
+import { ButtonModule } from 'primeng/button';
+import { InputTextareaModule } from 'primeng/inputtextarea';
+import { SkeletonModule } from 'primeng/skeleton';
+import { combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
+
+interface ItemDetail {
+  readonly item: MenuItem;
+  readonly category: Category | null;
+  readonly badges: readonly TagBadge[];
+  readonly inCart: number;
+}
+
+export interface ItemDetailViewModel {
+  readonly status: LoadStatus;
+  /** `undefined` while loading, `null` when the slug matches no item. */
+  readonly detail: ItemDetail | null | undefined;
+}
+
+/** A single dish (journey steps 6–7): description, quantity, special instructions and "Add to cart". */
+@Component({
+  selector: 'app-item-detail-page',
+  standalone: true,
+  imports: [
+    AsyncPipe,
+    NgIf,
+    NgFor,
+    NgOptimizedImage,
+    RouterLink,
+    ReactiveFormsModule,
+    ButtonModule,
+    InputTextareaModule,
+    SkeletonModule,
+    EmptyStateComponent,
+    QuantityStepperComponent,
+    MoneyPipe,
+  ],
+  templateUrl: './item-detail-page.component.html',
+  styleUrls: ['./item-detail-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ItemDetailPageComponent {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
+  private readonly menu = inject(MenuStore);
+  private readonly cart = inject(CartStore);
+  private readonly notifications = inject(NotificationService);
+  private readonly haptics = inject(HapticsService);
+
+  readonly maxQuantity = inject(APP_CONFIG).maxItemQuantity;
+  readonly maxNoteLength = MAX_NOTE_LENGTH;
+  readonly note = new FormControl('', {
+    nonNullable: true,
+    validators: [Validators.maxLength(MAX_NOTE_LENGTH)],
+  });
+  readonly trackByTag = trackByTag;
+  quantity = 1;
+
+  readonly vm$: Observable<ItemDetailViewModel> = this.route.paramMap.pipe(
+    map((params) => params.get('itemSlug') ?? ''),
+    switchMap((slug) =>
+      combineLatest([
+        this.menu.status$,
+        this.menu.catalog$.pipe(startWith(null)),
+        this.cart.lines$,
+      ]).pipe(
+        map(([status, catalog, lines]) => {
+          if (!catalog) {
+            return { status, detail: undefined };
+          }
+          const item = catalog.items.find((i) => i.slug === slug);
+          const detail: ItemDetail | null = item
+            ? {
+                item,
+                category: catalog.categories.find((c) => c.id === item.categoryId) ?? null,
+                badges: toTagBadges(item.tags),
+                inCart: lines.find((line) => line.itemId === item.id)?.quantity ?? 0,
+              }
+            : null;
+          return { status, detail };
+        }),
+      ),
+    ),
+  );
+
+  get noteLength(): number {
+    return this.note.value.length;
+  }
+
+  setQuantity(quantity: number): void {
+    this.quantity = quantity;
+  }
+
+  retry(): void {
+    this.menu.load();
+  }
+
+  addToCart(item: MenuItem): void {
+    const note = this.note.value.trim();
+    if (!this.cart.add(item, this.quantity, note || undefined)) {
+      return;
+    }
+    this.haptics.tap();
+    this.notifications.success('Added to cart', `${this.quantity} × ${item.name}`);
+    this.quantity = 1;
+    this.note.reset();
+    this.goBack();
+  }
+
+  /** Returns to where the customer came from in the app, or to the menu after a direct visit. */
+  goBack(): void {
+    const state = this.location.getState() as { navigationId?: number } | null;
+    if ((state?.navigationId ?? 1) > 1) {
+      this.location.back();
+    } else {
+      void this.router.navigate(['/menu']);
+    }
+  }
+}

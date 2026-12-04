@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
-import { filter, skip, Subject, takeUntil } from 'rxjs';
+import { distinctUntilChanged, filter, map, skip, Subject, takeUntil } from 'rxjs';
 
 import { APP_CONFIG } from '../../config/app-config';
 import { NetworkStatusService } from '../../services/network-status.service';
@@ -51,7 +51,8 @@ export class ShellComponent implements OnInit, OnDestroy {
   readonly cartCount$ = inject(CART_ITEM_COUNT);
   /** Toasts span the screen width (with gutters) on small phones. */
   readonly toastBreakpoints = {
-    '575px': { width: 'calc(100% - 1.5rem)', left: '0.75rem', right: '0.75rem' },
+    // `top-center` centres with translateX(-50%); undo it when pinning the toast to the edges.
+    '575px': { width: 'calc(100% - 1.5rem)', left: '0.75rem', right: '0.75rem', transform: 'none' },
   };
 
   private readonly router = inject(Router);
@@ -61,6 +62,9 @@ export class ShellComponent implements OnInit, OnDestroy {
     this.router.events
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        // Only a new page moves focus: query-param updates (search, filters) must not steal it.
+        map((event) => event.urlAfterRedirects.split(/[?#]/)[0]),
+        distinctUntilChanged(),
         skip(1), // keep the browser's default focus on the initial page load
         takeUntil(this.destroy$),
       )

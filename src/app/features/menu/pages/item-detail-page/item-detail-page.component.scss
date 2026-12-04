@@ -1,0 +1,213 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.detail {
+  @include container;
+
+  padding-top: var(--space-2);
+
+  @include respond-to('lg') {
+    padding-top: var(--space-6);
+  }
+}
+
+.detail__back {
+  margin-left: calc(var(--space-3) * -1);
+}
+
+.detail__layout {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-10);
+  }
+}
+
+.detail__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-sunken);
+
+  @include respond-to('lg') {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+  }
+}
+
+.detail__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.detail__category {
+  align-self: flex-start;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.detail__title {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-tight);
+}
+
+.detail__price {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.detail__description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.detail__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.detail__badge--diet {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.detail__badge--spicy {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.detail__calories {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-sm);
+}
+
+.detail__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.detail__label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.detail__optional {
+  color: var(--color-text-subtle);
+  font-weight: var(--font-weight-regular);
+}
+
+.detail__note {
+  width: 100%;
+  resize: vertical;
+}
+
+.detail__hint {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+  text-align: end;
+}
+
+.detail__in-cart {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+}
+
+// Sticky "Add to cart" bar above the bottom navigation on phones; inline on large screens.
+.detail__actions {
+  position: sticky;
+  bottom: calc(var(--app-bottom-offset) + var(--space-2));
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-inline: calc(var(--space-2) * -1);
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-top);
+
+  @include respond-to('lg') {
+    position: static;
+    margin-inline: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+.detail__add {
+  flex: 1;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3rem;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.detail__add-total {
+  font-weight: var(--font-weight-bold);
+}
+
+.detail__sold-out {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}

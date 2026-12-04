@@ -15,6 +15,10 @@ export const APP_ROUTES: Routes = [
       import('@features/home/pages/home-page/home-page.component').then((m) => m.HomePageComponent),
   },
   {
+    path: 'menu',
+    loadChildren: () => import('@features/menu/menu.routes').then((m) => m.MENU_ROUTES),
+  },
+  {
     path: 'credits',
     loadChildren: () => import('@features/credits/credits.routes').then((m) => m.CREDITS_ROUTES),
   },

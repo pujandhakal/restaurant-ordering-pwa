@@ -291,17 +291,17 @@ and PrimeNG are ~110 KB raw: bundle reduction is carried into **Phase 9**.
 
 ---
 
-### Phase 4 — Menu & Item Detail (Brief §2B, journey steps 3–7) ☐
+### Phase 4 — Menu & Item Detail (Brief §2B, journey steps 3–7) ☑
 
-- [ ] **Sticky category tabs** (scrollable on mobile). Selecting a tab filters or scrolls the list, and the active tab syncs to `?category`
-- [ ] **Search** with a 300 ms debounce, `distinctUntilChanged`, synced to `?q`, clear button, "no results" empty state, and results highlighting
-- [ ] **`MenuItemCardComponent`** (presentational): image, name, short description, price, diet/spice badges, unavailable state, add / stepper control
-- [ ] **Item detail** `/menu/:itemSlug`: large image, full description, tags, quantity stepper, optional special-instructions note, sticky "Add to cart — <total>" button
-- [ ] **Floating "View cart" bar** on mobile when the cart is not empty (count + subtotal)
-- [ ] Toast feedback on add; haptic-like micro-interaction (respecting reduced motion)
-- [ ] Virtual or `trackBy` rendering; images lazy-loaded with fixed dimensions
+- [x] **Sticky category tabs** (scrollable on mobile, wrapping on desktop). Each tab is a link to `?category=`, so the back button steps through filters and the active tab scrolls into view
+- [x] **Search** with a 300 ms debounce, `distinctUntilChanged`, synced to `?q`, clear button, "no results" empty state, and accent-insensitive results highlighting (no `innerHTML`). Starting a search pushes a history entry; refining it replaces the entry, so "back" undoes a search rather than each keystroke
+- [x] **`MenuItemCardComponent`** (presentational): image, name, short description, price, diet/spice badges, unavailable state, add / stepper control; `adaptive` layout (row on phones, card from `md`)
+- [x] **Item detail** `/menu/:itemSlug`: large image, full description, tags, calories, quantity stepper, optional special-instructions note with counter, sticky "Add to cart · <total>" button; not-found, loading and error states; the document title is the dish name (resolver)
+- [x] **Floating "View cart" bar** on phones and tablets when the cart is not empty (count + subtotal)
+- [x] Toast feedback on add; a short vibration on supporting devices (`HapticsService`, skipped with reduced motion)
+- [x] `trackBy` rendering; images lazy-loaded with fixed dimensions (`ngSrc`); the first two cards and the detail image get `priority`
 
-**Exit criteria:** Journey steps 3–7 work by touch and by keyboard. Search, category and the back button behave predictably.
+**Exit criteria:** ✅ Journey steps 3–7 work by touch and by keyboard (scripted in Chrome at 390 px: order now → category tab → search → back → add by keyboard → detail → add with quantity → back at the menu; no console errors). ✅ No horizontal overflow at 320/390/768/1280 on menu, filtered search, detail, sold-out and not-found pages. Focus no longer jumps to `<main>` on query-parameter changes, so typing in search keeps focus. Also fixed: on phones the toast was pushed off-screen (the `top-center` transform was kept when pinning it to the edges).
 
 ---
 
