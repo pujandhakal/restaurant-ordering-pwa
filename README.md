@@ -19,7 +19,7 @@ No backend is needed: data comes from mock JSON and state persists in LocalStora
 | UI        | PrimeNG 15.4 + PrimeIcons 6, custom SCSS design tokens               |
 | State     | RxJS stores (`BehaviorSubject` + selectors)                          |
 | PWA       | `@angular/service-worker`, Web App Manifest                          |
-| Testing   | Jasmine + Karma (unit), Playwright (e2e, Phase 9)                    |
+| Testing   | Jasmine + Karma (unit), Playwright + axe-core (e2e, accessibility)   |
 | Quality   | ESLint (`@angular-eslint`), Prettier, Husky, lint-staged, commitlint |
 | CI        | GitHub Actions                                                       |
 
@@ -44,17 +44,23 @@ npm start        # dev server at http://localhost:4200
 
 ## Scripts
 
-| Script               | Purpose                                                                              |
-| -------------------- | ------------------------------------------------------------------------------------ |
-| `npm start`          | Dev server with live reload                                                          |
-| `npm run build`      | Production build (with service worker and bundle budgets) → `dist/`                  |
-| `npm run serve:prod` | Serve the production build at `http://localhost:8080` (tests the PWA/service worker) |
-| `npm test`           | Unit tests in watch mode                                                             |
-| `npm run test:ci`    | Headless unit tests with coverage thresholds                                         |
-| `npm run lint`       | ESLint (TS + templates, layer-boundary rules)                                        |
-| `npm run format`     | Format all files with Prettier                                                       |
-| `npm run audit:ci`   | Production dependency audit (fails on new high/critical advisories)                  |
-| `npm run verify`     | Everything CI runs: format check, lint, test, build                                  |
+| Script               | Purpose                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| `npm start`          | Dev server with live reload                                                                    |
+| `npm run build`      | Production build (with service worker and bundle budgets) → `dist/`                            |
+| `npm run serve:prod` | Serve the production build at `http://127.0.0.1:8080` with the Netlify headers and compression |
+| `npm test`           | Unit tests in watch mode                                                                       |
+| `npm run test:ci`    | Headless unit tests with coverage thresholds                                                   |
+| `npm run e2e`        | Playwright tests against the production build (run `npm run build` first)                      |
+| `npm run e2e:report` | Open the last Playwright HTML report                                                           |
+| `npm run lint`       | ESLint (TS + templates, layer-boundary rules, e2e tests)                                       |
+| `npm run format`     | Format all files with Prettier                                                                 |
+| `npm run audit:ci`   | Production dependency audit (fails on new high/critical advisories)                            |
+| `npm run csp:check`  | Built `index.html` matches the Content-Security-Policy in `src/_headers`                       |
+| `npm run lcp:check`  | LCP image preloads in `index.html` match the menu data                                         |
+| `npm run verify`     | Everything the CI `verify` job runs: format, checks, lint, unit tests, build                   |
+
+Before the first `npm run e2e`, install the browsers once: `npx playwright install chromium firefox webkit`.
 
 ## Project Structure
 
@@ -73,6 +79,7 @@ See [`docs/engineering_requirement.md`](docs/engineering_requirement.md) for the
 
 - [Roadmap](docs/ROADMAP.md): phases, requirement traceability, risks
 - [Engineering requirements](docs/engineering_requirement.md): architecture, coding, security and testing standards
+- [QA report](docs/QA_REPORT.md): test results, audits, known limitations
 - [Architecture Decision Records](docs/adr/README.md)
 - [Image credits](docs/IMAGE_CREDITS.md): source, author and licence of every food photo
 

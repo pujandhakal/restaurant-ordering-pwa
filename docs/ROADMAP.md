@@ -13,12 +13,12 @@
 | **1**  | Foundation: Design System & App Shell      | 1, 3    | 1             | Tokens, PrimeNG theme, mobile shell + bottom nav        | ☑     |
 | **2**  | Domain Layer: Models, Data, State, Pricing | 2C, 5   | (all)         | Mock JSON, repositories, Menu/Cart/Order stores, tests  | ☑     |
 | **3**  | Home Page                                  | 2A      | 1–3           | Hero, restaurant info, categories, popular items        | ☑     |
-| **4**  | Menu & Item Detail                         | 2B      | 3–7           | Category tabs, search, item cards, detail page          | ☐      |
-| **5**  | Shopping Cart                              | 2C      | 8–9           | Quantity control, order summary, persisted cart         | ☐      |
-| **6**  | Checkout                                   | 2D      | 10–14         | Customer form, Delivery/Pickup, review, place order     | ☐      |
-| **7**  | Order Confirmation                         | 5       | 15            | Confirmation page with order number & summary           | ☐      |
-| **8**  | PWA Hardening                              | 4       | 1             | Installable, offline ordering, update & install prompts | ☐      |
-| **9**  | Quality Gate                               | 3, 5    | 1–15          | Responsive/a11y/perf/security audits, Playwright e2e    | ☐      |
+| **4**  | Menu & Item Detail                         | 2B      | 3–7           | Category tabs, search, item cards, detail page          | ☑     |
+| **5**  | Shopping Cart                              | 2C      | 8–9           | Quantity control, order summary, persisted cart         | ☑     |
+| **6**  | Checkout                                   | 2D      | 10–14         | Customer form, Delivery/Pickup, review, place order     | ☑     |
+| **7**  | Order Confirmation                         | 5       | 15            | Confirmation page with order number & summary           | ☑     |
+| **8**  | PWA Hardening                              | 4       | 1             | Installable, offline ordering, update & install prompts | ☑     |
+| **9**  | Quality Gate                               | 3, 5    | 1–15          | Responsive/a11y/perf/security audits, Playwright e2e    | ☑     |
 | **10** | Deployment & Submission                    | 6, 7, 8 | —             | Live URL, public repo, README, submission               | ☐      |
 
 Details for each phase (tasks, exit criteria) are in [§5 Phased Plan](#5-phased-plan).
@@ -367,26 +367,28 @@ Also fixed along the way: the PrimeNG theme's toast and message colours failed W
 
 ---
 
-### Phase 9 — Quality Gate: Responsive, A11y, Performance, Security, E2E ☐
+### Phase 9 — Quality Gate: Responsive, A11y, Performance, Security, E2E ☑
 
-- [ ] **Responsive matrix:** 320, 360, 390, 414 (phones) · 768, 820 (tablets) · 1024, 1280, 1440+ (desktop), portrait and landscape
-- [ ] **Real devices:** Android Chrome, iOS Safari (installed PWA mode as well)
-- [ ] **Accessibility (WCAG 2.1 AA):** axe scan has 0 serious issues; keyboard-only run of the full journey; focus management on route change; colour contrast; touch targets ≥ 44 px
-- [ ] **Performance:** Lighthouse mobile — Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90; bundle within budgets (at Phase 7, `main` is 420.1 kB against a 420 kB warning: `@angular/core` 110 kB, `@angular/router` 70 kB, `@angular/animations` 60 kB for the toast, PrimeNG 45 kB, so animations and the toast are the first candidates for lazy loading); `source-map-explorer` review
-- [ ] **Security:** CSP and security headers verified (securityheaders.com grade A; allow the inline hero-preload script in `index.html` by hash); `npm audit --omit=dev` shows no high or critical issues; no `bypassSecurityTrust*`; LocalStorage tamper tests
-- [ ] **Playwright e2e:** full 15-step journey on _Pixel 7_ and _iPhone 14_ emulation + desktop Chrome; empty-cart guard; delivery vs pickup totals; offline reload
-- [ ] Cross-browser smoke test: Chrome, Edge, Firefox, Safari
-- [ ] Bug bash, then fix all P0/P1 issues
+Results and evidence: [`docs/QA_REPORT.md`](QA_REPORT.md).
 
-**Exit criteria:** All of the above pass in CI or are documented in `docs/QA_REPORT.md`.
+- [x] **Responsive matrix** (Playwright, every main page): 320, 360, 390, 414 · 768, 820 · 1024, 1280, 1440, 1920, plus landscape 667×375, 844×390 and 1180×820. No horizontal overflow; controls ≥ 44 px below `lg` (touch), ≥ 24 px above. Fixed: overflow at 320 px on the item page and on menu cards with a quantity stepper (new `xs` 360 px breakpoint)
+- [ ] **Real devices:** Android Chrome, iOS Safari (installed PWA mode as well). Not done: emulated only (Pixel 7 in Chromium, iPhone 14 in WebKit); to repeat on the live URL in Phase 10
+- [x] **Accessibility (WCAG 2.1 AA):** axe (`@axe-core/playwright`) reports 0 violations on every page and state, in Chromium, WebKit and Firefox. Keyboard-only run of the whole journey (Chrome, Firefox, Edge). Focus moves to `main` on route change. Fixed: radio groups had no `name`, so arrow keys did nothing in Firefox. Screen readers (NVDA, VoiceOver, TalkBack) not tested by hand
+- [ ] **Performance:** Lighthouse mobile, median of 3 on a local Brotli server: home 86, menu 74, item 84, cart 93, orders 92 (from 66–71). Accessibility, Best Practices and SEO 100 on every page. ⚠️ Performance ≥ 90 is met on cart and orders only: home and menu are held back by client-side rendering on a 4× slower CPU (LCP 3.7 s and 5.6 s simulated; under 1 s unthrottled). Prerendering is the next step (QA report §4). `main` 420 → 309 kB (PrimeNG Toast/ConfirmDialog and `@angular/animations` replaced by native elements)
+- [x] **Security:** CSP and security headers in `src/_headers` (`script-src 'self'` + hash, Trusted Types, `frame-ancestors 'none'`, HSTS, `nosniff`, Permissions-Policy); `npm run csp:check` in CI; e2e tests check the headers and that injected scripts are blocked. `npm audit --omit=dev`: only the reviewed Angular 15 advisories (ADR-0002). No `bypassSecurityTrust*`. LocalStorage tamper tests (corrupt JSON, wrong shapes, unknown items, huge quantities, markup). Fixed: tampered quantities were not capped. securityheaders.com grade: after deploy (Phase 10)
+- [x] **Playwright e2e:** 15-step journey on Pixel 7, iPhone 14 (WebKit), desktop Chrome and Firefox; empty-cart guard; minimum order; delivery vs pickup totals; offline reload and offline order (Chromium); CI job `e2e`
+- [x] Cross-browser: Chrome, Firefox and WebKit (Safari engine) in CI; Microsoft Edge locally (`E2E_EDGE=1`). Real Safari on macOS/iOS not tested
+- [x] Bug bash: 7 issues found and fixed (QA report §6); no open P0/P1 issues
+
+**Exit criteria:** ✅ 303 unit tests (97.8 % statements, 93.7 % branches) and 113 e2e tests pass in CI. ⚠️ Documented exceptions in `docs/QA_REPORT.md`: Performance ≥ 90 on home/menu/item, real devices and screen readers.
 
 ---
 
 ### Phase 10 — Deployment & Submission (Brief §6–8) ☐
 
 - [ ] Netlify site connected to GitHub: production deploy from `main`, **preview deploys on PRs**
-- [ ] `netlify.toml`: SPA fallback (`/* /index.html 200`), long-cache headers for hashed assets, `no-cache` for `index.html`, `ngsw.json` and `ngsw-worker.js`, and security headers (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'`)
-- [ ] CI: add the e2e job against the production build and gate deploys on green CI
+- [ ] `netlify.toml` (build command, publish directory, Node 18). The SPA fallback (`src/_redirects`) and security headers (`src/_headers`) ship with the build since Phase 9
+- [ ] Gate deploys on green CI (the e2e job exists since Phase 9)
 - [ ] Final **README**: live URL, screenshots/GIF (mobile and desktop), features, architecture diagram, tech decisions, run/test/build instructions, folder structure, trade-offs and future work
 - [ ] Repository hygiene: description, topics, license, no secrets, clean history with Conventional Commits, tagged `v1.0.0` release
 - [ ] Verify the live URL in an incognito window on mobile data: install the PWA and place an order
