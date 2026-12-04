@@ -1,0 +1,43 @@
+<ng-container *ngIf="option$ | async as option">
+  <section class="install" aria-labelledby="install-title" data-testid="install-card">
+    <svg class="install__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect width="32" height="32" rx="8" fill="currentColor" />
+      <path
+        d="M16.4 6.5c.6 3-1.6 4.6-3 6.4-1.3 1.7-2 3.3-1.6 5.4.5 2.6 2.7 4.5 5.4 4.4 3-.1 5.1-2.5 5-5.5 0-2.1-1.1-3.4-1.9-4.7-.2 1.4-.9 2.4-2 2.9.6-3.1-.4-6.4-1.9-8.9Z"
+        fill="#fff"
+      />
+    </svg>
+    <div class="install__body">
+      <h2 id="install-title" class="install__title">Get the app</h2>
+      <p *ngIf="option === 'prompt'; else iosSteps" class="install__text">
+        Install {{ appName }} for one-tap ordering. It opens full screen and works offline.
+      </p>
+      <ng-template #iosSteps>
+        <p class="install__text" data-testid="install-ios-steps">
+          Tap <i class="pi pi-upload" aria-hidden="true"></i
+          ><span class="install__key">Share</span>, then
+          <span class="install__key">Add to Home Screen</span>.
+        </p>
+      </ng-template>
+      <div class="install__actions">
+        <button
+          *ngIf="option === 'prompt'"
+          pButton
+          type="button"
+          icon="pi pi-download"
+          label="Install app"
+          data-testid="install-app"
+          (click)="install()"
+        ></button>
+        <button
+          pButton
+          type="button"
+          class="p-button-text"
+          label="Not now"
+          data-testid="install-dismiss"
+          (click)="dismiss()"
+        ></button>
+      </div>
+    </div>
+  </section>
+</ng-container>

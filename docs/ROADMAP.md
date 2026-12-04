@@ -352,21 +352,18 @@ Also fixed along the way: the PrimeNG theme's toast and message colours failed W
 
 ---
 
-### Phase 8 — PWA Hardening (Brief §4) ☐
+### Phase 8 — PWA Hardening (Brief §4) ☑
 
-- [ ] **Manifest:** name, short_name, description, `display: standalone`, `orientation: portrait`, theme/background colours, `start_url`, `scope`, `id`, full icon set (72–512 px) + **maskable** icons, screenshots (narrow and wide) for the rich install UI
-- [ ] **iOS:** `apple-touch-icon`, `apple-mobile-web-app-capable`, status-bar style, splash colour
-- [ ] **`ngsw-config.json`:**
-  - `app` asset group: prefetch (shell, JS, CSS, fonts)
-  - `assets` asset group: lazy + update (images)
-  - `menu-data` group for `/assets/data/**`: **prefetch**, so the menu works offline on the first revisit
-- [ ] **Update flow:** `SwUpdate.versionUpdates` → toast "New version available — Reload", plus `unrecoverable` state handling
-- [ ] **Install prompt:** capture `beforeinstallprompt` and show a custom, dismissible "Install app" action (and a hint for iOS Share → Add to Home Screen)
-- [ ] **Offline UX:** offline banner from `NetworkStatusService`; ordering still works offline (because the backend is mocked)
-- [ ] `<noscript>` fallback and a themed `index.html` loading state
+- [x] **Manifest:** name, short_name, description, `display: standalone`, `orientation: portrait`, theme/background colours (background matches the page, so the splash does not flash), `start_url`, `scope`, `id`, icons 72–512 px plus **maskable** 192/512, narrow and wide screenshots for the rich install dialog, shortcuts (Menu, Cart)
+- [x] Icons drawn from the brand mark (`scripts/icons/*.svg`) by `scripts/generate-icons.mjs` (headless Chrome via `playwright-core`), replacing Angular's defaults; `favicon.ico` (16/32/48) plus `favicon.svg`
+- [x] **iOS:** 180 px opaque `apple-touch-icon`, `apple-mobile-web-app-capable`, title, status-bar style. Not done: `apple-touch-startup-image` splash screens (one image per device size), so iOS shows a plain splash
+- [x] **`ngsw-config.json`:** `app` (prefetch: shell, JS, CSS, favicons, manifest), `fonts` (prefetch), `menu-data` (prefetch, so the menu works offline after the first visit), `assets` (lazy, images and screenshots)
+- [x] **Update flow** (`AppUpdateService`): `VERSION_READY` shows a sticky "A new version is available — Reload" toast; the app never reloads itself (that could interrupt checkout). Checks again when a tab becomes visible. `unrecoverable` asks for a reload; failed installs are logged
+- [x] **Install prompt** (`InstallPromptService`, started at boot because `beforeinstallprompt` fires early and once): "Get the app" card on the home page with "Install app"; on iOS, Share → Add to Home Screen steps instead. "Not now" hides it for 30 days. Hidden when already running as an installed app
+- [x] **Offline UX:** offline banner; ordering works offline (the backend is mocked)
+- [x] Themed loading screen inside `<app-root>` (brand mark, reduced-motion aware) and a `<noscript>` message that replaces it
 
-**Exit criteria:** Chrome DevTools → Application shows the app as installable with no manifest warnings. The app loads and
-completes a full order in **airplane mode** after the first visit. The update toast appears after a redeploy.
+**Exit criteria:** ✅ Chrome (`Page.getAppManifest` / `Page.getInstallabilityErrors` in a normal profile) reports no manifest or installability errors; all 17 icon and screenshot URLs resolve. ✅ After one visit, with the network off, the app loads and a full pickup order completes (scripted Chrome run). ✅ After a redeploy (new `ngsw.json`), the update toast appears, stays past the normal 8 s, and "Reload" loads the new version. ⚠️ Still to check by hand: installing on a real Android phone and adding to the Home Screen on an iPhone (Phase 9 device pass).
 
 ---
 

@@ -21,3 +21,12 @@ export const RANDOM_SOURCE = new InjectionToken<(bytes: Uint8Array) => Uint8Arra
     },
   },
 );
+
+/** Reloads the page (for applying an app update). A token, because `location.reload` cannot be mocked. */
+export const PAGE_RELOAD = new InjectionToken<() => void>('PAGE_RELOAD', {
+  providedIn: 'root',
+  factory: () => {
+    const location = inject(DOCUMENT).location;
+    return () => location.reload();
+  },
+});

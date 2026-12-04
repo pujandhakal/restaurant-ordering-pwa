@@ -38,12 +38,19 @@ describe('NotificationService', () => {
 
     expect(message.data).toEqual({ actionLabel: 'Undo' });
     expect(message.life).toBe(8000);
+    expect(message.sticky).toBeFalse();
 
     service.runAction(message);
     service.runAction(message);
 
     expect(undo).toHaveBeenCalledTimes(1);
     expect(messages.clear).toHaveBeenCalled();
+  });
+
+  it('should keep a sticky toast until the user acts on it', () => {
+    service.info('Update', undefined, { label: 'Reload', run: () => undefined, sticky: true });
+
+    expect(shown(0).sticky).toBeTrue();
   });
 
   it('should forget the action of a toast that closed', () => {

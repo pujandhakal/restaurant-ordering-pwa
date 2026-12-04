@@ -43,6 +43,11 @@ they are not photos of a real restaurant's food.
 | `menu/cold-brew-coffee.webp`          | Cold Brew Coffee          | [Free iced black coffee saucer](https://www.rawpixel.com/image/5927781/photo-image-public-domain-gold-wooden)                       | Unknown                                                                | [CC0 1.0 (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `brand/hero.webp`                     | Home page hero            | [Rustic Pizza](https://stocksnap.io/photo/rustic-pizza-F7EPDH2L1A)                                                                  | [Eneida Nieves](https://www.instagram.com/fari.photography)            | [CC0 1.0 (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) |
 
+## App icons and store screenshots
+
+- `assets/icons/*`, `favicon.ico`, `favicon.svg`: the project's own brand mark (`scripts/icons/*.svg`), rendered by `scripts/generate-icons.mjs`.
+- `assets/screenshots/*.jpg` (manifest screenshots for the install dialog): screenshots of this app. They show the menu and hero photos listed above, under the same licences; retake them (`menu-narrow.jpg` 780×1688, `home-wide.jpg` 1280×800) whenever those photos change.
+
 ## Replacing an image
 
 1. Choose a photo with a CC0, PDM or CC BY licence (no NC/ND), without identifiable people or brand logos.

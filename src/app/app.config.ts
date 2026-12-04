@@ -10,6 +10,7 @@ import {
 } from '@angular/router';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { provideCore } from '@core/config/core.providers';
+import { providePwa } from '@core/config/pwa.providers';
 import { provideDomain } from '@domain/domain.providers';
 import { environment } from '@env/environment';
 
@@ -37,5 +38,6 @@ export const appConfig: ApplicationConfig = {
         registrationStrategy: 'registerWhenStable:30000',
       }),
     ),
+    ...providePwa(),
   ],
 };

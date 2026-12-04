@@ -17,6 +17,7 @@ import { combineLatest, map, Observable, startWith } from 'rxjs';
 
 import { CategoryChipsComponent } from '../../components/category-chips/category-chips.component';
 import { HomeHeroComponent } from '../../components/home-hero/home-hero.component';
+import { InstallCardComponent } from '../../components/install-card/install-card.component';
 import { RestaurantInfoComponent } from '../../components/restaurant-info/restaurant-info.component';
 
 export interface PopularItemView {
@@ -56,6 +57,7 @@ export const POPULAR_LIMIT = 8;
     SkeletonCardComponent,
     MenuItemCardComponent,
     HomeHeroComponent,
+    InstallCardComponent,
     CategoryChipsComponent,
     RestaurantInfoComponent,
   ],

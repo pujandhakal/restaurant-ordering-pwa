@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+// Shown inside <app-root> (index.html) until Angular renders; replaced on bootstrap. Plain CSS
+// in the global stylesheet, so the build inlines it as critical CSS.
+.app-loading,
+.app-noscript {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.app-loading__logo {
+  width: 4rem;
+  height: 4rem;
+  color: var(--color-primary);
+}
+
+@include motion-safe {
+  .app-loading__logo {
+    animation: app-loading-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes app-loading-pulse {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+}
+
+.app-noscript {
+  color: var(--color-text);
+}

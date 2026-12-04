@@ -7,6 +7,8 @@ export type NotificationSeverity = 'success' | 'info' | 'warn' | 'error';
 export interface NotificationAction {
   readonly label: string;
   readonly run: () => void;
+  /** Keep the toast until the user acts or closes it (for messages that must not be missed). */
+  readonly sticky?: boolean;
 }
 
 /** What the shell's toast template reads from `Message.data`. */
@@ -89,6 +91,7 @@ export class NotificationService {
       detail,
       icon: ICONS[severity],
       life: action ? ACTION_LIFE_MS : DEFAULT_LIFE_MS[severity],
+      sticky: action?.sticky ?? false,
       data,
     });
   }
