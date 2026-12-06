@@ -37,12 +37,24 @@ describe('BottomNavComponent', () => {
     fixture.componentRef.setInput('navItems', PRIMARY_NAV);
   });
 
-  it('should render a labelled link for every destination', () => {
+  it('should render four tabs: Home, Menu, Cart and Orders', () => {
     fixture.detectChanges();
 
     expect(link('nav-home').textContent).toContain('Home');
     expect(link('nav-menu').getAttribute('href')).toBe('/menu');
     expect(link('nav-cart').getAttribute('href')).toBe('/cart');
+    expect(link('nav-orders').getAttribute('href')).toBe('/orders');
+    expect(fixture.nativeElement.querySelectorAll('.bottom-nav__link').length).toBe(4);
+    expect(fixture.nativeElement.querySelector('[data-testid="nav-visit"]')).toBeNull();
+  });
+
+  it('should show icons only, with every label kept for screen readers', () => {
+    fixture.detectChanges();
+
+    for (const item of PRIMARY_NAV.filter((i) => i.inBottomNav)) {
+      const label = link(item.testId).querySelector('.visually-hidden');
+      expect(label?.textContent?.trim()).toBe(item.label);
+    }
   });
 
   it('should hide the cart badge when the cart is empty', () => {
@@ -68,5 +80,15 @@ describe('BottomNavComponent', () => {
 
     expect(link('nav-menu').getAttribute('aria-current')).toBe('page');
     expect(link('nav-home').getAttribute('aria-current')).toBeNull();
+  }));
+
+  it('should highlight Home on the home page', fakeAsync(() => {
+    fixture.detectChanges();
+    navigate('/');
+    tick();
+    fixture.detectChanges();
+
+    expect(link('nav-home').getAttribute('aria-current')).toBe('page');
+    expect(link('nav-menu').getAttribute('aria-current')).toBeNull();
   }));
 });

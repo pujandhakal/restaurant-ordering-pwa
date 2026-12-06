@@ -20,21 +20,21 @@ const TARGET = resolve(root, 'src/styles/themes/primeng-ember-theme.css');
 
 /** Lara indigo / neutral colour → project colour. Keys are matched case-insensitively. */
 const COLOR_MAP = {
-  // Brand (primary = burnt orange, WCAG AA 5.18:1 against white text)
-  '#6366F1': '#C2410C', // primary
-  '#4F46E5': '#9A3412', // primary hover
-  '#4338CA': '#7C2D12', // highlight text
-  '#C7D2FE': '#FED7AA', // focus ring
-  '#EEF2FF': '#FFF7ED', // highlight background
-  // Neutrals (cool grey → warm stone)
-  '#495057': '#44403C', // text
-  '#6C757D': '#6B635C', // secondary text (5.9:1 on white)
-  '#343A40': '#292524', // headings / strong text
-  '#DEE2E6': '#E7E0D8', // borders
-  '#E9ECEF': '#F1ECE6', // hover / subtle surfaces
-  '#F8F9FA': '#FBF8F5', // subtle background
-  '#CED4DA': '#D6CEC5', // input borders
-  '#B1B3F8': '#FDBA74', // button focus ring (outer)
+  // Brand (primary = ink black, 18:1 against white text)
+  '#6366F1': '#111111', // primary
+  '#4F46E5': '#2B2B2B', // primary hover
+  '#4338CA': '#000000', // highlight text
+  '#C7D2FE': '#FFC94A', // focus ring (warm yellow)
+  '#EEF2FF': '#F4F4F5', // highlight background
+  // Neutrals (zinc greys)
+  '#495057': '#3F3F46', // text
+  '#6C757D': '#5C5C66', // secondary text (6.1:1 on white)
+  '#343A40': '#18181B', // headings / strong text
+  '#DEE2E6': '#ECECEF', // borders
+  '#E9ECEF': '#F4F4F5', // hover / subtle surfaces
+  '#F8F9FA': '#FAFAFA', // subtle background
+  '#CED4DA': '#D4D4D8', // input borders
+  '#B1B3F8': '#FFC94A', // button focus ring (outer)
   // Danger buttons: Lara's #EF4444 is 3.6:1 on the page background (text buttons) and 3.8:1 under
   // white text. One step darker each. Order matters: replacements run top to bottom.
   '#B91C1C': '#7F1D1D', // danger active
@@ -50,7 +50,7 @@ const COLOR_MAP = {
 };
 
 const RGBA_MAP = {
-  'rgba(99, 102, 241,': 'rgba(194, 65, 12,',
+  'rgba(99, 102, 241,': 'rgba(17, 17, 17,',
   'rgba(239, 68, 68,': 'rgba(185, 28, 28,',
 };
 

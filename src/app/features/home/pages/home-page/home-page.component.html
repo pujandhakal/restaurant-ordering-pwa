@@ -1,75 +1,113 @@
 <ng-container *ngIf="vm$ | async as vm">
   <div class="home">
     <ng-container *ngIf="vm.home as home; else notLoaded">
-      <app-home-hero
-        [restaurant]="home.restaurant"
-        [openStatus]="home.openStatus"
-        [cartCount]="vm.cartCount"
-      ></app-home-hero>
+      <ng-container *ngIf="!vm.isDesktop">
+        <app-mobile-home
+          [restaurant]="home.restaurant"
+          [categories]="home.categories"
+          [popular]="home.popular"
+          [cartCount]="vm.cartCount"
+          [maxQuantity]="maxQuantity"
+          (add)="addToCart($event)"
+        ></app-mobile-home>
 
-      <section class="home__section" aria-labelledby="categories-title">
-        <h2 id="categories-title" class="home__section-title">Browse the menu</h2>
-        <app-category-chips [categories]="home.categories"></app-category-chips>
-      </section>
-
-      <section
-        *ngIf="home.popular.length > 0"
-        class="home__section"
-        aria-labelledby="popular-title"
-      >
-        <div class="home__section-header">
-          <h2 id="popular-title" class="home__section-title">Popular right now</h2>
-          <a class="home__see-all" routerLink="/menu" data-testid="popular-see-all">
-            Full menu <i class="pi pi-arrow-right" aria-hidden="true"></i>
-          </a>
+        <div class="home__body">
+          <app-install-card class="home__section"></app-install-card>
+          <app-restaurant-info
+            id="visit"
+            class="home__section"
+            [restaurant]="home.restaurant"
+          ></app-restaurant-info>
         </div>
-        <ul class="home__rail" data-testid="popular-items">
-          <li *ngFor="let view of home.popular; trackBy: trackByItem" class="home__rail-item">
-            <app-menu-item-card
-              [item]="view.item"
-              [quantity]="view.quantity"
-              [maxQuantity]="maxQuantity"
-              (add)="addToCart($event)"
-              (quantityChange)="changeQuantity(view.item, $event)"
-            ></app-menu-item-card>
-          </li>
-        </ul>
-      </section>
+      </ng-container>
 
-      <app-install-card class="home__section"></app-install-card>
+      <ng-container *ngIf="vm.isDesktop">
+        <app-home-hero
+          [restaurant]="home.restaurant"
+          [featured]="home.featured"
+          [maxQuantity]="maxQuantity"
+          (orderFeatured)="orderFeatured($event)"
+        >
+          <section heroFooter aria-labelledby="categories-title">
+            <h2 id="categories-title" class="visually-hidden">Browse the menu</h2>
+            <app-category-chips [categories]="home.categories"></app-category-chips>
+          </section>
+        </app-home-hero>
 
-      <app-restaurant-info
-        class="home__section"
-        [restaurant]="home.restaurant"
-      ></app-restaurant-info>
+        <div class="home__body">
+          <section
+            *ngIf="home.popular.length > 0"
+            class="home__section"
+            aria-labelledby="popular-title"
+          >
+            <div class="home__section-header">
+              <h2 id="popular-title" class="home__section-title">
+                <span class="home__section-title-strong">Popular</span> right now
+              </h2>
+              <a class="home__see-all" routerLink="/menu" data-testid="popular-see-all">
+                Full menu <i class="pi pi-chevron-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <ul class="home__rail" data-testid="popular-items">
+              <li *ngFor="let view of home.popular; trackBy: trackByItem" class="home__rail-item">
+                <app-menu-item-card
+                  [item]="view.item"
+                  [quantity]="view.quantity"
+                  [maxQuantity]="maxQuantity"
+                  (add)="addToCart($event)"
+                  (quantityChange)="changeQuantity(view.item, $event)"
+                ></app-menu-item-card>
+              </li>
+            </ul>
+          </section>
+
+          <app-install-card class="home__section"></app-install-card>
+
+          <app-restaurant-info
+            id="visit"
+            class="home__section"
+            [restaurant]="home.restaurant"
+          ></app-restaurant-info>
+        </div>
+      </ng-container>
     </ng-container>
 
     <ng-template #notLoaded>
-      <app-empty-state
-        *ngIf="vm.status === 'error'; else loading"
-        icon="pi-wifi"
-        heading="We couldn't load the menu"
-        message="Check your connection and try again."
-        [headingLevel]="1"
-        data-testid="home-error"
-      >
-        <button
-          pButton
-          type="button"
-          label="Try again"
-          icon="pi pi-refresh"
-          data-testid="home-retry"
-          (click)="retry()"
-        ></button>
-      </app-empty-state>
+      <div class="home__body">
+        <app-empty-state
+          *ngIf="vm.status === 'error'; else loading"
+          icon="pi-wifi"
+          heading="We couldn't load the menu"
+          message="Check your connection and try again."
+          [headingLevel]="1"
+          data-testid="home-error"
+        >
+          <button
+            pButton
+            type="button"
+            label="Try again"
+            icon="pi pi-refresh"
+            data-testid="home-retry"
+            (click)="retry()"
+          ></button>
+        </app-empty-state>
+      </div>
     </ng-template>
 
     <ng-template #loading>
       <div class="home__loading" aria-busy="true" data-testid="home-loading">
         <p class="visually-hidden" role="status">Loading the restaurant…</p>
-        <p-skeleton height="12rem" borderRadius="24px"></p-skeleton>
-        <p-skeleton width="60%" height="2rem"></p-skeleton>
-        <p-skeleton width="80%" height="1rem"></p-skeleton>
+        <div class="home__loading-hero">
+          <div class="home__loading-copy">
+            <p-skeleton width="70%" height="3.5rem"></p-skeleton>
+            <p-skeleton width="90%" height="3rem"></p-skeleton>
+            <p-skeleton width="80%" height="1rem"></p-skeleton>
+            <p-skeleton width="12rem" height="4rem" borderRadius="999px"></p-skeleton>
+          </div>
+          <div class="home__loading-plate">
+            <p-skeleton shape="circle" size="min(70vw, 24rem)"></p-skeleton>
+          </div>
+        </div>
         <ul class="home__rail">
           <li *ngFor="let s of skeletons; trackBy: trackByIndex" class="home__rail-item">
             <app-skeleton-card variant="card"></app-skeleton-card>

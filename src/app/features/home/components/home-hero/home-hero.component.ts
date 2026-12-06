@@ -1,27 +1,68 @@
 import { NgIf, NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Restaurant } from '@domain/models';
-import { OpenStatus } from '@domain/utils/opening-hours';
+import { MenuItem, Restaurant } from '@domain/models';
 import { MoneyPipe } from '@shared/pipes/money.pipe';
-import { TimeOfDayPipe } from '@shared/pipes/time-of-day.pipe';
-import { ButtonModule } from 'primeng/button';
 
-/** Restaurant introduction: hero image, name, open status, delivery facts and the main calls to action. */
+export interface FeaturedOrder {
+  readonly item: MenuItem;
+  readonly quantity: number;
+}
+
+/**
+ * Restaurant introduction: headline, a link to the menu and a featured dish with a quick
+ * "order now". Content projected with the `heroFooter` attribute (the
+ * category carousel) sits under the quick order.
+ */
 @Component({
   selector: 'app-home-hero',
   standalone: true,
-  imports: [NgIf, NgOptimizedImage, RouterLink, ButtonModule, MoneyPipe, TimeOfDayPipe],
+  imports: [NgIf, NgOptimizedImage, RouterLink, MoneyPipe],
   templateUrl: './home-hero.component.html',
   styleUrls: ['./home-hero.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomeHeroComponent {
+export class HomeHeroComponent implements OnChanges {
   @Input() restaurant!: Restaurant;
-  @Input() openStatus!: OpenStatus;
-  @Input() cartCount = 0;
+  /** Dish shown on the hero card with a quick order; `null` hides the quick order. */
+  @Input() featured: MenuItem | null = null;
+  @Input() maxQuantity = 20;
 
-  get cartLabel(): string {
-    return `View cart (${this.cartCount} ${this.cartCount === 1 ? 'item' : 'items'})`;
+  /** Emitted by "Order now" with the chosen quantity of the featured dish. */
+  @Output() readonly orderFeatured = new EventEmitter<FeaturedOrder>();
+
+  quantity = 1;
+
+  get totalMinor(): number {
+    return (this.featured?.priceMinor ?? 0) * this.quantity;
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const featured = changes['featured'];
+    if (featured && featured.previousValue?.id !== featured.currentValue?.id) {
+      this.quantity = 1;
+    }
+  }
+
+  decrease(): void {
+    this.quantity = Math.max(1, this.quantity - 1);
+  }
+
+  increase(): void {
+    this.quantity = Math.min(this.maxQuantity, this.quantity + 1);
+  }
+
+  order(): void {
+    if (this.featured) {
+      this.orderFeatured.emit({ item: this.featured, quantity: this.quantity });
+    }
   }
 }

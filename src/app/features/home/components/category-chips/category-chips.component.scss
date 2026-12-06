@@ -4,20 +4,64 @@
   display: block;
 }
 
+.carousel {
+  --chip-width: 7rem;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  // Let the track run edge to edge on phones while lining up with the page gutter.
+  margin-inline: calc(var(--space-4) * -1);
+
+  @include respond-to('md') {
+    gap: var(--space-4);
+    margin-inline: 0;
+  }
+}
+
+.carousel__arrow {
+  @include button-reset;
+  @include flex-center;
+
+  display: none;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.1);
+  color: var(--color-text);
+
+  &:hover {
+    background: var(--color-surface-sunken);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @include respond-to('md') {
+    display: inline-flex;
+  }
+}
+
 .chips {
   @include scroll-x;
 
-  gap: var(--space-2);
+  flex: 1;
+  gap: var(--space-4);
+  min-width: 0;
   margin: 0;
-  // Let chips scroll edge to edge on phones while lining up with the page gutter.
-  margin-inline: calc(var(--space-4) * -1);
-  padding: var(--space-1) var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-6);
   list-style: none;
+  // Snap cards to the page gutter, not the screen edge.
+  scroll-padding-inline: var(--space-4);
 
-  @include respond-to('lg') {
-    flex-wrap: wrap;
-    margin-inline: 0;
-    padding-inline: 0;
+  @include respond-to('md') {
+    // Exactly three whole cards between the arrows.
+    flex: 0 0 auto;
+    width: calc(3 * var(--chip-width) + 2 * var(--space-4) + 2 * var(--space-1));
+    padding-inline: var(--space-1);
   }
 
   > li {
@@ -26,31 +70,99 @@
   }
 }
 
+// Tall pastel capsule: photo in a white ring on top, then name and price.
 .chip {
-  display: inline-flex;
+  --chip-tone: #f1f1f1;
+
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  width: var(--chip-width);
+  height: 100%;
+  min-height: 11.5rem;
+  padding: var(--space-2) var(--space-2) var(--space-5);
+  border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+  background: var(--chip-tone);
   color: var(--color-text);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
-
-  .pi {
-    color: var(--color-primary);
-  }
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
 
   &:hover {
-    border-color: var(--color-primary-muted);
-    background: var(--color-primary-soft);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 24px rgba(17, 17, 17, 0.1);
   }
 
   &:focus-visible {
     @include focus-ring;
   }
+}
+
+.chip--tone-0 {
+  --chip-tone: #dcf7c8;
+}
+
+.chip--tone-1 {
+  --chip-tone: #fde0ef;
+}
+
+.chip--tone-2 {
+  --chip-tone: #ffe3c8;
+}
+
+.chip--tone-3 {
+  --chip-tone: #e3e6ff;
+}
+
+.chip--tone-4 {
+  --chip-tone: #fff2bf;
+}
+
+.chip__media {
+  @include flex-center;
+
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 6px 12px rgba(17, 17, 17, 0.12);
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+.chip__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chip__name {
+  @include line-clamp(2);
+
+  max-width: 100%;
+  padding-inline: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.chip__price {
+  margin-top: auto;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-extrabold);
+  white-space: nowrap;
+}
+
+.chip__from {
+  color: var(--color-danger);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
 }

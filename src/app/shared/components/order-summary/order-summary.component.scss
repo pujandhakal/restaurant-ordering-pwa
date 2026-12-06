@@ -9,9 +9,8 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-sunken);
 }
 
 .summary__heading {
@@ -44,8 +43,8 @@
 .summary__row--total {
   margin-top: var(--space-1);
   padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--font-size-lg);
+  border-top: 1.5px dashed var(--color-border-strong);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
 
   dt {
@@ -64,8 +63,8 @@
   gap: var(--space-2);
   margin: 0;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
   color: var(--color-accent);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);

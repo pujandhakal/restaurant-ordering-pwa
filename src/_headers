@@ -11,7 +11,7 @@
 #   the `default` policy (core/config/trusted-types.ts) allows only the service worker URL.
 # - Everything is same-origin: no CDNs, analytics or third-party fonts.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-1XkU4YVCVn1JlLn4rWnjNCNk50FcllfqaA5tDvKcyFY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types angular angular#bundler default
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-EBBXJ/4n0kpGgOpePEkO2ffPnz9GxW2TxIyUFfPnzvw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types angular angular#bundler default
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

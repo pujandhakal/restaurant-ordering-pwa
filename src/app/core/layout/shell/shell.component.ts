@@ -9,7 +9,16 @@ import {
   ViewChild,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { distinctUntilChanged, filter, map, skip, Subject, takeUntil } from 'rxjs';
+import {
+  distinctUntilChanged,
+  filter,
+  map,
+  Observable,
+  skip,
+  startWith,
+  Subject,
+  takeUntil,
+} from 'rxjs';
 
 import { APP_CONFIG } from '../../config/app-config';
 import { NetworkStatusService } from '../../services/network-status.service';
@@ -54,6 +63,15 @@ export class ShellComponent implements OnInit, OnDestroy {
 
   private readonly router = inject(Router);
   private readonly destroy$ = new Subject<void>();
+
+  /** The home page brings its own header on phones and tablets, so the top bar hides there. */
+  readonly isHome$: Observable<boolean> = this.router.events.pipe(
+    filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+    map((event) => event.urlAfterRedirects),
+    startWith(this.router.url),
+    map((url) => url.split(/[?#]/)[0] === '/'),
+    distinctUntilChanged(),
+  );
 
   ngOnInit(): void {
     this.router.events

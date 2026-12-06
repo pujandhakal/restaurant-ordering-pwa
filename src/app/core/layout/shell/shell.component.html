@@ -3,6 +3,7 @@
 <app-offline-banner *ngIf="(isOnline$ | async) === false"></app-offline-banner>
 
 <app-top-bar
+  [class.top-bar--home]="isHome$ | async"
   [appName]="appName"
   [navItems]="navItems"
   [cartCount]="(cartCount$ | async) ?? 0"

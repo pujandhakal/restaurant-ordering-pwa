@@ -1,50 +1,17 @@
 @use 'abstracts' as *;
 
 :host {
+  --top-bar-ink: #111111;
+  --top-bar-yellow: #ffc94a;
+
   display: block;
   position: sticky;
   top: 0;
   z-index: var(--z-header);
 }
 
-.top-bar {
-  padding-top: var(--safe-area-top);
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid var(--color-border);
-  backdrop-filter: saturate(180%) blur(12px);
-}
-
-.top-bar__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--header-height);
-}
-
-.top-bar__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--touch-target);
-  color: var(--color-text);
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-}
-
-.top-bar__logo {
-  width: 2rem;
-  height: 2rem;
-  color: var(--color-primary);
-}
-
-.top-bar__name {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-extrabold);
-  letter-spacing: -0.01em;
-}
-
-// Mobile & tablet use the bottom navigation instead.
-.top-bar__nav {
+// On phones and tablets the home page shows its own header instead.
+:host(.top-bar--home) {
   display: none;
 
   @include respond-to('lg') {
@@ -52,54 +19,187 @@
   }
 }
 
+.top-bar {
+  padding-top: var(--safe-area-top);
+  // Glassy on phones, so the page's green glow shows through; solid white on desktop.
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: saturate(180%) blur(14px);
+
+  @include respond-to('lg') {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+.top-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--header-height);
+}
+
+// Logo mark (the restaurant name is visually hidden inside the link).
+.top-bar__brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.top-bar__logo {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+
+  @include respond-to('lg') {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+// Text links only from large screens; phones use the bottom navigation.
+.top-bar__nav {
+  display: none;
+
+  @include respond-to('lg') {
+    display: block;
+    margin-left: var(--space-12);
+  }
+}
+
 .top-bar__links {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .top-bar__link {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
   min-height: var(--touch-target);
-  padding-inline: var(--space-4);
-  border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
-  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-sm);
+  color: #3f3f46;
+  font-size: var(--font-size-base);
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-standard);
+  transition: color var(--duration-fast) var(--ease-standard);
 
   &:hover {
-    background: var(--color-surface-sunken);
-    color: var(--color-text);
+    color: var(--top-bar-ink);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
   }
 }
 
 .top-bar__link--active {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--top-bar-ink);
+  font-weight: var(--font-weight-bold);
 }
 
-.top-bar__link--cart {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+.top-bar__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
 
-  &:hover,
-  &.top-bar__link--active {
-    background: var(--color-primary-hover);
-    color: var(--color-on-primary);
+.top-bar__icon {
+  @include flex-center;
+  @include touch-target;
+
+  position: relative;
+  border-radius: 50%;
+  color: var(--top-bar-ink);
+  font-size: 1.35rem;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-surface-sunken);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
   }
 }
 
+// The basket sits on a soft glow, like a floating button.
+.top-bar__icon--cart {
+  @include respond-to('lg') {
+    margin-right: var(--space-8);
+    box-shadow: 0 10px 22px rgba(239, 68, 68, 0.14);
+  }
+}
+
+.top-bar__icon--active {
+  background: var(--color-surface-sunken);
+}
+
 .top-bar__badge {
-  min-width: 1.5rem;
-  padding: 0 var(--space-2);
+  position: absolute;
+  top: 0;
+  right: -2px;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 4px;
+  border: 2px solid #ffffff;
   border-radius: var(--radius-pill);
-  background: var(--color-on-primary);
-  color: var(--color-primary);
-  font-size: var(--font-size-xs);
+  background: #e11d1d;
+  color: #ffffff;
+  font-size: 0.65rem;
   font-weight: var(--font-weight-bold);
-  line-height: 1.5rem;
+  line-height: 1rem;
   text-align: center;
+}
+
+.top-bar__pill {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.9rem;
+  padding-inline: var(--space-5);
+  border: 1.5px solid var(--top-bar-ink);
+  border-radius: var(--radius-pill);
+  color: var(--top-bar-ink);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+
+  .pi {
+    font-size: 1.05rem;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @include respond-to('lg') {
+    display: inline-flex;
+  }
+}
+
+.top-bar__pill--outline:hover,
+.top-bar__pill--active {
+  background: var(--color-surface-sunken);
+}
+
+.top-bar__pill--accent {
+  margin-left: var(--space-2);
+  border-color: var(--top-bar-yellow);
+  background: var(--top-bar-yellow);
+
+  &:hover {
+    border-color: #ffbd24;
+    background: #ffbd24;
+  }
 }

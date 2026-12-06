@@ -32,15 +32,21 @@
   }
 }
 
+// The dish on a round "plate", floating over the page's green glow.
 .detail__media {
-  aspect-ratio: 4 / 3;
+  justify-self: center;
+  width: min(72vw, 18rem);
+  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--color-surface-sunken);
+  border: 6px solid #ffffff;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 24px 40px rgba(17, 17, 17, 0.22);
 
   @include respond-to('lg') {
     position: sticky;
     top: calc(var(--header-height) + var(--space-6));
+    width: min(100%, 30rem);
   }
 }
 
@@ -51,10 +57,23 @@
   object-fit: cover;
 }
 
+// Phones and tablets: a white sheet with a gently curved top, like the home page.
 .detail__content {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  margin-inline: calc(var(--space-4) * -1);
+  padding: var(--space-8) var(--space-4) var(--space-4);
+  border-radius: 50% 50% 0 0 / 2.5rem 2.5rem 0 0;
+  background: var(--color-surface);
+  box-shadow: 0 -10px 30px rgba(63, 98, 18, 0.08);
+
+  @include respond-to('lg') {
+    margin-inline: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 .detail__category {
@@ -63,7 +82,7 @@
   align-items: center;
   gap: var(--space-1);
   min-height: var(--touch-target);
-  color: var(--color-primary);
+  color: var(--color-brand-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
@@ -172,16 +191,16 @@
 // Sticky "Add to cart" bar above the bottom navigation on phones; inline on large screens.
 .detail__actions {
   position: sticky;
-  bottom: calc(var(--app-bottom-offset) + var(--space-2));
+  bottom: calc(var(--app-bottom-offset) + var(--bar-stack-gap));
   z-index: var(--z-sticky);
   display: flex;
   align-items: center;
   gap: var(--space-3);
   margin-inline: calc(var(--space-2) * -1);
   padding: var(--space-2);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
-  box-shadow: var(--shadow-top);
+  box-shadow: 0 12px 30px rgba(17, 17, 17, 0.16);
 
   @include respond-to('lg') {
     position: static;
@@ -197,7 +216,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   min-width: 0;
-  min-height: 3rem;
+  min-height: 3.25rem;
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
   text-align: start;
@@ -218,7 +237,7 @@
   gap: var(--space-2);
   margin: var(--space-2) 0 0;
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--color-surface-sunken);
   color: var(--color-text-muted);
   font-weight: var(--font-weight-medium);

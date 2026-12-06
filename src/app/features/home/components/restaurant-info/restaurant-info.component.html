@@ -29,6 +29,25 @@
     </div>
 
     <div class="info__block">
+      <h3 class="info__heading">
+        <i class="pi pi-car" aria-hidden="true"></i>Delivery &amp; pickup
+      </h3>
+      <ul class="info__facts" aria-label="Delivery and pickup">
+        <li>
+          Delivery {{ restaurant.deliveryMinutes.min }}–{{ restaurant.deliveryMinutes.max }} min
+        </li>
+        <li>Pickup {{ restaurant.pickupMinutes.min }}–{{ restaurant.pickupMinutes.max }} min</li>
+        <li data-testid="delivery-fee">
+          {{ restaurant.fees.deliveryFeeMinor | money }} delivery<ng-container
+            *ngIf="restaurant.fees.freeDeliveryThresholdMinor !== null"
+          >
+            · free over {{ restaurant.fees.freeDeliveryThresholdMinor | money }}</ng-container
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="info__block">
       <h3 class="info__heading"><i class="pi pi-phone" aria-hidden="true"></i>Contact</h3>
       <a class="info__phone" [href]="phoneHref" data-testid="restaurant-phone">{{
         restaurant.phone

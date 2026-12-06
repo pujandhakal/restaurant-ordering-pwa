@@ -11,15 +11,6 @@ export interface ImageCredit {
 
 export const IMAGE_CREDITS: readonly ImageCredit[] = [
   {
-    usedFor: 'Home page photo',
-    title: 'Rustic Pizza',
-    sourceUrl: 'https://stocksnap.io/photo/rustic-pizza-F7EPDH2L1A',
-    author: 'Eneida Nieves',
-    authorUrl: 'https://www.instagram.com/fari.photography',
-    licence: 'CC0 1.0',
-    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-  },
-  {
     usedFor: 'Margherita',
     title: 'World Champion Neapolitan-style Margherita Pizza at Solo Pizza in Taipei',
     sourceUrl: 'https://www.flickr.com/photos/193353181@N06/51969167207',
@@ -111,7 +102,7 @@ export const IMAGE_CREDITS: readonly ImageCredit[] = [
     licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
   },
   {
-    usedFor: 'Harvest Grain Bowl',
+    usedFor: 'Harvest Grain Bowl, and the home page photo (cropped)',
     title: 'Veganer Buddha-Bowl mit Quinoa und frischem Gemüse',
     sourceUrl: 'https://www.flickr.com/photos/115225894@N07/54340610485',
     author: 'ccnull.de Bilddatenbank',
@@ -286,6 +277,15 @@ export const IMAGE_CREDITS: readonly ImageCredit[] = [
     title: 'Free iced black coffee saucer',
     sourceUrl: 'https://www.rawpixel.com/image/5927781/photo-image-public-domain-gold-wooden',
     author: null,
+    authorUrl: null,
+    licence: 'CC0 1.0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
+    usedFor: 'Profile photo on the home page (cropped)',
+    title: 'Smiling Woman',
+    sourceUrl: 'https://stocksnap.io/photo/smiling-woman-W6GFOSFAXA',
+    author: 'Matt Moloney',
     authorUrl: null,
     licence: 'CC0 1.0',
     licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',

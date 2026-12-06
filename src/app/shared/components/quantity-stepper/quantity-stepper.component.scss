@@ -9,9 +9,11 @@
 
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--color-border-strong);
+  gap: var(--space-1);
+  padding: 3px;
   border-radius: var(--radius-pill);
   background: var(--color-surface);
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.08);
 }
 
 .stepper--sm {
@@ -28,18 +30,30 @@
   width: var(--stepper-size);
   height: var(--stepper-size);
   border-radius: 50%;
-  color: var(--color-primary);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
   transition: background-color var(--duration-fast) var(--ease-standard);
 
   &:hover:not(:disabled) {
-    background: var(--color-primary-soft);
+    background: #e4e4e7;
   }
 
   &:active:not(:disabled) {
-    background: var(--color-primary-muted);
+    background: var(--color-highlight);
+  }
+
+  // The "+" is the main action: filled black.
+  &:last-child:not(:disabled) {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+
+    &:hover {
+      background: var(--color-primary-hover);
+    }
   }
 
   &:disabled {
+    background: var(--color-surface-sunken);
     color: var(--color-border-strong);
     cursor: not-allowed;
   }

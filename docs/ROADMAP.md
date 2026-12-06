@@ -235,7 +235,7 @@ The app runs on `localhost:4200`, and the production build emits `ngsw-worker.js
 - [x] **Design tokens** (`styles/abstracts/_tokens.scss` → CSS custom properties in `base/_root.scss`): colour palette (brand, surface, text, feedback), 4-pt spacing, radius, elevation, z-index, motion, type scale, layout sizes
 - [x] **Breakpoints and mixins**: `sm 576`, `md 768`, `lg 992`, `xl 1200` through `respond-to()` (`min-width` only), plus `focus-ring`, `touch-target`, `visually-hidden`, `container`, `scroll-x`, `line-clamp`, `motion-safe`
 - [x] **PrimeNG theme**: Lara Light Indigo is re-branded by `scripts/generate-primeng-theme.mjs` (`npm run theme:build`), which outputs the committed `styles/themes/primeng-ember-theme.css`. CI fails if it is stale (`theme:check`). Small overrides live in `themes/_primeng-overrides.scss`
-- [x] Self-hosted **Plus Jakarta Sans** variable font (latin `woff2`, 27 KB, OFL), preloaded with `font-display: swap`
+- [x] Self-hosted **Varela Round** font (latin `woff2`, 16 KB, OFL), preloaded with `font-display: swap`
 - [x] **App shell** (`core/layout`):
   - Mobile/tablet: sticky top bar (logo + name) + **bottom navigation** (Home · Menu · Cart with badge) + safe-area insets
   - Desktop (`lg+`): top navigation with an emphasised Cart button, centred max-width container

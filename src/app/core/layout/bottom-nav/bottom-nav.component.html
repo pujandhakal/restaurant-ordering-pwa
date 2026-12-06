@@ -1,25 +1,24 @@
 <nav class="bottom-nav" aria-label="Primary">
   <ul class="bottom-nav__list" role="list">
-    <li *ngFor="let item of navItems; trackBy: trackByPath" class="bottom-nav__item">
+    <li *ngFor="let item of tabs; trackBy: trackByPath" class="bottom-nav__item">
       <a
         class="bottom-nav__link"
         [routerLink]="item.path"
+        [fragment]="item.fragment"
         routerLinkActive="bottom-nav__link--active"
-        [routerLinkActiveOptions]="{ exact: item.exact }"
+        [routerLinkActiveOptions]="item.activeOptions"
         ariaCurrentWhenActive="page"
         [attr.data-testid]="item.testId"
       >
-        <span class="bottom-nav__icon-wrap">
-          <i [class]="'pi ' + item.icon" aria-hidden="true"></i>
-          <span
-            *ngIf="item.showsCartCount && cartCount > 0"
-            class="bottom-nav__badge"
-            aria-hidden="true"
-            data-testid="cart-badge"
-            >{{ cartBadge }}</span
-          >
-        </span>
-        <span class="bottom-nav__label">{{ item.label }}</span>
+        <i [class]="'pi ' + item.icon" aria-hidden="true"></i>
+        <span
+          *ngIf="item.showsCartCount && cartCount > 0"
+          class="bottom-nav__badge"
+          aria-hidden="true"
+          data-testid="cart-badge"
+          >{{ cartBadge }}</span
+        >
+        <span class="visually-hidden">{{ item.label }}</span>
         <span *ngIf="item.showsCartCount && cartCount > 0" class="visually-hidden"
           >, {{ cartCount }} items</span
         >

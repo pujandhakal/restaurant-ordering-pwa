@@ -13,8 +13,7 @@ test('a customer finds dishes, fills a cart and places a delivery order @smoke',
 
   await test.step('1–2 home: restaurant details and opening hours', async () => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ember & Thyme');
-    await expect(page.getByTestId('open-status')).toContainText('Open now');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Ember & Thyme');
     await expect(page.getByTestId('opening-hours')).toBeAttached();
     await page.getByTestId('hero-order-now').click();
     await expect(page).toHaveURL(/\/menu/);

@@ -30,7 +30,8 @@ describe('TopBarComponent', () => {
       a.textContent?.trim(),
     );
 
-    expect(labels).toEqual(['Home', 'Menu', 'Cart']);
+    expect(labels).toEqual(['Home', 'Menu', 'Visit']);
+    expect(host.querySelector('[data-testid="top-nav-cart"]')?.getAttribute('href')).toBe('/cart');
   });
 
   it('should show the cart count only when the cart has items', () => {

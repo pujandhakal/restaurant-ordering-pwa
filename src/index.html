@@ -9,19 +9,20 @@
       name="description"
       content="Order fresh, wood-fired food from Ember & Thyme. Browse the menu, add to cart and choose delivery or pickup."
     />
-    <meta name="theme-color" content="#c2410c" />
+    <meta name="theme-color" content="#f2f7e6" />
     <meta name="color-scheme" content="light" />
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Brand font (self-hosted, latin subset). Preloaded to avoid a late font swap. -->
     <link
       rel="preload"
-      href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
+      href="assets/fonts/varela-round-latin-400-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <!-- LCP images: the hero on the home page and the first dish on the menu. Fetch them alongside
+    <!-- LCP images: the home page (desktop hero, or the first popular dish on phones and tablets) and
+         the first dish on the menu. Fetch them alongside
          the JS instead of after the route renders (saves a request round trip on slow networks).
          Only for these exact pages without query parameters: other pages never show them.
          `npm run lcp:check` keeps the paths in sync with assets/data. With a Content-Security-
@@ -29,10 +30,13 @@
     <script>
       (function () {
         var LCP_IMAGES = {
-          '/': 'assets/images/brand/hero.webp',
+          '/': 'assets/images/brand/hero-bowl.webp',
+          '/ (phone)': 'assets/images/menu/margherita.webp',
           '/menu': 'assets/images/menu/margherita.webp',
         };
-        var src = location.search ? null : LCP_IMAGES[location.pathname];
+        var path = location.pathname;
+        if (path === '/' && !matchMedia('(min-width: 992px)').matches) path = '/ (phone)';
+        var src = location.search ? null : LCP_IMAGES[path];
         if (src) {
           var link = document.createElement('link');
           link.rel = 'preload';

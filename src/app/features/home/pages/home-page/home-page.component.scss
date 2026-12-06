@@ -4,7 +4,13 @@
   display: block;
 }
 
+// The hero runs full width (its backdrop bleeds off the edge); everything else is contained.
 .home {
+  display: flex;
+  flex-direction: column;
+}
+
+.home__body {
   @include container;
 
   display: flex;
@@ -27,25 +33,41 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
 .home__section-title {
-  margin: 0 0 var(--space-3);
-  font-size: var(--font-size-xl);
+  margin: 0;
+  color: #111111;
+  font-size: var(--font-size-2xl);
+  font-weight: 300;
+  letter-spacing: -0.02em;
 
   @include respond-to('md') {
-    font-size: var(--font-size-2xl);
+    font-size: 2.25rem;
   }
+}
+
+.home__section-title-strong {
+  font-weight: var(--font-weight-extrabold);
 }
 
 .home__see-all {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   min-height: var(--touch-target);
-  color: var(--color-primary);
+  padding-inline: var(--space-4);
+  border: 1.5px solid #111111;
+  border-radius: var(--radius-pill);
+  color: #111111;
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
+
+  &:hover {
+    background: var(--color-surface-sunken);
+  }
 
   &:focus-visible {
     @include focus-ring;
@@ -88,5 +110,26 @@
 .home__loading {
   display: flex;
   flex-direction: column;
+  gap: var(--space-8);
+}
+
+.home__loading-hero {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 36rem;
+  }
+}
+
+.home__loading-copy {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-4);
+}
+
+.home__loading-plate {
+  justify-self: center;
 }

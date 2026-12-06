@@ -1,7 +1,7 @@
 # Image Credits
 
-All food photography in `src/assets/images/` is third-party work used under the licence shown.
-Every image was **cropped and resized** (4:3 at 800×600, or 16:9 at 1200×675 for the hero) and converted
+All photography in `src/assets/images/` is third-party work used under the licence shown.
+Every image was **cropped and resized** (4:3 at 800×600, a 720×720 circular cut-out for the home hero, or a 160×160 square for the profile photo) and converted
 to WebP. These modifications do not imply endorsement by the original authors.
 
 Images were found through [Openverse](https://openverse.org) and chosen only from licences that allow
@@ -41,7 +41,8 @@ they are not photos of a real restaurant's food.
 | `menu/craft-cola.webp`                | Craft Cola                | [Refreshing glass soda ice straw](https://www.rawpixel.com/image/3294126/free-photo-image-alcohol-beverage-cc0)                     | Unknown                                                                | [CC0 1.0 (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `menu/sparkling-water.webp`           | Sparkling Water           | [Sparkling water sliced lemon](https://www.rawpixel.com/image/3298355/free-photo-image-cocktail-juice-alcohol)                      | Unknown                                                                | [CC0 1.0 (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `menu/cold-brew-coffee.webp`          | Cold Brew Coffee          | [Free iced black coffee saucer](https://www.rawpixel.com/image/5927781/photo-image-public-domain-gold-wooden)                       | Unknown                                                                | [CC0 1.0 (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `brand/hero.webp`                     | Home page hero            | [Rustic Pizza](https://stocksnap.io/photo/rustic-pizza-F7EPDH2L1A)                                                                  | [Eneida Nieves](https://www.instagram.com/fari.photography)            | [CC0 1.0 (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `brand/hero-bowl.webp`                | Home page hero (cropped)  | [Veganer Buddha-Bowl mit Quinoa und frischem Gemüse](https://www.flickr.com/photos/115225894@N07/54340610485)                       | [ccnull.de Bilddatenbank](https://www.flickr.com/photos/115225894@N07) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)                                |
+| `brand/avatar.webp`                   | Profile photo (home page) | [Smiling Woman](https://stocksnap.io/photo/smiling-woman-W6GFOSFAXA)                                                                | Matt Moloney                                                           | [CC0 1.0 (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## App icons and store screenshots
 

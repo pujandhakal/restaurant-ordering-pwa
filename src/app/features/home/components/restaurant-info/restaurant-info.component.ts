@@ -10,6 +10,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Restaurant } from '@domain/models';
 import { groupOpeningHours, Shift } from '@domain/utils/opening-hours';
+import { MoneyPipe } from '@shared/pipes/money.pipe';
 import { TimeOfDayPipe } from '@shared/pipes/time-of-day.pipe';
 import { formatDays } from '@shared/utils/format-days';
 
@@ -18,11 +19,11 @@ interface HoursRow {
   readonly shifts: readonly Shift[];
 }
 
-/** Address, opening hours and contact details. */
+/** Address, opening hours, delivery and pickup facts, and contact details. */
 @Component({
   selector: 'app-restaurant-info',
   standalone: true,
-  imports: [NgFor, NgIf, RouterLink, TimeOfDayPipe],
+  imports: [NgFor, NgIf, RouterLink, MoneyPipe, TimeOfDayPipe],
   templateUrl: './restaurant-info.component.html',
   styleUrls: ['./restaurant-info.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

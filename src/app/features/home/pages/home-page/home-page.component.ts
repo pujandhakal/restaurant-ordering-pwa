@@ -1,13 +1,12 @@
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { APP_CONFIG } from '@core/config/app-config';
-import { CLOCK } from '@core/config/platform.tokens';
 import { NotificationService } from '@core/services/notification.service';
-import { Catalog, Category, MenuItem, Restaurant } from '@domain/models';
+import { ViewportService } from '@core/services/viewport.service';
+import { Catalog, MenuItem, Restaurant } from '@domain/models';
 import { CartStore } from '@domain/state/cart.store';
 import { LoadStatus, MenuStore } from '@domain/state/menu.store';
-import { getOpenStatus, OpenStatus } from '@domain/utils/opening-hours';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { MenuItemCardComponent } from '@shared/components/menu-item-card/menu-item-card.component';
 import { SkeletonCardComponent } from '@shared/components/skeleton-card/skeleton-card.component';
@@ -15,9 +14,13 @@ import { ButtonModule } from 'primeng/button';
 import { SkeletonModule } from 'primeng/skeleton';
 import { combineLatest, map, Observable, startWith } from 'rxjs';
 
-import { CategoryChipsComponent } from '../../components/category-chips/category-chips.component';
-import { HomeHeroComponent } from '../../components/home-hero/home-hero.component';
+import {
+  CategoryChipsComponent,
+  CategoryChipView,
+} from '../../components/category-chips/category-chips.component';
+import { FeaturedOrder, HomeHeroComponent } from '../../components/home-hero/home-hero.component';
 import { InstallCardComponent } from '../../components/install-card/install-card.component';
+import { MobileHomeComponent } from '../../components/mobile-home/mobile-home.component';
 import { RestaurantInfoComponent } from '../../components/restaurant-info/restaurant-info.component';
 
 export interface PopularItemView {
@@ -27,9 +30,10 @@ export interface PopularItemView {
 
 interface LoadedHome {
   readonly restaurant: Restaurant;
-  readonly categories: readonly Category[];
+  readonly categories: readonly CategoryChipView[];
+  /** Dish offered for a quick order on the hero. */
+  readonly featured: MenuItem | null;
   readonly popular: readonly PopularItemView[];
-  readonly openStatus: OpenStatus;
 }
 
 export interface HomeViewModel {
@@ -37,12 +41,20 @@ export interface HomeViewModel {
   /** `null` until the catalogue has loaded. */
   readonly home: LoadedHome | null;
   readonly cartCount: number;
+  /** Desktops get the hero; phones and tablets get the app-style mobile home. */
+  readonly isDesktop: boolean;
 }
 
 /** Number of popular items shown on the home page. */
 export const POPULAR_LIMIT = 8;
 
-/** Landing page (journey steps 1–3): restaurant introduction, categories and popular dishes. */
+/** Category whose first popular dish is featured on the hero (it matches the hero photo). */
+export const FEATURED_CATEGORY_SLUG = 'bowls';
+
+/**
+ * Landing page (journey steps 1–3): restaurant introduction, categories and popular dishes. Desktops
+ * get a hero with a featured dish; phones and tablets get an app-style layout (MobileHomeComponent).
+ */
 @Component({
   selector: 'app-home-page',
   standalone: true,
@@ -57,6 +69,7 @@ export const POPULAR_LIMIT = 8;
     SkeletonCardComponent,
     MenuItemCardComponent,
     HomeHeroComponent,
+    MobileHomeComponent,
     InstallCardComponent,
     CategoryChipsComponent,
     RestaurantInfoComponent,
@@ -69,7 +82,7 @@ export class HomePageComponent {
   private readonly menu = inject(MenuStore);
   private readonly cart = inject(CartStore);
   private readonly notifications = inject(NotificationService);
-  private readonly clock = inject(CLOCK);
+  private readonly router = inject(Router);
 
   readonly maxQuantity = inject(APP_CONFIG).maxItemQuantity;
   /** Placeholder cards shown while loading. */
@@ -80,10 +93,12 @@ export class HomePageComponent {
     this.menu.catalog$.pipe(startWith(null)),
     this.cart.lines$,
     this.cart.totalQuantity$,
+    inject(ViewportService).isDesktop$,
   ]).pipe(
-    map(([status, catalog, lines, cartCount]) => ({
+    map(([status, catalog, lines, cartCount, isDesktop]) => ({
       status,
       cartCount,
+      isDesktop,
       home: catalog
         ? this.toHome(catalog, new Map(lines.map((l) => [l.itemId, l.quantity])))
         : null,
@@ -100,6 +115,13 @@ export class HomePageComponent {
     }
   }
 
+  /** "Order now" on the hero: add the chosen quantity, then go straight to the cart. */
+  orderFeatured({ item, quantity }: FeaturedOrder): void {
+    if (this.cart.add(item, quantity)) {
+      void this.router.navigateByUrl('/cart');
+    }
+  }
+
   changeQuantity(item: MenuItem, quantity: number): void {
     this.cart.setQuantity(item.id, quantity);
   }
@@ -113,15 +135,33 @@ export class HomePageComponent {
   }
 
   private toHome(catalog: Catalog, quantities: ReadonlyMap<string, number>): LoadedHome {
-    const popular = catalog.items
-      .filter((item) => item.isAvailable && item.tags.includes('popular'))
+    const popularItems = catalog.items.filter(
+      (item) => item.isAvailable && item.tags.includes('popular'),
+    );
+    const popular = popularItems
       .slice(0, POPULAR_LIMIT)
       .map((item) => ({ item, quantity: quantities.get(item.id) ?? 0 }));
+    const featuredCategory = catalog.categories.find((c) => c.slug === FEATURED_CATEGORY_SLUG);
+    const featured =
+      popularItems.find((item) => item.categoryId === featuredCategory?.id) ??
+      popularItems[0] ??
+      null;
+    const categories = catalog.categories.map((category): CategoryChipView => {
+      const available = catalog.items.filter(
+        (item) => item.categoryId === category.id && item.isAvailable,
+      );
+      return {
+        category,
+        image: available[0]?.image ?? null,
+        fromPriceMinor:
+          available.length > 0 ? Math.min(...available.map((item) => item.priceMinor)) : null,
+      };
+    });
     return {
       restaurant: catalog.restaurant,
-      categories: catalog.categories,
+      categories,
+      featured,
       popular,
-      openStatus: getOpenStatus(catalog.restaurant.openingHours, this.clock()),
     };
   }
 }

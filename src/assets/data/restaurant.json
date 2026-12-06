@@ -12,10 +12,10 @@
   },
   "phone": "+1 555-0142",
   "heroImage": {
-    "src": "assets/images/brand/hero.webp",
+    "src": "assets/images/brand/hero-bowl.webp",
     "alt": "",
-    "width": 1200,
-    "height": 675
+    "width": 720,
+    "height": 720
   },
   "openingHours": [
     {

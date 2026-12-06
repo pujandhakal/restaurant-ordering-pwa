@@ -1,33 +1,32 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
-import { CLOCK } from '@core/config/platform.tokens';
 import { NotificationService } from '@core/services/notification.service';
 import { BROWSER_STORAGE } from '@core/services/storage.service';
+import { ViewportService } from '@core/services/viewport.service';
 import { Catalog } from '@domain/models';
 import { MenuRepository } from '@domain/repositories/menu.repository';
 import { CartStore } from '@domain/state/cart.store';
 import { MenuStore } from '@domain/state/menu.store';
 import { makeCatalog, makeItem, TEST_ITEMS } from '@testing/catalog.fixture';
 import { FakeStorage } from '@testing/fake-storage';
-import { Subject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 import { HomePageComponent, POPULAR_LIMIT } from './home-page.component';
-
-// Monday 2026-12-07, 12:30 local time: inside the fixture's Monday 11:00–22:00 hours.
-const MONDAY_LUNCH = new Date(2026, 11, 7, 12, 30);
 
 describe('HomePageComponent', () => {
   let fixture: ComponentFixture<HomePageComponent>;
   let catalog$: Subject<Catalog>;
   let notifications: jasmine.SpyObj<NotificationService>;
-  let now: Date;
+  /** Desktop by default; the phone tests switch it off. */
+  let isDesktop$: BehaviorSubject<boolean>;
   const el = (): HTMLElement => fixture.nativeElement;
   const query = (testId: string): HTMLElement | null =>
     el().querySelector(`[data-testid="${testId}"]`);
 
   beforeEach(async () => {
     catalog$ = new Subject<Catalog>();
-    now = MONDAY_LUNCH;
+    isDesktop$ = new BehaviorSubject(true);
     notifications = jasmine.createSpyObj<NotificationService>('NotificationService', ['success']);
     await TestBed.configureTestingModule({
       imports: [HomePageComponent, RouterTestingModule],
@@ -35,7 +34,7 @@ describe('HomePageComponent', () => {
         { provide: MenuRepository, useValue: { getCatalog: () => catalog$ } },
         { provide: BROWSER_STORAGE, useValue: new FakeStorage() },
         { provide: NotificationService, useValue: notifications },
-        { provide: CLOCK, useValue: () => now },
+        { provide: ViewportService, useValue: { isDesktop$ } },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(HomePageComponent);
@@ -55,28 +54,18 @@ describe('HomePageComponent', () => {
     expect(el().querySelector('h1')).toBeNull();
   });
 
-  it('should introduce the restaurant with its open status and fees', () => {
+  it('should introduce the restaurant with its fees', () => {
     loadCatalog();
 
     expect(el().querySelector('h1')?.textContent).toContain('Test Kitchen');
-    expect(query('open-status')?.textContent).toContain('Open now · until 10:00 PM');
     expect(query('delivery-fee')?.textContent).toContain('$2.99 delivery');
     expect(query('delivery-fee')?.textContent).toContain('free over $35.00');
     expect(query('hero-order-now')?.getAttribute('href')).toBe('/menu');
-    expect(query('hero-view-cart')).toBeNull();
-  });
-
-  it('should say when the restaurant is closed and when it opens', () => {
-    now = new Date(2026, 11, 7, 8, 0);
-    loadCatalog();
-
-    expect(query('open-status')?.textContent).toContain('Closed now · opens 11:00 AM');
   });
 
   it('should link every category into the menu', () => {
     loadCatalog();
 
-    expect(query('category-chip-all')?.getAttribute('href')).toBe('/menu');
     expect(query('category-chip-drinks')?.getAttribute('href')).toBe('/menu?category=drinks');
   });
 
@@ -92,7 +81,24 @@ describe('HomePageComponent', () => {
       { itemId: 'item-1', quantity: 1, note: '' },
     ]);
     expect(notifications.success).toHaveBeenCalledWith('Added to cart', 'Margherita');
-    expect(query('hero-view-cart')?.textContent).toContain('View cart (1 item)');
+  });
+
+  it('should order the featured dish in the chosen quantity from the hero', () => {
+    loadCatalog();
+    const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+
+    query('hero-qty-increment')?.click();
+    query('hero-qty-increment')?.click();
+    fixture.detectChanges();
+    expect(query('hero-qty')?.textContent?.trim()).toBe('3');
+    expect(query('hero-total')?.textContent).toContain('$36.00');
+
+    query('hero-order-featured')?.click();
+
+    expect(TestBed.inject(CartStore).currentState.lines).toEqual([
+      { itemId: 'item-1', quantity: 3, note: '' },
+    ]);
+    expect(navigate).toHaveBeenCalledWith('/cart');
   });
 
   it('should change quantities from the card stepper', () => {
@@ -139,5 +145,55 @@ describe('HomePageComponent', () => {
     expect(query('opening-hours')?.textContent).toContain('Closed');
     expect(query('restaurant-phone')?.getAttribute('href')).toBe('tel:+15550100');
     expect(query('home-credits')?.getAttribute('href')).toBe('/credits');
+  });
+
+  describe('on phones and tablets', () => {
+    beforeEach(() => isDesktop$.next(false));
+
+    it('should show the app-style home instead of the hero', () => {
+      loadCatalog();
+
+      expect(el().querySelector('app-mobile-home')).not.toBeNull();
+      expect(el().querySelector('app-home-hero')).toBeNull();
+      expect(el().querySelector('h1')?.textContent).toContain('Test Kitchen');
+      expect(query('hero-order-now')?.getAttribute('href')).toBe('/menu');
+      expect(query('category-chip-drinks')?.getAttribute('href')).toBe('/menu?category=drinks');
+    });
+
+    it('should show an even number of popular dishes and add one from its bag button', () => {
+      loadCatalog();
+      const tiles = el().querySelectorAll('[data-testid="popular-items"] app-food-tile');
+      expect(tiles.length % 2).toBe(0);
+
+      query('food-tile-add')?.click();
+      fixture.detectChanges();
+
+      expect(TestBed.inject(CartStore).currentState.lines).toEqual([
+        { itemId: 'item-1', quantity: 1, note: '' },
+      ]);
+      expect(notifications.success).toHaveBeenCalledWith('Added to cart', 'Margherita');
+      expect(query('food-tile-add')?.getAttribute('aria-label')).toContain('1 in cart');
+      expect(query('home-cart')?.getAttribute('aria-label')).toBe('Cart, 1 item');
+    });
+
+    it('should search the menu from the search box', () => {
+      loadCatalog();
+      const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+      const input = el().querySelector<HTMLInputElement>('input[type="search"]');
+      if (input) input.value = '  pizza ';
+
+      query('home-search')?.dispatchEvent(new Event('submit', { cancelable: true }));
+
+      expect(navigate).toHaveBeenCalledWith(['/menu'], { queryParams: { q: 'pizza' } });
+    });
+
+    it('should switch layouts when the viewport changes', () => {
+      loadCatalog();
+      isDesktop$.next(true);
+      fixture.detectChanges();
+
+      expect(el().querySelector('app-home-hero')).not.toBeNull();
+      expect(el().querySelector('app-mobile-home')).toBeNull();
+    });
   });
 });

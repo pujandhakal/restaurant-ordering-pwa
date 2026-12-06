@@ -1,6 +1,7 @@
 /**
  * Checks that the LCP image preloads in src/index.html match the data: the home page hero
- * (restaurant.json) and the first dish on the menu page (first item of the first category).
+ * (restaurant.json) on desktops, the first popular dish on phones and tablets, and the first dish on
+ * the menu page (first item of the first category).
  * A stale path would not break anything, but it would download an unused image on every visit.
  *
  * Usage: node scripts/check-lcp-preloads.mjs
@@ -20,9 +21,12 @@ const firstCategory = categories.find((category) =>
   items.some((item) => item.categoryId === category.id),
 );
 const firstItem = items.find((item) => item.categoryId === firstCategory?.id);
+// Phones and tablets: the first tile of the home page's popular grid (HomePageComponent).
+const firstPopular = items.find((item) => item.isAvailable && item.tags.includes('popular'));
 
 const expected = {
   '/': restaurant.heroImage.src,
+  '/ (phone)': firstPopular?.image.src,
   '/menu': firstItem?.image.src,
 };
 

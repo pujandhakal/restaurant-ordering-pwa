@@ -1,129 +1,437 @@
 @use 'abstracts' as *;
 
+// Hero palette: ink buttons, a warm yellow highlight, an orange dish card and a dark stone backdrop.
 :host {
+  --hero-ink: #111111;
+  --hero-yellow: #ffc94a;
+  --hero-yellow-soft: #ffe9b0;
+  --hero-orange-top: #f6951f;
+  --hero-orange-bottom: #d65f07;
+  --hero-stone: #2e2f36;
+
   display: block;
 }
 
 .hero {
-  display: grid;
-  gap: var(--space-5);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: var(--space-10);
 
   @include respond-to('lg') {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: var(--space-10);
+    padding-block: var(--space-12) var(--space-16);
   }
 }
 
-.hero__media {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--color-primary-soft);
-  box-shadow: var(--shadow-md);
+.hero__inner {
+  @include container;
+
+  display: grid;
+  gap: var(--space-6);
 
   @include respond-to('lg') {
-    order: 2;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 44rem;
+  }
+}
+
+// ---------- Content column ----------
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  min-width: 0;
+
+  @include respond-to('lg') {
+    gap: var(--space-8);
+  }
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  color: var(--hero-ink);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero__title-strong {
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.hero__title-light {
+  font-size: clamp(2.125rem, 6vw, 3.6rem);
+  font-weight: 300;
+}
+
+.hero__lead {
+  max-width: 27rem;
+  margin: 0;
+  color: #6b6b73;
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+}
+
+.hero__lead-link {
+  // Taller tap target (≥ 44px) without changing the line's layout.
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  margin-block: calc((var(--touch-target) - 1.5em) / -2);
+  border-radius: var(--radius-sm);
+  color: var(--hero-ink);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+
+  .pi {
+    font-size: 0.7rem;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// ---------- Featured order: total, stepper and "Order now" ----------
+
+.hero__order {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.hero__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--hero-ink);
+}
+
+.hero__total-label {
+  color: #3f3f46;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 200;
+  letter-spacing: -0.01em;
+}
+
+.hero__total-amount {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: var(--font-weight-extrabold);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__order-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.hero__stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 3.5rem;
+  padding-inline: var(--space-2);
+  border: 1px solid #f3c1c1;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.hero__stepper-btn {
+  @include button-reset;
+  @include flex-center;
+  @include touch-target;
+
+  border-radius: 50%;
+  color: #2563eb;
+  font-size: var(--font-size-sm);
+
+  .pi {
+    font-weight: var(--font-weight-bold);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--color-surface-sunken);
+  }
+
+  &:disabled {
+    color: var(--color-border-strong);
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.hero__stepper-value {
+  min-width: 3rem;
+  padding-inline: var(--space-2);
+  border-inline: 1px solid var(--color-border);
+  color: var(--hero-ink);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__buy {
+  @include button-reset;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 4rem;
+  padding: 0 var(--space-10) 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--hero-ink);
+  box-shadow: 0 18px 32px rgba(17, 17, 17, 0.28);
+  color: #ffffff;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 36px rgba(17, 17, 17, 0.32);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include focus-ring(3px);
+  }
+}
+
+.hero__buy-icon {
+  @include flex-center;
+
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--hero-yellow);
+  color: var(--hero-ink);
+  font-size: 1.1rem;
+}
+
+.hero__footer {
+  width: 100%;
+  margin-top: var(--space-2);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// ---------- Art column: stone backdrop, bowl, dish card and garnishes ----------
+
+.hero__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  order: -1;
+  min-height: 22rem;
+  padding-block: var(--space-6) 12rem;
+
+  @include respond-to('lg') {
+    order: 0;
+    min-height: 36rem;
+    padding-block: var(--space-4) 9rem;
+  }
+}
+
+// A huge circle of dark stone that bleeds off the right edge of the page.
+.hero__backdrop {
+  position: absolute;
+  top: 50%;
+  left: 38%;
+  width: 150vw;
+  max-width: 64rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url('/assets/images/brand/stone-noise.svg'),
+    radial-gradient(circle at 35% 40%, #42434b 0%, var(--hero-stone) 55%, #24252b 100%);
+  transform: translateY(-50%);
+
+  @include respond-to('lg') {
+    left: 30%;
+    width: 60rem;
+  }
+}
+
+.hero__plate {
+  position: relative;
+  width: min(78vw, 20rem);
+
+  @include respond-to('md') {
+    width: 24rem;
+  }
+
+  @include respond-to('lg') {
+    width: min(100%, 31rem);
+    margin-left: -12%;
   }
 }
 
 .hero__image {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+  height: auto;
+  border-radius: 50%;
+  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.35));
 
-.hero__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.hero__cuisine {
-  margin: 0;
-  color: var(--color-primary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-}
-
-.hero__title {
-  margin: 0;
-  font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-extrabold);
-  line-height: var(--line-height-tight);
-
-  @include respond-to('md') {
-    font-size: var(--font-size-4xl);
+  @include motion-safe {
+    animation: hero-spin-in 900ms var(--ease-standard) both;
   }
 }
 
-.hero__tagline {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-lg);
+// The orange card tucks under the bowl, so only its lower part shows. The plate is square, so a
+// percentage top padding (relative to its width) starts the card's text just below the bowl.
+.hero__card {
+  position: absolute;
+  z-index: 1;
+  top: 60%;
+  left: 14%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 72%;
+
+  @include respond-to('lg') {
+    left: 24%;
+    width: 50%;
+  }
+  padding: calc(40% + var(--space-3)) var(--space-5) var(--space-5);
+  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-lg);
+  background: linear-gradient(180deg, var(--hero-orange-top), var(--hero-orange-bottom));
+  box-shadow: 0 18px 30px rgba(214, 95, 7, 0.35);
+  color: #ffffff;
 }
 
-.hero__status {
+.hero__card-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.hero__card-name {
+  @include line-clamp(2);
+
+  overflow-wrap: normal;
+
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+}
+
+.hero__card-price {
+  flex: none;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.hero__card-time {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   gap: var(--space-2);
   margin: 0;
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-5);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius-pill);
-  background: var(--color-warning-soft);
-  color: var(--color-warning);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  background: var(--hero-ink);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
 }
 
-.hero__status--open {
-  background: var(--color-success-soft);
-  color: var(--color-success);
+.hero__garnish {
+  position: absolute;
+  z-index: 1;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
 }
 
-.hero__status-dot {
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: currentColor;
+.hero__garnish--tomato {
+  top: 6%;
+  right: 6%;
+  font-size: 2.25rem;
 }
 
-.hero__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin: 0;
-  padding: 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  list-style: none;
+.hero__garnish--leaf {
+  top: 50%;
+  right: 2%;
+  font-size: 2.5rem;
+  transform: rotate(-20deg);
 }
 
-.hero__fact {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
+.hero__garnish--slice {
+  bottom: 20%;
+  right: 14%;
+  font-size: 2rem;
+  transform: rotate(25deg);
+}
 
-  .pi {
-    color: var(--color-primary);
+.hero__garnish--chilli {
+  bottom: 6%;
+  right: 4%;
+  font-size: 2.5rem;
+  transform: rotate(-35deg);
+}
+
+.hero__garnish--olive {
+  top: 52%;
+  left: 2%;
+  font-size: 1.1rem;
+  transform: rotate(30deg);
+}
+
+// Phones only have room for a few garnishes.
+.hero__garnish--olive,
+.hero__garnish--slice {
+  display: none;
+
+  @include respond-to('lg') {
+    display: block;
   }
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-
-  > a {
-    flex: 1 1 12rem;
-    justify-content: center;
-
-    @include respond-to('md') {
-      flex: 0 0 auto;
-    }
+@keyframes hero-spin-in {
+  from {
+    opacity: 0;
+    transform: rotate(-25deg) scale(0.92);
   }
 }

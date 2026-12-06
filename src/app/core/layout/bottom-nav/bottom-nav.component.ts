@@ -4,7 +4,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { formatBadgeCount, NavItem, trackByPath } from '../navigation';
 
-/** Thumb-reachable tab bar for phones and tablets. Hidden from the `lg` breakpoint up. */
+/**
+ * Thumb-reachable tab bar for phones and tablets: a floating pill of icon tabs, the current one in a
+ * black circle. Hidden from the `lg` breakpoint up.
+ */
 @Component({
   selector: 'app-bottom-nav',
   standalone: true,
@@ -18,6 +21,10 @@ export class BottomNavComponent {
   @Input() cartCount = 0;
 
   readonly trackByPath = trackByPath;
+
+  get tabs(): readonly NavItem[] {
+    return this.navItems.filter((item) => item.inBottomNav);
+  }
 
   get cartBadge(): string {
     return formatBadgeCount(this.cartCount);

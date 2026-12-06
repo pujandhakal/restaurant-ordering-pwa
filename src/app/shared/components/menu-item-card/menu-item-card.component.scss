@@ -5,16 +5,15 @@
   height: 100%;
 }
 
+// Soft grey card with the dish on a round "plate" photo.
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  padding: var(--space-4) var(--space-4) 0;
+  background: var(--color-surface-sunken);
+  border-radius: var(--radius-xl);
 
   @include motion-safe {
     transition:
@@ -24,6 +23,7 @@
 
   &:hover {
     box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
   }
 
   &:focus-within {
@@ -32,8 +32,14 @@
 }
 
 .card__media {
-  aspect-ratio: 4 / 3;
-  background: var(--color-surface-sunken);
+  align-self: center;
+  width: min(100%, 9rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 12px 20px rgba(17, 17, 17, 0.18);
 }
 
 .card__image {
@@ -48,13 +54,13 @@
   flex: 1;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4) var(--space-4);
+  padding: var(--space-3) 0 var(--space-4);
 }
 
 .card__title {
   margin: 0;
   font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-snug);
 }
 
@@ -67,6 +73,7 @@
     content: '';
     position: absolute;
     inset: 0;
+    border-radius: inherit;
   }
 
   &:focus-visible {
@@ -96,7 +103,7 @@
   gap: var(--space-1);
   padding: 0.125rem var(--space-2);
   border-radius: var(--radius-pill);
-  background: var(--color-surface-sunken);
+  background: #ffffff;
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
@@ -128,7 +135,7 @@
 }
 
 .card__price {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
 }
 
@@ -141,7 +148,7 @@
 .card__sold-out {
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--color-surface-sunken);
+  background: #ffffff;
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
@@ -156,27 +163,31 @@
 .card__mark {
   padding: 0 1px;
   border-radius: 3px;
-  background: var(--color-primary-muted);
+  background: var(--color-highlight);
   color: inherit;
 }
 
-// Compact horizontal layout (menu list on phones).
+// Compact horizontal layout (menu list on phones): round photo on the left.
 @mixin row-layout {
   flex-direction: row;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
 
   .card__media {
-    flex: 0 0 6rem;
-    aspect-ratio: auto;
-    min-height: 100%;
+    flex: 0 0 5.5rem;
+    width: 5.5rem;
+    align-self: center;
 
     @include respond-to('xs') {
-      flex-basis: 7.5rem;
+      flex-basis: 6.5rem;
+      width: 6.5rem;
     }
   }
 
   .card__body {
     min-width: 0;
-    padding: var(--space-3);
+    padding: 0 0 0 var(--space-2);
   }
 }
 
@@ -190,15 +201,16 @@
 
   @include respond-to('md') {
     flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-4) var(--space-4) 0;
 
     .card__media {
       flex: none;
-      aspect-ratio: 4 / 3;
-      min-height: 0;
+      width: min(100%, 9rem);
     }
 
     .card__body {
-      padding: var(--space-3) var(--space-4) var(--space-4);
+      padding: var(--space-3) 0 var(--space-4);
     }
   }
 }

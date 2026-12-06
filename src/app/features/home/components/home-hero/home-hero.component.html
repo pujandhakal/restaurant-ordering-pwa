@@ -1,74 +1,109 @@
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media">
-    <img
-      class="hero__image"
-      [ngSrc]="restaurant.heroImage.src"
-      [width]="restaurant.heroImage.width"
-      [height]="restaurant.heroImage.height"
-      [alt]="restaurant.heroImage.alt"
-      priority
-    />
-  </div>
+  <div class="hero__inner">
+    <div class="hero__content">
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__title-strong">Order your</span>
+        <span class="hero__title-light">favourite food</span>
+        <span class="visually-hidden"> at {{ restaurant.name }}</span>
+      </h1>
 
-  <div class="hero__content">
-    <p class="hero__cuisine">{{ restaurant.cuisine }}</p>
-    <h1 id="hero-title" class="hero__title">{{ restaurant.name }}</h1>
-    <p class="hero__tagline">{{ restaurant.tagline }}</p>
+      <p class="hero__lead">
+        Fresh, wood-fired dishes made to order, finished with herbs from our own garden.
+        <a class="hero__lead-link" routerLink="/menu" data-testid="hero-order-now"
+          >Explore the menu<i class="pi pi-chevron-right" aria-hidden="true"></i
+        ></a>
+      </p>
 
-    <p
-      class="hero__status"
-      [class.hero__status--open]="openStatus.isOpen"
-      data-testid="open-status"
-    >
-      <span class="hero__status-dot" aria-hidden="true"></span>
-      <ng-container *ngIf="openStatus.isOpen; else closed">
-        Open now · until {{ openStatus.closesAt | timeOfDay }}
-      </ng-container>
-      <ng-template #closed>
-        Closed now<ng-container *ngIf="openStatus.opensAt">
-          · opens {{ openStatus.opensAt | timeOfDay }}</ng-container
-        >. You can still order ahead.
-      </ng-template>
-    </p>
+      <div *ngIf="featured" class="hero__order" data-testid="hero-featured-order">
+        <p class="hero__total">
+          <span class="hero__total-label">Total order :</span>
+          <strong class="hero__total-amount" data-testid="hero-total">{{
+            totalMinor | money
+          }}</strong>
+        </p>
 
-    <ul class="hero__facts" aria-label="Delivery and pickup">
-      <li class="hero__fact">
-        <i class="pi pi-car" aria-hidden="true"></i>
-        Delivery {{ restaurant.deliveryMinutes.min }}–{{ restaurant.deliveryMinutes.max }} min
-      </li>
-      <li class="hero__fact">
-        <i class="pi pi-shopping-bag" aria-hidden="true"></i>
-        Pickup {{ restaurant.pickupMinutes.min }}–{{ restaurant.pickupMinutes.max }} min
-      </li>
-      <li class="hero__fact" data-testid="delivery-fee">
-        <i class="pi pi-tag" aria-hidden="true"></i>
-        {{ restaurant.fees.deliveryFeeMinor | money }} delivery<ng-container
-          *ngIf="restaurant.fees.freeDeliveryThresholdMinor !== null"
-        >
-          · free over {{ restaurant.fees.freeDeliveryThresholdMinor | money }}</ng-container
-        >
-      </li>
-    </ul>
+        <div class="hero__order-row">
+          <div
+            class="hero__stepper"
+            role="group"
+            [attr.aria-label]="'Quantity of ' + featured.name"
+          >
+            <button
+              type="button"
+              class="hero__stepper-btn"
+              [attr.aria-label]="'Fewer ' + featured.name"
+              [disabled]="quantity <= 1"
+              data-testid="hero-qty-decrement"
+              (click)="decrease()"
+            >
+              <i class="pi pi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <output class="hero__stepper-value" aria-live="polite" data-testid="hero-qty">{{
+              quantity
+            }}</output>
+            <button
+              type="button"
+              class="hero__stepper-btn"
+              [attr.aria-label]="'More ' + featured.name"
+              [disabled]="quantity >= maxQuantity"
+              data-testid="hero-qty-increment"
+              (click)="increase()"
+            >
+              <i class="pi pi-chevron-up" aria-hidden="true"></i>
+            </button>
+          </div>
 
-    <div class="hero__actions">
-      <a
-        pButton
-        class="p-button-lg"
-        routerLink="/menu"
-        label="Order now"
-        icon="pi pi-arrow-right"
-        iconPos="right"
-        data-testid="hero-order-now"
-      ></a>
-      <a
-        *ngIf="cartCount > 0"
-        pButton
-        class="p-button-lg p-button-outlined"
-        routerLink="/cart"
-        [label]="cartLabel"
-        icon="pi pi-shopping-bag"
-        data-testid="hero-view-cart"
-      ></a>
+          <button
+            type="button"
+            class="hero__buy"
+            [disabled]="!featured.isAvailable"
+            data-testid="hero-order-featured"
+            (click)="order()"
+          >
+            <span class="hero__buy-icon" aria-hidden="true"
+              ><i class="pi pi-shopping-bag"></i
+            ></span>
+            Order now
+            <span class="visually-hidden">: {{ quantity }} × {{ featured.name }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <ng-content select="[heroFooter]"></ng-content>
+      </div>
+    </div>
+
+    <div class="hero__art">
+      <div class="hero__backdrop" aria-hidden="true"></div>
+
+      <span class="hero__garnish hero__garnish--tomato" aria-hidden="true">🍅</span>
+      <span class="hero__garnish hero__garnish--leaf" aria-hidden="true">🌿</span>
+      <span class="hero__garnish hero__garnish--slice" aria-hidden="true">🍅</span>
+      <span class="hero__garnish hero__garnish--chilli" aria-hidden="true">🌶️</span>
+      <span class="hero__garnish hero__garnish--olive" aria-hidden="true">🫒</span>
+
+      <div class="hero__plate">
+        <div class="hero__card" *ngIf="featured">
+          <p class="hero__card-row">
+            <span class="hero__card-name">{{ featured.name }}</span>
+            <span class="hero__card-price">{{ featured.priceMinor | money }}</span>
+          </p>
+          <p class="hero__card-time">
+            <i class="pi pi-clock" aria-hidden="true"></i>
+            {{ restaurant.pickupMinutes.min }}–{{ restaurant.pickupMinutes.max }} mins
+          </p>
+        </div>
+
+        <img
+          class="hero__image"
+          [ngSrc]="restaurant.heroImage.src"
+          [width]="restaurant.heroImage.width"
+          [height]="restaurant.heroImage.height"
+          [alt]="restaurant.heroImage.alt"
+          priority
+        />
+      </div>
     </div>
   </div>
 </section>
