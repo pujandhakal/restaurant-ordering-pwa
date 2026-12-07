@@ -7,18 +7,37 @@ body {
   color: var(--color-text);
   background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-  // Phones and tablets: a soft green glow at the top of every page, like the home header.
-  background-image: radial-gradient(60% 70% at 62% 10%, rgba(132, 204, 22, 0.35), transparent 70%),
+// The backdrop of every page: food doodles and, on phones and tablets, a soft green glow at the top. It
+// stays still while the content scrolls: a fixed layer, because iOS does not support
+// `background-attachment: fixed`. `100vh` is the height with the browser's toolbars hidden, so no gap
+// opens when they collapse.
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 100vh;
+  pointer-events: none;
+  background-color: var(--color-background);
+  background-image: url('/assets/images/brand/food-pattern.svg'),
+    radial-gradient(60% 70% at 62% 10%, rgba(132, 204, 22, 0.35), transparent 70%),
     radial-gradient(55% 60% at 12% 40%, rgba(250, 204, 21, 0.22), transparent 70%),
     linear-gradient(180deg, #f2f7e6 0%, #ffffff 100%);
-  background-repeat: no-repeat;
-  background-size: 100% 20rem;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size:
+    18.75rem,
+    100% 20rem,
+    100% 20rem,
+    100% 20rem;
 
   @include respond-to('lg') {
-    background-image: none;
+    background-image: url('/assets/images/brand/food-pattern.svg');
   }
-  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,

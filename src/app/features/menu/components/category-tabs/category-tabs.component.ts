@@ -1,4 +1,4 @@
-import { NgFor } from '@angular/common';
+import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import {
   AfterViewChecked,
   ChangeDetectionStrategy,
@@ -9,7 +9,13 @@ import {
   OnChanges,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Category } from '@domain/models';
+import { Category, ImageAsset } from '@domain/models';
+
+export interface CategoryTab {
+  readonly category: Category;
+  /** Photo of one of its dishes, or `null` to show the category's icon. */
+  readonly image: ImageAsset | null;
+}
 
 /**
  * Sticky, horizontally scrolling category filter. Each tab is a link (`?category=`), so the back
@@ -18,7 +24,7 @@ import { Category } from '@domain/models';
 @Component({
   selector: 'app-category-tabs',
   standalone: true,
-  imports: [NgFor, RouterLink],
+  imports: [NgFor, NgIf, NgOptimizedImage, RouterLink],
   template: `
     <nav class="tabs" aria-label="Menu categories">
       <ul class="tabs__list">
@@ -30,19 +36,34 @@ import { Category } from '@domain/models';
             queryParamsHandling="merge"
             [attr.aria-current]="activeSlug === null ? 'page' : null"
             data-testid="category-tab-all"
-            >All</a
           >
+            <span class="tabs__photo"><i class="pi pi-th-large" aria-hidden="true"></i></span>
+            All
+          </a>
         </li>
-        <li *ngFor="let category of categories; trackBy: trackById">
+        <li *ngFor="let tab of tabs; trackBy: trackById">
           <a
             class="tabs__tab"
             routerLink="."
-            [queryParams]="{ category: category.slug }"
+            [queryParams]="{ category: tab.category.slug }"
             queryParamsHandling="merge"
-            [attr.aria-current]="activeSlug === category.slug ? 'page' : null"
-            [attr.data-testid]="'category-tab-' + category.slug"
-            >{{ category.name }}</a
+            [attr.aria-current]="activeSlug === tab.category.slug ? 'page' : null"
+            [attr.data-testid]="'category-tab-' + tab.category.slug"
           >
+            <span class="tabs__photo">
+              <img
+                *ngIf="tab.image as image; else icon"
+                [ngSrc]="image.src"
+                [width]="image.width"
+                [height]="image.height"
+                alt=""
+              />
+              <ng-template #icon>
+                <i class="pi {{ tab.category.icon }}" aria-hidden="true"></i>
+              </ng-template>
+            </span>
+            {{ tab.category.name }}
+          </a>
         </li>
       </ul>
     </nav>
@@ -51,7 +72,7 @@ import { Category } from '@domain/models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoryTabsComponent implements OnChanges, AfterViewChecked {
-  @Input() categories: readonly Category[] = [];
+  @Input() tabs: readonly CategoryTab[] = [];
   @Input() activeSlug: string | null = null;
 
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
@@ -75,7 +96,7 @@ export class CategoryTabsComponent implements OnChanges, AfterViewChecked {
     }
   }
 
-  trackById(_index: number, category: Category): string {
-    return category.id;
+  trackById(_index: number, tab: CategoryTab): string {
+    return tab.category.id;
   }
 }

@@ -1,3 +1,5 @@
+@use 'breakpoints' as *;
+
 // Reusable style patterns. Mixins emit no CSS until included.
 
 /// Visible keyboard focus indicator (WCAG 2.4.7).
@@ -18,6 +20,35 @@
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+/// Page heading that the app bar already shows on phones and tablets: there only assistive
+/// technology gets it, from large screens everyone does.
+@mixin app-bar-heading($margin: 0) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  font-size: var(--font-size-3xl);
+  white-space: nowrap;
+
+  @include respond-to('lg') {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: $margin;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+/// Frosted glass for bars that stay on screen while content scrolls below them.
+@mixin frosted-glass {
+  background-color: rgba(247, 250, 238, 0.8);
+  backdrop-filter: saturate(180%) blur(14px);
 }
 
 /// Minimum 44×44px touch target (engineering_requirement §8).

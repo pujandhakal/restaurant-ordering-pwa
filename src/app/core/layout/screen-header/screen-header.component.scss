@@ -1,0 +1,92 @@
+@use 'abstracts' as *;
+
+:host {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+// Centred on the screen: the logo on its left is as wide as the search button on its right, or as the
+// space kept free there.
+.screen-header__name {
+  @include truncate;
+
+  flex: 1;
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+
+  &:last-child {
+    margin-right: calc(var(--touch-target) + var(--space-4));
+  }
+}
+
+.screen-header__button {
+  @include button-reset;
+  @include flex-center;
+  @include touch-target;
+
+  flex: none;
+  border-radius: 50%;
+  color: var(--color-text);
+
+  .pi {
+    font-size: 1.25rem;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.screen-header__search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  padding-left: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+
+  // The focus ring goes around the whole rounded field.
+  &:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem var(--color-primary-muted);
+  }
+
+  .screen-header__button .pi {
+    font-size: 1rem;
+  }
+}
+
+.screen-header__search-icon {
+  flex: none;
+}
+
+.screen-header__input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-base);
+  appearance: none;
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  // We render our own, accessible button.
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}

@@ -1,9 +1,26 @@
 <header class="top-bar">
   <div class="top-bar__inner container">
-    <a class="top-bar__brand" routerLink="/" data-testid="brand-link">
+    <button
+      *ngIf="backTo"
+      type="button"
+      class="top-bar__back"
+      aria-label="Back"
+      data-testid="bar-back"
+      (click)="goBack(backTo)"
+    >
+      <i class="pi pi-chevron-left" aria-hidden="true"></i>
+    </button>
+    <a
+      class="top-bar__brand"
+      [class.top-bar__brand--replaced]="backTo"
+      routerLink="/"
+      data-testid="brand-link"
+    >
       <app-brand-logo class="top-bar__logo"></app-brand-logo>
       <span class="visually-hidden">{{ appName }}</span>
     </a>
+
+    <app-screen-header class="top-bar__screen" [screenName]="screenName"></app-screen-header>
 
     <nav class="top-bar__nav" aria-label="Primary">
       <ul class="top-bar__links" role="list">
@@ -16,6 +33,7 @@
             [routerLinkActiveOptions]="item.activeOptions"
             ariaCurrentWhenActive="page"
             [attr.data-testid]="'top-' + item.testId"
+            (click)="scrollToSection(item)"
             >{{ item.label }}</a
           >
         </li>

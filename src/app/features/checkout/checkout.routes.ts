@@ -17,6 +17,7 @@ export const CHECKOUT_ROUTES: Routes = [
   {
     path: ':step',
     title: checkoutTitleResolver,
+    data: { screenName: 'Checkout' }, // the same on every step
     canMatch: [isCheckoutStepUrl],
     canActivate: [cartNotEmptyGuard, checkoutStepGuard],
     component: CheckoutPageComponent,

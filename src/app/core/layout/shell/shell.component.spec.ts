@@ -28,8 +28,13 @@ describe('ShellComponent', () => {
       imports: [
         ShellComponent,
         RouterTestingModule.withRoutes([
-          { path: 'a', component: BlankComponent },
-          { path: 'b', component: BlankComponent },
+          { path: 'a', title: 'Page A', component: BlankComponent },
+          {
+            path: 'b',
+            title: 'Long title of B',
+            data: { screenName: 'B' },
+            component: BlankComponent,
+          },
         ]),
       ],
       providers: [{ provide: NetworkStatusService, useValue: { isOnline$: online$ } }],
@@ -66,6 +71,21 @@ describe('ShellComponent', () => {
     navigate('/b');
     tick();
     expect(document.activeElement).toBe(main());
+  }));
+
+  it('should name the screen in the app bar: its own short name, or else the page title', fakeAsync(() => {
+    const name = (): string | undefined =>
+      host.querySelector('[data-testid="screen-name"]')?.textContent?.trim();
+
+    navigate('/a');
+    tick();
+    fixture.detectChanges();
+    expect(name()).toBe('Page A');
+
+    navigate('/b');
+    tick();
+    fixture.detectChanges();
+    expect(name()).toBe('B');
   }));
 
   it('should animate page changes, but not the first page (it holds back the first paint)', fakeAsync(() => {

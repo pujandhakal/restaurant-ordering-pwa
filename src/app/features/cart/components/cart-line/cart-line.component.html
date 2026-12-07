@@ -1,4 +1,8 @@
-<article class="line" [attr.data-testid]="'cart-line-' + line.item.slug">
+<article
+  class="line"
+  [appDishGradient]="line.item"
+  [attr.data-testid]="'cart-line-' + line.item.slug"
+>
   <div class="line__media">
     <img
       class="line__image"

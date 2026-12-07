@@ -26,7 +26,10 @@ import {
   takeUntil,
 } from 'rxjs';
 
-import { CategoryTabsComponent } from '../../components/category-tabs/category-tabs.component';
+import {
+  CategoryTab,
+  CategoryTabsComponent,
+} from '../../components/category-tabs/category-tabs.component';
 import { ViewCartBarComponent } from '../../components/view-cart-bar/view-cart-bar.component';
 
 export interface MenuItemView {
@@ -45,7 +48,7 @@ interface MenuQuery {
 }
 
 interface LoadedMenu {
-  readonly categories: readonly Category[];
+  readonly tabs: readonly CategoryTab[];
   readonly sections: readonly MenuSection[];
   readonly resultCount: number;
   /** The `?category` slug does not exist (stale or mistyped link). */
@@ -220,7 +223,14 @@ function toLoadedMenu(
         .map((item) => ({ item, quantity: quantities.get(item.id) ?? 0 })),
     }))
     .filter((section) => section.items.length > 0);
-  return { categories: catalog.categories, sections, resultCount: matches.length, unknownCategory };
+  const tabs = catalog.categories.map((category) => ({
+    category,
+    // The same photo as on the home page.
+    image:
+      catalog.items.find((item) => item.categoryId === category.id && item.isAvailable)?.image ??
+      null,
+  }));
+  return { tabs, sections, resultCount: matches.length, unknownCategory };
 }
 
 /** Screen-reader summary of the current results. */

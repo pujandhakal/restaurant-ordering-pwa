@@ -1,6 +1,15 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
-import { distinctUntilChanged, fromEvent, map, Observable, of, shareReplay, startWith } from 'rxjs';
+import {
+  defer,
+  distinctUntilChanged,
+  fromEvent,
+  map,
+  Observable,
+  of,
+  shareReplay,
+  startWith,
+} from 'rxjs';
 
 /** Same value as the `lg` breakpoint in styles/abstracts/_breakpoints.scss. */
 export const DESKTOP_MEDIA_QUERY = '(min-width: 992px)';
@@ -17,12 +26,13 @@ export class ViewportService {
     const query = inject(DOCUMENT).defaultView?.matchMedia?.(DESKTOP_MEDIA_QUERY);
 
     this.isDesktop$ = query
-      ? fromEvent<MediaQueryListEvent>(query, 'change').pipe(
-          map((event) => event.matches),
-          startWith(query.matches),
-          distinctUntilChanged(),
-          shareReplay({ bufferSize: 1, refCount: true }),
-        )
+      ? // `defer`: a page that is opened again must start from the size of the window at that moment.
+        defer(() =>
+          fromEvent<MediaQueryListEvent>(query, 'change').pipe(
+            map((event) => event.matches),
+            startWith(query.matches),
+          ),
+        ).pipe(distinctUntilChanged(), shareReplay({ bufferSize: 1, refCount: true }))
       : of(true);
   }
 }

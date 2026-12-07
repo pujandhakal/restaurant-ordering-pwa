@@ -11,7 +11,19 @@
           (add)="addToCart($event)"
         ></app-mobile-home>
 
-        <div class="home__body">
+        <div class="home__body home__body--mobile">
+          <app-new-dishes
+            *ngIf="home.newDishes.length > 0"
+            class="home__section"
+            [dishes]="home.newDishes"
+            [maxQuantity]="maxQuantity"
+            (add)="addToCart($event)"
+          ></app-new-dishes>
+
+          <a class="p-button home__full-menu" routerLink="/menu" data-testid="home-full-menu">
+            See full menu <i class="pi pi-chevron-right" aria-hidden="true"></i>
+          </a>
+
           <app-install-card class="home__section"></app-install-card>
         </div>
       </ng-container>
@@ -55,6 +67,14 @@
               </li>
             </ul>
           </section>
+
+          <app-new-dishes
+            *ngIf="home.newDishes.length > 0"
+            class="home__section"
+            [dishes]="home.newDishes"
+            [maxQuantity]="maxQuantity"
+            (add)="addToCart($event)"
+          ></app-new-dishes>
 
           <app-install-card class="home__section"></app-install-card>
 

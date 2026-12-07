@@ -40,7 +40,7 @@ test('a customer finds dishes, fills a cart and places a delivery order @smoke',
     await expect(menu.card('margherita').getByTestId('qty-value')).toHaveText('1');
 
     await menu.category('all').click();
-    await menu.search.fill('pepperoni');
+    await menu.searchFor('pepperoni');
     await expect(page).toHaveURL(/q=pepperoni/);
     await expect(menu.resultsStatus).toContainText('1 dish found for “pepperoni”');
     await expect(menu.cards()).toHaveCount(1);

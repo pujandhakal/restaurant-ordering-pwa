@@ -7,8 +7,6 @@
 .menu {
   @include container;
 
-  padding-top: var(--space-4);
-
   @include respond-to('lg') {
     padding-top: var(--space-8);
   }
@@ -24,30 +22,27 @@
 }
 
 .menu__header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
-
-  @include respond-to('md') {
-    flex-direction: row;
+  @include respond-to('lg') {
+    display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: var(--space-3);
   }
 }
 
 .menu__title {
-  margin: 0;
-  font-size: var(--font-size-3xl);
+  @include app-bar-heading;
 }
 
+// Large screens only: phones and tablets search in the app bar.
 .menu__search {
   position: relative;
-  display: flex;
+  display: none;
   align-items: center;
+  width: 24rem;
 
-  @include respond-to('md') {
-    width: 24rem;
+  @include respond-to('lg') {
+    display: flex;
   }
 }
 
@@ -73,7 +68,7 @@
 }
 
 .menu__section {
-  padding-top: var(--space-6);
+  padding-top: var(--space-4);
   // Headings stay visible below the sticky header and tabs when scrolled to.
   scroll-margin-top: calc(var(--header-height) + 4rem);
 }

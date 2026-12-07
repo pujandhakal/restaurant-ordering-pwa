@@ -21,9 +21,10 @@ import {
 import { FeaturedOrder, HomeHeroComponent } from '../../components/home-hero/home-hero.component';
 import { InstallCardComponent } from '../../components/install-card/install-card.component';
 import { MobileHomeComponent } from '../../components/mobile-home/mobile-home.component';
+import { NewDishesComponent } from '../../components/new-dishes/new-dishes.component';
 import { RestaurantInfoComponent } from '../../components/restaurant-info/restaurant-info.component';
 
-export interface PopularItemView {
+export interface DishView {
   readonly item: MenuItem;
   readonly quantity: number;
 }
@@ -33,7 +34,9 @@ interface LoadedHome {
   readonly categories: readonly CategoryChipView[];
   /** Dish offered for a quick order on the hero. */
   readonly featured: MenuItem | null;
-  readonly popular: readonly PopularItemView[];
+  readonly popular: readonly DishView[];
+  /** New dishes that are not already among the popular ones. */
+  readonly newDishes: readonly DishView[];
 }
 
 export interface HomeViewModel {
@@ -47,6 +50,9 @@ export interface HomeViewModel {
 
 /** Number of popular items shown on the home page. */
 export const POPULAR_LIMIT = 8;
+
+/** Number of new dishes shown on the home page. */
+export const NEW_LIMIT = 4;
 
 /** Category whose first popular dish is featured on the hero (it matches the hero photo). */
 export const FEATURED_CATEGORY_SLUG = 'bowls';
@@ -70,6 +76,7 @@ export const FEATURED_CATEGORY_SLUG = 'bowls';
     MenuItemCardComponent,
     HomeHeroComponent,
     MobileHomeComponent,
+    NewDishesComponent,
     InstallCardComponent,
     CategoryChipsComponent,
     RestaurantInfoComponent,
@@ -126,7 +133,7 @@ export class HomePageComponent {
     this.cart.setQuantity(item.id, quantity);
   }
 
-  trackByItem(_index: number, view: PopularItemView): string {
+  trackByItem(_index: number, view: DishView): string {
     return view.item.id;
   }
 
@@ -135,12 +142,20 @@ export class HomePageComponent {
   }
 
   private toHome(catalog: Catalog, quantities: ReadonlyMap<string, number>): LoadedHome {
+    const toView = (item: MenuItem): DishView => ({
+      item,
+      quantity: quantities.get(item.id) ?? 0,
+    });
     const popularItems = catalog.items.filter(
       (item) => item.isAvailable && item.tags.includes('popular'),
     );
-    const popular = popularItems
-      .slice(0, POPULAR_LIMIT)
-      .map((item) => ({ item, quantity: quantities.get(item.id) ?? 0 }));
+    const popular = popularItems.slice(0, POPULAR_LIMIT).map(toView);
+    const newDishes = catalog.items
+      .filter(
+        (item) => item.isAvailable && item.tags.includes('new') && !item.tags.includes('popular'),
+      )
+      .slice(0, NEW_LIMIT)
+      .map(toView);
     const featuredCategory = catalog.categories.find((c) => c.slug === FEATURED_CATEGORY_SLUG);
     const featured =
       popularItems.find((item) => item.categoryId === featuredCategory?.id) ??
@@ -162,6 +177,7 @@ export class HomePageComponent {
       categories,
       featured,
       popular,
+      newDishes,
     };
   }
 }

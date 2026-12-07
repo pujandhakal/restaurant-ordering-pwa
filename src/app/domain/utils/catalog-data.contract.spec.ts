@@ -38,6 +38,9 @@ describe('catalogue data contract (src/assets/data)', () => {
     expect(items.every((i) => categoryIds.has(i.categoryId)))
       .withContext('item categories exist')
       .toBeTrue();
+    expect(items.filter((i) => !i.color).map((i) => i.slug))
+      .withContext('every dish has a card colour')
+      .toEqual([]);
     expect(new Set(items.map((i) => i.id)).size)
       .withContext('unique ids')
       .toBe(items.length);

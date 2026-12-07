@@ -5,6 +5,8 @@
 <app-top-bar
   [class.top-bar--home]="isHome$ | async"
   [appName]="appName"
+  [screenName]="(screenName$ | async) ?? ''"
+  [backTo]="backTo$ | async"
   [navItems]="navItems"
   [cartCount]="(cartCount$ | async) ?? 0"
 ></app-top-bar>

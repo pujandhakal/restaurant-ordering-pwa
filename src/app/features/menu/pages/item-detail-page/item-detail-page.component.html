@@ -1,69 +1,112 @@
 <ng-container *ngIf="vm$ | async as vm">
   <div class="detail">
     <button
-      pButton
       type="button"
-      class="p-button-text detail__back"
-      icon="pi pi-chevron-left"
-      label="Back"
+      class="detail__back"
+      aria-label="Back"
       data-testid="detail-back"
       (click)="goBack()"
-    ></button>
+    >
+      <i class="pi pi-chevron-left" aria-hidden="true"></i>
+    </button>
 
     <ng-container *ngIf="vm.detail as detail; else notReady">
       <article class="detail__layout" [attr.data-testid]="'item-detail-' + detail.item.slug">
-        <div class="detail__media">
-          <img
-            class="detail__image"
-            [ngSrc]="detail.item.image.src"
-            [width]="detail.item.image.width"
-            [height]="detail.item.image.height"
-            [alt]="detail.item.image.alt"
-            priority
-          />
-        </div>
+        <app-dish-stage class="detail__stage" [item]="detail.item"></app-dish-stage>
 
         <div class="detail__content">
-          <a
-            *ngIf="detail.category"
-            class="detail__category"
-            routerLink="/menu"
-            [queryParams]="{ category: detail.category.slug }"
-            >{{ detail.category.name }}</a
-          >
-          <h1 class="detail__title">{{ detail.item.name }}</h1>
-          <p class="detail__price" data-testid="detail-price">
-            {{ detail.item.priceMinor | money }}
-          </p>
-          <p class="detail__description">{{ detail.item.description }}</p>
-
-          <ul
-            *ngIf="detail.badges.length > 0"
-            class="detail__badges"
-            aria-label="Dietary and other information"
-          >
-            <li
-              *ngFor="let badge of detail.badges; trackBy: trackByTag"
-              class="detail__badge"
-              [class.detail__badge--diet]="badge.tone === 'diet'"
-              [class.detail__badge--spicy]="badge.tone === 'spicy'"
+          <div class="detail__card">
+            <a
+              *ngIf="detail.category"
+              class="detail__category"
+              routerLink="/menu"
+              [queryParams]="{ category: detail.category.slug }"
+              >{{ detail.category.name }}</a
             >
-              <i class="pi {{ badge.icon }}" aria-hidden="true"></i>{{ badge.label }}
-            </li>
-          </ul>
-          <p *ngIf="detail.item.calories !== null" class="detail__calories">
-            {{ detail.item.calories }} kcal
-          </p>
+            <div class="detail__heading">
+              <h1 class="detail__title">{{ detail.item.name }}</h1>
+              <p class="detail__price" data-testid="detail-price">
+                {{ detail.item.priceMinor | money }}
+              </p>
+            </div>
+            <p class="detail__description">{{ detail.item.description }}</p>
+
+            <ul
+              *ngIf="detail.badges.length > 0"
+              class="detail__badges"
+              aria-label="Dietary and other information"
+            >
+              <li
+                *ngFor="let badge of detail.badges; trackBy: trackByTag"
+                class="detail__badge"
+                [class.detail__badge--diet]="badge.tone === 'diet'"
+                [class.detail__badge--spicy]="badge.tone === 'spicy'"
+              >
+                <i class="pi {{ badge.icon }}" aria-hidden="true"></i>{{ badge.label }}
+              </li>
+            </ul>
+
+            <ul class="detail__facts" aria-label="Good to know">
+              <li *ngIf="detail.item.calories !== null" class="detail__fact">
+                <img src="assets/images/food-art/calories.svg" width="64" height="64" alt="" />
+                <span>
+                  <strong>{{ detail.item.calories }} kcal</strong>
+                  <small>Energy</small>
+                </span>
+              </li>
+              <li class="detail__fact">
+                <img src="assets/images/food-art/delivery.svg" width="64" height="64" alt="" />
+                <span>
+                  <strong
+                    >{{ detail.deliveryMinutes.min }}–{{ detail.deliveryMinutes.max }} min</strong
+                  >
+                  <small>Delivery</small>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <section
+            *ngIf="detail.ingredients.length > 1"
+            class="detail__card"
+            aria-labelledby="ingredients-title"
+            data-testid="detail-ingredients"
+          >
+            <h2 id="ingredients-title" class="detail__subtitle">Main ingredients</h2>
+            <ul class="detail__ingredients">
+              <li
+                *ngFor="let ingredient of detail.ingredients; trackBy: trackByName"
+                class="detail__ingredient"
+              >
+                <span class="detail__ingredient-art">
+                  <img
+                    [src]="'assets/images/food-art/' + ingredient.art + '.svg'"
+                    width="64"
+                    height="64"
+                    alt=""
+                  />
+                </span>
+                {{ ingredient.name }}
+              </li>
+            </ul>
+          </section>
 
           <ng-container *ngIf="detail.item.isAvailable; else soldOut">
-            <div class="detail__field">
+            <div class="detail__card detail__card--note">
+              <img
+                class="detail__note-art"
+                src="assets/images/food-art/note.svg"
+                width="64"
+                height="64"
+                alt=""
+              />
               <label for="item-note" class="detail__label">
                 Special instructions <span class="detail__optional">(optional)</span>
               </label>
               <textarea
                 id="item-note"
                 pInputTextarea
-                rows="3"
+                rows="2"
                 class="detail__note"
                 placeholder="e.g. no onions, extra crispy"
                 [maxlength]="maxNoteLength"
@@ -71,7 +114,11 @@
                 aria-describedby="item-note-count"
                 data-testid="detail-note"
               ></textarea>
-              <p id="item-note-count" class="detail__hint">
+              <p
+                id="item-note-count"
+                class="detail__hint"
+                [class.visually-hidden]="noteLength === 0"
+              >
                 {{ noteLength }}/{{ maxNoteLength }} characters
               </p>
             </div>
@@ -149,7 +196,7 @@
         data-testid="detail-loading"
       >
         <p class="visually-hidden" role="status">Loading the dish…</p>
-        <p-skeleton height="16rem" borderRadius="16px"></p-skeleton>
+        <p-skeleton class="detail__skeleton" shape="circle" size="16rem"></p-skeleton>
         <div class="detail__content">
           <p-skeleton width="60%" height="2rem"></p-skeleton>
           <p-skeleton width="30%" height="1.5rem"></p-skeleton>

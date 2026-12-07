@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 
+import { BackNavigationService } from '../../services/back-navigation.service';
 import { PRIMARY_NAV } from '../navigation';
 import { TopBarComponent } from './top-bar.component';
 
@@ -22,6 +23,18 @@ describe('TopBarComponent', () => {
 
     expect(brand?.textContent).toContain('Ember & Thyme');
     expect(brand?.getAttribute('href')).toBe('/');
+  });
+
+  it('should offer a back button only on screens that ask for one', () => {
+    const back = spyOn(TestBed.inject(BackNavigationService), 'back');
+    fixture.detectChanges();
+    expect(host.querySelector('[data-testid="bar-back"]')).toBeNull();
+
+    fixture.componentRef.setInput('backTo', '/menu');
+    fixture.detectChanges();
+    host.querySelector<HTMLButtonElement>('[data-testid="bar-back"]')?.click();
+
+    expect(back).toHaveBeenCalledOnceWith('/menu');
   });
 
   it('should render the primary navigation', () => {

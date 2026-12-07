@@ -14,6 +14,7 @@ import { MenuItem, Restaurant } from '@domain/models';
 
 import { CategoryChipView } from '../category-chips/category-chips.component';
 import { FoodTileComponent } from '../food-tile/food-tile.component';
+import { HeadlineArtComponent } from '../headline-art/headline-art.component';
 import { OpenStatusComponent } from '../open-status/open-status.component';
 
 export interface FoodTileView {
@@ -26,7 +27,7 @@ const EAGER_TILES = 2;
 
 /**
  * Phone and tablet home page: logo, location (opens the restaurant details) and cart in a soft gradient
- * header, a greeting, whether the restaurant is open, search, round category shortcuts, then a sheet
+ * header, an illustrated greeting, whether the restaurant is open, search, round category shortcuts, then a sheet
  * with a two-column grid of popular dishes.
  */
 @Component({
@@ -39,6 +40,7 @@ const EAGER_TILES = 2;
     RouterLink,
     BrandLogoComponent,
     FoodTileComponent,
+    HeadlineArtComponent,
     OpenStatusComponent,
   ],
   templateUrl: './mobile-home.component.html',

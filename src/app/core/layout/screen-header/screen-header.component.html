@@ -1,0 +1,47 @@
+<form
+  *ngIf="isSearching; else name"
+  class="screen-header__search"
+  role="search"
+  (submit)="submit($event)"
+  (keydown.escape)="close()"
+>
+  <i class="pi pi-search screen-header__search-icon" aria-hidden="true"></i>
+  <input
+    #input
+    class="screen-header__input"
+    type="search"
+    placeholder="Search dishes…"
+    aria-label="Search the menu"
+    autocomplete="off"
+    enterkeyhint="search"
+    [formControl]="search"
+    data-testid="bar-search"
+  />
+  <button
+    type="button"
+    class="screen-header__button"
+    aria-label="Close search"
+    data-testid="bar-search-close"
+    (click)="close()"
+  >
+    <i class="pi pi-times" aria-hidden="true"></i>
+  </button>
+</form>
+
+<ng-template #name>
+  <!-- Hidden from assistive technology: every page has its own h1. -->
+  <span class="screen-header__name" aria-hidden="true" data-testid="screen-name">{{
+    screenName
+  }}</span>
+  <button
+    *ngIf="isOnMenu"
+    #openButton
+    type="button"
+    class="screen-header__button"
+    aria-label="Search the menu"
+    data-testid="bar-search-open"
+    (click)="open()"
+  >
+    <i class="pi pi-search" aria-hidden="true"></i>
+  </button>
+</ng-template>

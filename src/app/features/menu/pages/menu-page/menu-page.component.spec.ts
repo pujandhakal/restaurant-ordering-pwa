@@ -80,6 +80,16 @@ describe('MenuPageComponent', () => {
     expect(query('category-tab-all')?.getAttribute('aria-current')).toBe('page');
   }));
 
+  it('should show a dish photo on each category filter', fakeAsync(() => {
+    open('/menu');
+    const tab = query('category-tab-pizza');
+
+    expect(tab?.querySelector('img')?.getAttribute('src')).toContain(
+      makeCatalog().items[0].image.src,
+    );
+    expect(tab?.textContent?.trim()).toBe('Pizza');
+  }));
+
   it('should filter by the ?category query parameter', fakeAsync(() => {
     open('/menu?category=drinks');
 

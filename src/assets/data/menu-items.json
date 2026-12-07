@@ -12,6 +12,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#e5483a",
+    "ingredients": [
+      {
+        "name": "San Marzano tomato",
+        "art": "tomato"
+      },
+      {
+        "name": "Fior di latte",
+        "art": "mozzarella"
+      },
+      {
+        "name": "Fresh basil",
+        "art": "basil"
+      },
+      {
+        "name": "Olive oil",
+        "art": "oil"
+      }
+    ],
     "tags": ["vegetarian", "popular"],
     "isAvailable": true,
     "calories": 820
@@ -29,6 +48,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#e8702a",
+    "ingredients": [
+      {
+        "name": "Pepperoni",
+        "art": "pepperoni"
+      },
+      {
+        "name": "Mozzarella",
+        "art": "mozzarella"
+      },
+      {
+        "name": "Hot honey",
+        "art": "honey"
+      },
+      {
+        "name": "Oregano",
+        "art": "sprig"
+      }
+    ],
     "tags": ["spicy", "popular"],
     "isAvailable": true,
     "calories": 960
@@ -46,6 +84,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#cf6a55",
+    "ingredients": [
+      {
+        "name": "Roasted mushrooms",
+        "art": "mushroom"
+      },
+      {
+        "name": "Garlic cream",
+        "art": "garlic"
+      },
+      {
+        "name": "Taleggio",
+        "art": "cheese"
+      },
+      {
+        "name": "Fresh thyme",
+        "art": "sprig"
+      }
+    ],
     "tags": ["vegetarian"],
     "isAvailable": true,
     "calories": 890
@@ -63,6 +120,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#e58a3c",
+    "ingredients": [
+      {
+        "name": "Charred chicken",
+        "art": "chicken"
+      },
+      {
+        "name": "Smoked scamorza",
+        "art": "cheese"
+      },
+      {
+        "name": "Red onion",
+        "art": "onion"
+      },
+      {
+        "name": "BBQ sauce",
+        "art": "sauce"
+      }
+    ],
     "tags": [],
     "isAvailable": true,
     "calories": 1010
@@ -80,6 +156,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#7fb03a",
+    "ingredients": [
+      {
+        "name": "Pesto",
+        "art": "basil"
+      },
+      {
+        "name": "Courgette",
+        "art": "cucumber"
+      },
+      {
+        "name": "Olives",
+        "art": "olives"
+      },
+      {
+        "name": "Rocket",
+        "art": "leaf"
+      }
+    ],
     "tags": ["vegan", "new"],
     "isAvailable": true,
     "calories": 780
@@ -97,6 +192,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#f2a92e",
+    "ingredients": [
+      {
+        "name": "Beef patties",
+        "art": "beef"
+      },
+      {
+        "name": "American cheese",
+        "art": "cheese"
+      },
+      {
+        "name": "Pickles",
+        "art": "cucumber"
+      },
+      {
+        "name": "Brioche",
+        "art": "bread"
+      }
+    ],
     "tags": ["popular"],
     "isAvailable": true,
     "calories": 940
@@ -114,6 +228,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#e0762b",
+    "ingredients": [
+      {
+        "name": "Fried chicken",
+        "art": "chicken"
+      },
+      {
+        "name": "Chilli mayo",
+        "art": "sauce"
+      },
+      {
+        "name": "Slaw",
+        "art": "leaf"
+      },
+      {
+        "name": "Jalapeños",
+        "art": "chilli"
+      }
+    ],
     "tags": ["spicy"],
     "isAvailable": true,
     "calories": 880
@@ -131,6 +264,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#8fbf4a",
+    "ingredients": [
+      {
+        "name": "Beetroot patty",
+        "art": "beetroot"
+      },
+      {
+        "name": "Smoked cheddar",
+        "art": "cheese"
+      },
+      {
+        "name": "Avocado",
+        "art": "avocado"
+      },
+      {
+        "name": "Tomato",
+        "art": "tomato"
+      }
+    ],
     "tags": ["vegetarian"],
     "isAvailable": true,
     "calories": 760
@@ -148,6 +300,25 @@
       "width": 500,
       "height": 500
     },
+    "color": "#b9805a",
+    "ingredients": [
+      {
+        "name": "Flank steak",
+        "art": "beef"
+      },
+      {
+        "name": "Caramelised onions",
+        "art": "onion"
+      },
+      {
+        "name": "Horseradish cream",
+        "art": "cream"
+      },
+      {
+        "name": "Ciabatta",
+        "art": "bread"
+      }
+    ],
     "tags": [],
     "isAvailable": true,
     "calories": 870
@@ -165,6 +336,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#c98a3a",
+    "ingredients": [
+      {
+        "name": "Portobello",
+        "art": "mushroom"
+      },
+      {
+        "name": "Gruyère",
+        "art": "cheese"
+      },
+      {
+        "name": "Rocket",
+        "art": "leaf"
+      },
+      {
+        "name": "Sourdough",
+        "art": "bread"
+      }
+    ],
     "tags": ["vegetarian", "new"],
     "isAvailable": false,
     "calories": 810
@@ -182,6 +372,25 @@
       "width": 720,
       "height": 720
     },
+    "color": "#86b83a",
+    "ingredients": [
+      {
+        "name": "Farro",
+        "art": "grains"
+      },
+      {
+        "name": "Roasted squash",
+        "art": "squash"
+      },
+      {
+        "name": "Kale",
+        "art": "leaf"
+      },
+      {
+        "name": "Feta",
+        "art": "cubes"
+      }
+    ],
     "tags": ["vegetarian", "popular"],
     "isAvailable": true,
     "calories": 640
@@ -199,6 +408,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#a3bf45",
+    "ingredients": [
+      {
+        "name": "Romaine",
+        "art": "leaf"
+      },
+      {
+        "name": "Wood-fired chicken",
+        "art": "chicken"
+      },
+      {
+        "name": "Parmesan",
+        "art": "cheese"
+      },
+      {
+        "name": "Sourdough crumbs",
+        "art": "bread"
+      }
+    ],
     "tags": [],
     "isAvailable": true,
     "calories": 590
@@ -216,6 +444,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#c9418f",
+    "ingredients": [
+      {
+        "name": "Crispy tofu",
+        "art": "cubes"
+      },
+      {
+        "name": "Jasmine rice",
+        "art": "grains"
+      },
+      {
+        "name": "Edamame",
+        "art": "edamame"
+      },
+      {
+        "name": "Gochujang",
+        "art": "chilli"
+      }
+    ],
     "tags": ["vegan", "spicy", "gluten-free"],
     "isAvailable": true,
     "calories": 620
@@ -233,6 +480,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#b5b03c",
+    "ingredients": [
+      {
+        "name": "Falafel",
+        "art": "falafel"
+      },
+      {
+        "name": "Cucumber",
+        "art": "cucumber"
+      },
+      {
+        "name": "Olives",
+        "art": "olives"
+      },
+      {
+        "name": "Flatbread",
+        "art": "bread"
+      }
+    ],
     "tags": ["vegan"],
     "isAvailable": true,
     "calories": 700
@@ -250,6 +516,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#ee7f78",
+    "ingredients": [
+      {
+        "name": "Seared salmon",
+        "art": "fish"
+      },
+      {
+        "name": "Sushi rice",
+        "art": "grains"
+      },
+      {
+        "name": "Mango",
+        "art": "mango"
+      },
+      {
+        "name": "Avocado",
+        "art": "avocado"
+      }
+    ],
     "tags": ["gluten-free", "new"],
     "isAvailable": true,
     "calories": 610
@@ -267,6 +552,25 @@
       "width": 480,
       "height": 480
     },
+    "color": "#f5c02f",
+    "ingredients": [
+      {
+        "name": "Skin-on fries",
+        "art": "fries"
+      },
+      {
+        "name": "Rosemary",
+        "art": "sprig"
+      },
+      {
+        "name": "Salt",
+        "art": "salt"
+      },
+      {
+        "name": "Garlic aioli",
+        "art": "garlic"
+      }
+    ],
     "tags": ["vegan", "popular"],
     "isAvailable": true,
     "calories": 410
@@ -284,6 +588,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#c79a4a",
+    "ingredients": [
+      {
+        "name": "Sourdough",
+        "art": "bread"
+      },
+      {
+        "name": "Garlic",
+        "art": "garlic"
+      },
+      {
+        "name": "Herb butter",
+        "art": "butter"
+      },
+      {
+        "name": "Mozzarella",
+        "art": "mozzarella"
+      }
+    ],
     "tags": ["vegetarian"],
     "isAvailable": true,
     "calories": 480
@@ -301,6 +624,21 @@
       "width": 800,
       "height": 600
     },
+    "color": "#e5701a",
+    "ingredients": [
+      {
+        "name": "Chicken wings",
+        "art": "chicken"
+      },
+      {
+        "name": "Chilli",
+        "art": "chilli"
+      },
+      {
+        "name": "Honey",
+        "art": "honey"
+      }
+    ],
     "tags": ["spicy", "gluten-free"],
     "isAvailable": true,
     "calories": 620
@@ -318,6 +656,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#df3527",
+    "ingredients": [
+      {
+        "name": "Burrata",
+        "art": "mozzarella"
+      },
+      {
+        "name": "Heirloom tomatoes",
+        "art": "tomato"
+      },
+      {
+        "name": "Basil oil",
+        "art": "basil"
+      },
+      {
+        "name": "Sea salt",
+        "art": "salt"
+      }
+    ],
     "tags": ["vegetarian", "gluten-free"],
     "isAvailable": true,
     "calories": 390
@@ -335,6 +692,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#e39a4e",
+    "ingredients": [
+      {
+        "name": "Halloumi",
+        "art": "cubes"
+      },
+      {
+        "name": "Za'atar",
+        "art": "sprig"
+      },
+      {
+        "name": "Yoghurt",
+        "art": "cream"
+      },
+      {
+        "name": "Pomegranate",
+        "art": "pomegranate"
+      }
+    ],
     "tags": ["vegetarian", "new"],
     "isAvailable": true,
     "calories": 450
@@ -352,6 +728,21 @@
       "width": 800,
       "height": 600
     },
+    "color": "#b07d4f",
+    "ingredients": [
+      {
+        "name": "Espresso",
+        "art": "coffee"
+      },
+      {
+        "name": "Mascarpone",
+        "art": "cream"
+      },
+      {
+        "name": "Cocoa",
+        "art": "chocolate"
+      }
+    ],
     "tags": ["vegetarian", "popular"],
     "isAvailable": true,
     "calories": 430
@@ -369,6 +760,17 @@
       "width": 800,
       "height": 600
     },
+    "color": "#8a5a44",
+    "ingredients": [
+      {
+        "name": "Dark chocolate",
+        "art": "chocolate"
+      },
+      {
+        "name": "Vanilla cream",
+        "art": "vanilla"
+      }
+    ],
     "tags": ["vegetarian"],
     "isAvailable": true,
     "calories": 520
@@ -386,6 +788,25 @@
       "width": 800,
       "height": 600
     },
+    "color": "#c8875b",
+    "ingredients": [
+      {
+        "name": "Cookie",
+        "art": "cookie"
+      },
+      {
+        "name": "Brown butter",
+        "art": "butter"
+      },
+      {
+        "name": "Sea salt",
+        "art": "salt"
+      },
+      {
+        "name": "Vanilla ice cream",
+        "art": "vanilla"
+      }
+    ],
     "tags": ["vegetarian", "new"],
     "isAvailable": true,
     "calories": 690
@@ -403,6 +824,21 @@
       "width": 460,
       "height": 460
     },
+    "color": "#e8c53a",
+    "ingredients": [
+      {
+        "name": "Lemon",
+        "art": "lemon"
+      },
+      {
+        "name": "Olive oil",
+        "art": "oil"
+      },
+      {
+        "name": "Crème fraîche",
+        "art": "cream"
+      }
+    ],
     "tags": ["vegetarian"],
     "isAvailable": true,
     "calories": 380
@@ -420,6 +856,21 @@
       "width": 800,
       "height": 600
     },
+    "color": "#d93a52",
+    "ingredients": [
+      {
+        "name": "Coconut",
+        "art": "coconut"
+      },
+      {
+        "name": "Mango",
+        "art": "mango"
+      },
+      {
+        "name": "Passion fruit",
+        "art": "passionfruit"
+      }
+    ],
     "tags": ["vegan", "gluten-free"],
     "isAvailable": true,
     "calories": 310
@@ -437,6 +888,21 @@
       "width": 560,
       "height": 560
     },
+    "color": "#f2d64b",
+    "ingredients": [
+      {
+        "name": "Fresh lemons",
+        "art": "lemon"
+      },
+      {
+        "name": "Cane sugar",
+        "art": "cubes"
+      },
+      {
+        "name": "Mint",
+        "art": "basil"
+      }
+    ],
     "tags": ["vegan", "gluten-free", "popular"],
     "isAvailable": true,
     "calories": 140
@@ -454,6 +920,21 @@
       "width": 800,
       "height": 600
     },
+    "color": "#cf1f56",
+    "ingredients": [
+      {
+        "name": "Hibiscus",
+        "art": "hibiscus"
+      },
+      {
+        "name": "Ginger",
+        "art": "ginger"
+      },
+      {
+        "name": "Honey",
+        "art": "honey"
+      }
+    ],
     "tags": ["gluten-free"],
     "isAvailable": true,
     "calories": 90
@@ -471,6 +952,17 @@
       "width": 800,
       "height": 600
     },
+    "color": "#a0523a",
+    "ingredients": [
+      {
+        "name": "Vanilla",
+        "art": "vanilla"
+      },
+      {
+        "name": "Citrus",
+        "art": "lemon"
+      }
+    ],
     "tags": ["vegan", "gluten-free"],
     "isAvailable": true,
     "calories": 150
@@ -488,6 +980,13 @@
       "width": 500,
       "height": 500
     },
+    "color": "#7fa8c4",
+    "ingredients": [
+      {
+        "name": "Sparkling water",
+        "art": "water"
+      }
+    ],
     "tags": ["vegan", "gluten-free"],
     "isAvailable": true,
     "calories": 0
@@ -505,6 +1004,17 @@
       "width": 800,
       "height": 600
     },
+    "color": "#7a5a48",
+    "ingredients": [
+      {
+        "name": "Cold brew coffee",
+        "art": "coffee"
+      },
+      {
+        "name": "Oat milk (optional)",
+        "art": "milk"
+      }
+    ],
     "tags": ["vegan", "gluten-free"],
     "isAvailable": true,
     "calories": 15

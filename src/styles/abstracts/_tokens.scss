@@ -25,6 +25,8 @@ $colors: (
   // Text (all at least 4.5:1 on white and on `surface-sunken`)
   'text': #111111,
   'text-muted': #4a4a52,
+  // Secondary text on tinted dish cards: at least 4.5:1 on the strongest tint.
+  'text-on-tint': #333338,
   'text-subtle': #5c5c66,
   'text-inverse': #ffffff,
   // Feedback

@@ -4,14 +4,14 @@
   display: block;
 }
 
-// Soft grey card with the dish on a round plate.
+// Card tinted in the dish's colour (appDishGradient), with the dish on a round plate.
 .line {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3);
   border-radius: var(--radius-xl);
-  background: var(--color-surface-sunken);
+  background-color: var(--color-surface);
 
   @include respond-to('md') {
     gap: var(--space-4);
@@ -86,7 +86,7 @@
 
 .line__unit {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--color-text-on-tint);
   font-size: var(--font-size-sm);
 }
 
@@ -95,7 +95,7 @@
   align-items: flex-start;
   gap: var(--space-2);
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--color-text-on-tint);
   font-size: var(--font-size-sm);
   font-style: italic;
   overflow-wrap: anywhere;
@@ -125,7 +125,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
-  color: var(--color-text-muted);
+  color: var(--color-text-on-tint);
   font: inherit;
   font-size: var(--font-size-sm);
   cursor: pointer;

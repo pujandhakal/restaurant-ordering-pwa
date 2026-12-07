@@ -12,8 +12,7 @@
 }
 
 .credits__title {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-3xl);
+  @include app-bar-heading(0 0 var(--space-2));
 }
 
 .credits__intro {

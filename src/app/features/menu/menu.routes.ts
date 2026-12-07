@@ -13,6 +13,8 @@ export const MENU_ROUTES: Routes = [
   {
     path: ':itemSlug',
     title: itemTitleResolver,
+    // The page itself shows the dish's name.
+    data: { screenName: 'Dish details', backTo: '/menu' },
     component: ItemDetailPageComponent,
   },
 ];

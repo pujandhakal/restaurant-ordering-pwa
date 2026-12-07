@@ -5,14 +5,14 @@
   height: 100%;
 }
 
-// Soft grey card with the dish on a round "plate" photo.
+// Card tinted in the dish's colour (appDishGradient; grey when sold out) with the dish on a round "plate" photo.
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: var(--space-4) var(--space-4) 0;
-  background: var(--color-surface-sunken);
+  background-color: var(--color-surface);
   border-radius: var(--radius-xl);
 
   @include motion-safe {
@@ -83,7 +83,7 @@
 
 .card__description {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--color-text-on-tint);
   font-size: var(--font-size-sm);
   @include line-clamp(2);
 }
@@ -152,6 +152,10 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
+}
+
+.card--unavailable {
+  background-color: var(--color-surface-sunken);
 }
 
 .card--unavailable .card__image {

@@ -1,52 +1,53 @@
 <div class="m-home">
-  <header class="m-home__top">
-    <div class="m-home__bar">
-      <a class="m-home__location" routerLink="/info" data-testid="home-location">
-        <app-brand-logo class="m-home__logo"></app-brand-logo>
-        <span class="m-home__location-text">
-          <span class="m-home__location-label">Location</span>
-          <strong class="m-home__location-value"
-            >{{ restaurant.address.city }}, {{ restaurant.address.region }}</strong
-          >
-        </span>
-        <span class="visually-hidden">, opening hours and contact</span>
-        <i class="pi pi-chevron-right m-home__location-chevron" aria-hidden="true"></i>
-      </a>
-
-      <div class="m-home__actions">
-        <a
-          class="m-home__action"
-          routerLink="/cart"
-          [attr.aria-label]="cartLabel"
-          data-testid="home-cart"
+  <div class="m-home__bar">
+    <a class="m-home__location" routerLink="/info" data-testid="home-location">
+      <app-brand-logo class="m-home__logo"></app-brand-logo>
+      <span class="m-home__location-text">
+        <span class="m-home__location-label">Location</span>
+        <strong class="m-home__location-value"
+          >{{ restaurant.address.city }}, {{ restaurant.address.region }}</strong
         >
-          <i class="pi pi-shopping-cart" aria-hidden="true"></i>
-          <span *ngIf="cartCount > 0" class="m-home__badge" aria-hidden="true">{{
-            cartBadge
-          }}</span>
-        </a>
-        <a class="m-home__avatar" routerLink="/orders" aria-label="Your orders">
-          <img
-            class="m-home__avatar-image"
-            ngSrc="assets/images/brand/avatar.webp"
-            width="160"
-            height="160"
-            alt=""
-          />
-        </a>
-      </div>
+      </span>
+      <span class="visually-hidden">, opening hours and contact</span>
+      <i class="pi pi-chevron-right m-home__location-chevron" aria-hidden="true"></i>
+    </a>
+
+    <div class="m-home__actions">
+      <a
+        class="m-home__action"
+        routerLink="/cart"
+        [attr.aria-label]="cartLabel"
+        data-testid="home-cart"
+      >
+        <i class="pi pi-shopping-cart" aria-hidden="true"></i>
+        <span *ngIf="cartCount > 0" class="m-home__badge" aria-hidden="true">{{ cartBadge }}</span>
+      </a>
+      <a class="m-home__avatar" routerLink="/orders" aria-label="Your orders">
+        <img
+          class="m-home__avatar-image"
+          ngSrc="assets/images/brand/avatar.webp"
+          width="160"
+          height="160"
+          alt=""
+        />
+      </a>
     </div>
+  </div>
 
-    <h1 class="m-home__title">
-      Order your <strong>favourite food</strong
-      ><span class="visually-hidden"> at {{ restaurant.name }}</span>
-    </h1>
+  <header class="m-home__top">
+    <div class="m-home__headline">
+      <h1 class="m-home__title">
+        <span class="visually-hidden">Order your favourite food </span>
+        <app-headline-art></app-headline-art>
+        <span class="m-home__ribbon">at {{ restaurant.name }}</span>
+      </h1>
 
-    <app-open-status
-      class="m-home__status"
-      [restaurant]="restaurant"
-      [showDelivery]="true"
-    ></app-open-status>
+      <app-open-status
+        class="m-home__status"
+        [restaurant]="restaurant"
+        [showDelivery]="true"
+      ></app-open-status>
+    </div>
 
     <form
       class="m-home__search"

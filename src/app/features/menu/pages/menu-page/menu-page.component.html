@@ -33,7 +33,7 @@
 
     <ng-container *ngIf="vm.menu as menu; else notLoaded">
       <app-category-tabs
-        [categories]="menu.categories"
+        [tabs]="menu.tabs"
         [activeSlug]="vm.query.categorySlug"
       ></app-category-tabs>
 

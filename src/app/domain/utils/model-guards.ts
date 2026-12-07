@@ -9,6 +9,7 @@ import {
   Fulfilment,
   FULFILMENT_TYPES,
   ImageAsset,
+  Ingredient,
   MENU_ITEM_TAGS,
   MenuItem,
   MinuteRange,
@@ -38,6 +39,7 @@ import {
  * mock JSON (assets/data) and LocalStorage (engineering_requirement §3.4, §7).
  */
 
+const HEX_COLOR = /^#[0-9a-f]{6}$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function isImageAsset(v: unknown): v is ImageAsset {
@@ -121,6 +123,10 @@ export function isCategory(v: unknown): v is Category {
   );
 }
 
+function isIngredient(v: unknown): v is Ingredient {
+  return isRecord(v) && isNonEmptyString(v['name']) && isString(v['art']) && SLUG.test(v['art']);
+}
+
 export function isMenuItem(v: unknown): v is MenuItem {
   return (
     isRecord(v) &&
@@ -132,6 +138,8 @@ export function isMenuItem(v: unknown): v is MenuItem {
     isString(v['description']) &&
     isNonNegativeInteger(v['priceMinor']) &&
     isImageAsset(v['image']) &&
+    (v['color'] === undefined || (isString(v['color']) && HEX_COLOR.test(v['color']))) &&
+    (v['ingredients'] === undefined || isArrayOf(v['ingredients'], isIngredient)) &&
     isArrayOf(v['tags'], isOneOf(MENU_ITEM_TAGS)) &&
     isBoolean(v['isAvailable']) &&
     isNullable(isNonNegativeInteger)(v['calories'])

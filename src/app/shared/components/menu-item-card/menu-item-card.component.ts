@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
 import { MenuItem } from '@domain/models';
 import { ButtonModule } from 'primeng/button';
 
+import { DishGradientDirective } from '../../directives/dish-gradient.directive';
 import { MoneyPipe } from '../../pipes/money.pipe';
 import { highlightSegments, TextSegment, trackBySegment } from '../../utils/highlight';
 import { TagBadge, toTagBadges, trackByTag } from '../../utils/menu-item-tags';
@@ -33,6 +34,7 @@ export type MenuItemCardLayout = 'card' | 'row' | 'adaptive';
     NgOptimizedImage,
     RouterLink,
     ButtonModule,
+    DishGradientDirective,
     MoneyPipe,
     QuantityStepperComponent,
   ],

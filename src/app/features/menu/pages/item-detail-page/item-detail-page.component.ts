@@ -1,4 +1,4 @@
-import { AsyncPipe, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -6,7 +6,7 @@ import { APP_CONFIG } from '@core/config/app-config';
 import { BackNavigationService } from '@core/services/back-navigation.service';
 import { HapticsService } from '@core/services/haptics.service';
 import { NotificationService } from '@core/services/notification.service';
-import { Category, MenuItem } from '@domain/models';
+import { Category, Ingredient, MenuItem, MinuteRange } from '@domain/models';
 import { CartStore, MAX_NOTE_LENGTH } from '@domain/state/cart.store';
 import { LoadStatus, MenuStore } from '@domain/state/menu.store';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
@@ -18,10 +18,14 @@ import { InputTextareaModule } from 'primeng/inputtextarea';
 import { SkeletonModule } from 'primeng/skeleton';
 import { combineLatest, map, Observable, startWith, switchMap } from 'rxjs';
 
+import { DishStageComponent } from '../../components/dish-stage/dish-stage.component';
+
 interface ItemDetail {
   readonly item: MenuItem;
   readonly category: Category | null;
   readonly badges: readonly TagBadge[];
+  readonly ingredients: readonly Ingredient[];
+  readonly deliveryMinutes: MinuteRange;
   readonly inCart: number;
 }
 
@@ -39,12 +43,12 @@ export interface ItemDetailViewModel {
     AsyncPipe,
     NgIf,
     NgFor,
-    NgOptimizedImage,
     RouterLink,
     ReactiveFormsModule,
     ButtonModule,
     InputTextareaModule,
     SkeletonModule,
+    DishStageComponent,
     EmptyStateComponent,
     QuantityStepperComponent,
     MoneyPipe,
@@ -88,6 +92,8 @@ export class ItemDetailPageComponent {
                 item,
                 category: catalog.categories.find((c) => c.id === item.categoryId) ?? null,
                 badges: toTagBadges(item.tags),
+                ingredients: item.ingredients ?? [],
+                deliveryMinutes: catalog.restaurant.deliveryMinutes,
                 inCart: lines.find((line) => line.itemId === item.id)?.quantity ?? 0,
               }
             : null;
@@ -119,6 +125,10 @@ export class ItemDetailPageComponent {
     this.quantity = 1;
     this.note.reset();
     this.goBack();
+  }
+
+  trackByName(_index: number, ingredient: Ingredient): string {
+    return ingredient.name;
   }
 
   goBack(): void {

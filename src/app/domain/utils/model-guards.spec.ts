@@ -55,6 +55,8 @@ describe('model guards', () => {
     expect(isRestaurant(TEST_RESTAURANT)).toBeTrue();
     expect(TEST_CATEGORIES.every(isCategory)).toBeTrue();
     expect(isMenuItem(makeItem())).toBeTrue();
+    expect(isMenuItem(makeItem({ color: '#e5483a' }))).toBeTrue();
+    expect(isMenuItem(makeItem({ ingredients: [{ name: 'Basil', art: 'basil' }] }))).toBeTrue();
   });
 
   it('should reject malformed catalogue records', () => {
@@ -73,6 +75,8 @@ describe('model guards', () => {
     expect(isCategory({ ...TEST_CATEGORIES[0], slug: 'Not A Slug' })).toBeFalse();
     expect(isMenuItem(makeItem({ priceMinor: 12.5 }))).toBeFalse();
     expect(isMenuItem({ ...makeItem(), tags: ['delicious'] })).toBeFalse();
+    expect(isMenuItem(makeItem({ color: 'red' }))).toBeFalse();
+    expect(isMenuItem(makeItem({ ingredients: [{ name: 'Basil', art: '../x' }] }))).toBeFalse();
     expect(
       isMenuItem({ ...makeItem(), image: { src: 'x.svg', alt: '', width: 0, height: 10 } }),
     ).toBeFalse();

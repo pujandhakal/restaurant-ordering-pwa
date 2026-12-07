@@ -21,9 +21,16 @@
 
 .top-bar {
   padding-top: var(--safe-area-top);
-  // Glassy on phones, so the page's green glow shows through; solid white on desktop.
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: saturate(180%) blur(14px);
+
+  @include respond-to('lg') {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+}
+
+// Phones and tablets: see-through at the top of the page, then frosted glass like the home page's bar.
+:host-context(.app-scrolled) .top-bar {
+  @include frosted-glass;
 
   @include respond-to('lg') {
     background: rgba(255, 255, 255, 0.94);
@@ -52,6 +59,35 @@
   }
 }
 
+// Phones and tablets: a back button takes the logo's place on some screens.
+.top-bar__brand--replaced {
+  display: none;
+
+  @include respond-to('lg') {
+    display: inline-flex;
+  }
+}
+
+.top-bar__back {
+  @include button-reset;
+  @include flex-center;
+  @include touch-target;
+
+  flex: none;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.1);
+  color: var(--top-bar-ink);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @include respond-to('lg') {
+    display: none;
+  }
+}
+
 .top-bar__logo {
   width: 2.5rem;
   height: 2.5rem;
@@ -59,6 +95,12 @@
   @include respond-to('lg') {
     width: 3.25rem;
     height: 3.25rem;
+  }
+}
+
+.top-bar__screen {
+  @include respond-to('lg') {
+    display: none;
   }
 }
 
@@ -104,11 +146,16 @@
   font-weight: var(--font-weight-bold);
 }
 
+// Large screens only; phones have the cart in the bottom navigation.
 .top-bar__tools {
-  display: flex;
+  display: none;
   align-items: center;
   gap: var(--space-2);
   margin-left: auto;
+
+  @include respond-to('lg') {
+    display: flex;
+  }
 }
 
 .top-bar__icon {
@@ -132,10 +179,8 @@
 
 // The basket sits on a soft glow, like a floating button.
 .top-bar__icon--cart {
-  @include respond-to('lg') {
-    margin-right: var(--space-8);
-    box-shadow: 0 10px 22px rgba(239, 68, 68, 0.14);
-  }
+  margin-right: var(--space-8);
+  box-shadow: 0 10px 22px rgba(239, 68, 68, 0.14);
 }
 
 .top-bar__icon--active {
@@ -160,7 +205,7 @@
 }
 
 .top-bar__pill {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-height: 2.9rem;
@@ -180,10 +225,6 @@
 
   &:focus-visible {
     @include focus-ring;
-  }
-
-  @include respond-to('lg') {
-    display: inline-flex;
   }
 }
 

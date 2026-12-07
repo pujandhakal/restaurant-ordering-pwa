@@ -158,7 +158,11 @@ describe('HomePageComponent', () => {
 
       expect(el().querySelector('app-mobile-home')).not.toBeNull();
       expect(el().querySelector('app-home-hero')).toBeNull();
-      expect(el().querySelector('h1')?.textContent).toContain('Test Kitchen');
+      // The lettering is a drawing: the heading keeps the same words as text.
+      expect(el().querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+        'Order your favourite food at Test Kitchen',
+      );
+      expect(el().querySelector('h1 svg')?.getAttribute('aria-hidden')).toBe('true');
       expect(query('hero-order-now')?.getAttribute('href')).toBe('/menu');
       expect(query('category-chip-drinks')?.getAttribute('href')).toBe('/menu?category=drinks');
     });
@@ -193,6 +197,33 @@ describe('HomePageComponent', () => {
       expect(notifications.success).toHaveBeenCalledWith('Added to cart', 'Margherita');
       expect(query('food-tile-add')?.getAttribute('aria-label')).toContain('1 in cart');
       expect(query('home-cart')?.getAttribute('aria-label')).toBe('Cart, 1 item');
+    });
+
+    it('should offer new dishes that are available and not already popular', () => {
+      loadCatalog(
+        makeCatalog([
+          makeItem({ id: 'a', slug: 'a', name: 'Poke', tags: ['new'] }),
+          makeItem({ id: 'b', slug: 'b', name: 'Hit', tags: ['new', 'popular'] }),
+          makeItem({ id: 'c', slug: 'c', name: 'Gone', tags: ['new'], isAvailable: false }),
+        ]),
+      );
+      const names = Array.from(query('new-items')?.querySelectorAll('h3') ?? []);
+      expect(names.map((name) => name.textContent)).toEqual(['Poke']);
+
+      query('new-items')
+        ?.querySelector<HTMLButtonElement>('[data-testid="food-tile-add"]')
+        ?.click();
+
+      expect(TestBed.inject(CartStore).currentState.lines).toEqual([
+        { itemId: 'a', quantity: 1, note: '' },
+      ]);
+    });
+
+    it('should leave the section out without new dishes, and end with the full menu', () => {
+      loadCatalog();
+
+      expect(query('new-items')).toBeNull();
+      expect(query('home-full-menu')?.getAttribute('href')).toBe('/menu');
     });
 
     it('should search the menu from the search box', () => {

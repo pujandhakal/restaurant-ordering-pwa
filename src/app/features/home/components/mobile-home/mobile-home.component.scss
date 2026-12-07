@@ -1,29 +1,53 @@
 @use 'abstracts' as *;
 
+// Height of the curved top of the sheet.
+$sheet-curve: 2.75rem;
+// Height of the pinned bar, without a notch.
+$bar-height: 4.625rem;
+
 :host {
   --m-ink: #111111;
   --m-glass: rgba(255, 255, 255, 0.55);
   --m-glass-border: rgba(255, 255, 255, 0.8);
 
-  display: block;
+  // No box of their own, so the bar stays pinned to the end of the whole page.
+  display: contents;
+}
+
+.m-home {
+  display: contents;
 }
 
 // ---------- Header: soft green/yellow gradient behind glassy controls ----------
 
 .m-home__top {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding: calc(var(--safe-area-top) + var(--space-4)) 0 var(--space-12);
+  padding: calc(var(--safe-area-top) + #{$bar-height} + var(--space-3)) 0 var(--space-12);
+}
+
+// The gradient ends in the curve of the sheet below (same ellipse as its top corners), so the sheet
+// needs no background and the page's still food pattern shows through.
+.m-home__top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: radial-gradient(60% 45% at 62% 18%, rgba(132, 204, 22, 0.55), transparent 70%),
     radial-gradient(55% 40% at 18% 42%, rgba(250, 204, 21, 0.35), transparent 70%),
     radial-gradient(70% 50% at 85% 55%, rgba(163, 230, 53, 0.3), transparent 70%),
     linear-gradient(180deg, #f7f9ef 0%, #eef5df 100%);
+  mask-image: radial-gradient(
+    ellipse 50% #{$sheet-curve} at 50% calc(100% - var(--space-8) + #{$sheet-curve}),
+    transparent 99%,
+    #000 100%
+  );
 }
 
-.m-home__bar,
-.m-home__title,
-.m-home__status,
+.m-home__headline,
 .m-home__search {
   margin-inline: var(--space-4);
 
@@ -32,11 +56,31 @@
   }
 }
 
+// Pinned to the top of the screen. It lies over the header (negative margin); once content scrolls
+// below it, it turns into frosted glass.
 .m-home__bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  height: calc(var(--safe-area-top) + #{$bar-height});
+  margin-bottom: calc((var(--safe-area-top) + #{$bar-height}) * -1);
+  padding: var(--safe-area-top) var(--space-4) 0;
+
+  @include respond-to('md') {
+    padding-inline: var(--space-8);
+  }
+
+  @include motion-safe {
+    transition: background-color var(--duration-base) var(--ease-standard);
+  }
+}
+
+:host-context(.app-scrolled) .m-home__bar {
+  @include frosted-glass;
 }
 
 .m-home__location {
@@ -164,22 +208,32 @@
   object-fit: cover;
 }
 
-.m-home__title {
-  margin-block: var(--space-1) 0;
-  color: var(--m-ink);
-  font-size: 1.6rem;
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-tight);
+// ---------- Illustrated greeting: lettering and a name ribbon ----------
 
-  strong {
-    display: block;
-    font-weight: var(--font-weight-extrabold);
-  }
+.m-home__headline {
+  max-width: 28rem;
 }
 
-// Belongs to the title: closer to it than the header's gap.
+.m-home__title {
+  margin: 0;
+  color: var(--m-ink);
+}
+
+.m-home__ribbon {
+  position: relative;
+  display: table;
+  margin: -0.2rem 0 0 var(--space-2);
+  padding: 0.2rem var(--space-3);
+  border: 2px solid var(--m-ink);
+  border-radius: var(--radius-sm);
+  background: #3f6212;
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  transform: rotate(-2deg);
+}
+
 .m-home__status {
-  margin-top: calc(var(--space-3) * -1);
+  margin-top: var(--space-3);
 }
 
 .m-home__search {
@@ -192,10 +246,11 @@
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(8px);
 
+  // The focus ring goes around the whole rounded bar, like the menu's search field.
   &:focus-within {
-    border-color: #ffffff;
+    border-color: var(--color-primary);
     background: #ffffff;
-    box-shadow: 0 8px 20px rgba(63, 98, 18, 0.12);
+    box-shadow: 0 0 0 0.2rem var(--color-primary-muted);
   }
 }
 
@@ -222,8 +277,10 @@
     color: #52525b;
   }
 
-  &:focus {
+  &:focus,
+  &:focus-visible {
     outline: none;
+    box-shadow: none;
   }
 
   &::-webkit-search-cancel-button {
@@ -317,15 +374,14 @@
   text-align: center;
 }
 
-// ---------- Sheet: white panel with a gently curved top ----------
+// ---------- Sheet: panel with a gently curved top ----------
 
 .m-home__sheet {
   position: relative;
   margin-top: calc(var(--space-8) * -1);
   padding: var(--space-10) var(--space-4) var(--space-6);
   // One gentle dome across the whole width.
-  border-radius: 50% 50% 0 0 / 2.75rem 2.75rem 0 0;
-  background: #ffffff;
+  border-radius: 50% 50% 0 0 / #{$sheet-curve} #{$sheet-curve} 0 0;
   box-shadow: 0 -10px 30px rgba(63, 98, 18, 0.08);
 
   @include respond-to('md') {

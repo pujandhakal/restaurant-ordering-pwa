@@ -70,6 +70,25 @@ describe('ItemDetailPageComponent', () => {
     );
   }));
 
+  it('should show the main ingredients with their drawings', fakeAsync(() => {
+    const ingredients = [
+      { name: 'Tomato', art: 'tomato' },
+      { name: 'Fresh basil', art: 'basil' },
+    ];
+    TestBed.inject(MenuStore).load();
+    catalog$.next({ ...makeCatalog(), items: [{ ...TEST_ITEMS[0], ingredients }] });
+    void harness.navigateByUrl('/menu/margherita');
+    tick();
+    harness.detectChanges();
+
+    const list = Array.from(query('detail-ingredients')?.querySelectorAll('li') ?? []);
+    expect(list.map((li) => li.textContent?.trim())).toEqual(['Tomato', 'Fresh basil']);
+    expect(list[1].querySelector('img')?.getAttribute('src')).toBe(
+      'assets/images/food-art/basil.svg',
+    );
+    expect(el().querySelectorAll('app-dish-stage .stage__ingredient').length).toBe(2);
+  }));
+
   it('should add the chosen quantity and note, then return to the menu', fakeAsync(() => {
     open('/menu/margherita');
     el()

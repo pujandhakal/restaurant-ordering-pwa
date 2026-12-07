@@ -1,0 +1,128 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+// Subtle idle motion: mostly still, with a small gesture now and then. The characters take turns.
+// `transform-origin` comes first on purpose: in the minified build, Angular 15 does not scope the
+// keyframes name of an `animation` that is the first declaration of its rule.
+@include motion-safe {
+  .art__pizza {
+    transform-origin: 0 0;
+    animation: rock 6s ease-in-out infinite;
+  }
+
+  .art__tomato,
+  .art__donut {
+    transform-origin: 0 0;
+    animation: hop 6s ease-in-out 1.5s infinite;
+  }
+
+  .art__donut {
+    animation-delay: 1.75s;
+  }
+
+  // Breathing: the burger stretches a little from its feet.
+  .art__burger {
+    transform-origin: 0 28px;
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  .art__wave {
+    transform-origin: -29px 8px;
+    animation: wave 6s ease-in-out 0.5s infinite;
+  }
+
+  .art__bag {
+    transform-origin: 45.5px 3px;
+    animation: swing 3s ease-in-out infinite;
+  }
+
+  .art__eyes {
+    transform-origin: 0 -15px;
+    animation: blink 4.5s linear infinite;
+  }
+}
+
+@keyframes rock {
+  0%,
+  40%,
+  100% {
+    transform: rotate(0);
+  }
+
+  10%,
+  30% {
+    transform: rotate(-9deg);
+  }
+
+  20% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes hop {
+  0%,
+  14%,
+  100% {
+    transform: translateY(0);
+  }
+
+  7% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.015, 0.97);
+  }
+}
+
+@keyframes wave {
+  0%,
+  32%,
+  100% {
+    transform: rotate(0);
+  }
+
+  8%,
+  24% {
+    transform: rotate(14deg);
+  }
+
+  16% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  97% {
+    transform: scaleY(0.1);
+  }
+}

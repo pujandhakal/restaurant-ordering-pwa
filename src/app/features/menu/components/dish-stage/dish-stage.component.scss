@@ -1,0 +1,128 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+// Phones and tablets: reaches up behind the see-through app bar and ends in a gentle curve.
+.stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: calc((var(--header-height) + var(--safe-area-top)) * -1);
+  padding: calc(var(--header-height) + var(--safe-area-top) + var(--space-5)) 0 5rem;
+  border-radius: 0 0 50% 50% / 0 0 2.75rem 2.75rem;
+  background-color: #ffffff;
+
+  @include respond-to('lg') {
+    margin-top: 0;
+    padding: 4.5rem 0;
+    border-radius: 2.5rem;
+  }
+}
+
+.stage__plate {
+  position: relative;
+  width: min(58vw, 16rem);
+  aspect-ratio: 1;
+  border: 6px solid #ffffff;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 20px 36px rgba(17, 17, 17, 0.22);
+
+  // Dashed ring around the plate.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1.375rem;
+    border: 2px dashed rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+  }
+
+  @include respond-to('lg') {
+    width: 62%;
+  }
+}
+
+.stage__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+// Up to four, placed around the plate: measured from its centre, in halves of its width.
+.stage__ingredient {
+  --size: 3.5rem;
+  --radius: min(29vw, 8rem);
+
+  position: absolute;
+  top: calc(
+    var(--header-height) + var(--safe-area-top) + var(--space-5) + var(--radius) - var(--size) / 2 +
+      var(--y) * var(--radius)
+  );
+  left: calc(50% - var(--size) / 2 + var(--x) * var(--radius));
+  width: var(--size);
+  height: var(--size);
+  filter: drop-shadow(0 6px 6px rgba(17, 17, 17, 0.18));
+  transform: rotate(var(--tilt));
+
+  @include respond-to('lg') {
+    --size: 5rem;
+
+    top: calc(50% - var(--size) / 2 + var(--y) * 32%);
+    left: calc(50% - var(--size) / 2 + var(--x) * 31%);
+  }
+
+  // The plate is the first child.
+  &:nth-child(2) {
+    --x: 1.08;
+    --y: -0.62;
+    --tilt: 12deg;
+  }
+
+  &:nth-child(3) {
+    --x: -1.18;
+    --y: 0.1;
+    --tilt: -14deg;
+  }
+
+  &:nth-child(4) {
+    --x: 1.14;
+    --y: 0.56;
+    --tilt: -8deg;
+  }
+
+  &:nth-child(5) {
+    --x: -0.82;
+    --y: 0.86;
+    --tilt: 10deg;
+  }
+
+  &:nth-child(n + 6) {
+    display: none;
+  }
+
+  // `transform-origin` comes first on purpose: in the minified build, Angular does not rename the
+  // keyframes of an `animation` that is the first declaration of its rule.
+  @include motion-safe {
+    transform-origin: center;
+    animation: stage-float 5s ease-in-out infinite alternate;
+
+    &:nth-child(odd) {
+      animation-delay: -2.5s;
+      animation-duration: 6s;
+    }
+  }
+}
+
+@keyframes stage-float {
+  from {
+    transform: translateY(-4px) rotate(var(--tilt));
+  }
+
+  to {
+    transform: translateY(5px) rotate(calc(var(--tilt) * -0.4));
+  }
+}
