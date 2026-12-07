@@ -1,0 +1,60 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.entries {
+  margin: 0;
+}
+
+.entries__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  padding-block: var(--space-3);
+
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.entries__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.entries__value {
+  grid-row: 2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.entries__action {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  margin: 0;
+}
+
+.entries__edit {
+  @include button-reset;
+  @include touch-target;
+
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

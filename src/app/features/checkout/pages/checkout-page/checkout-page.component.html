@@ -1,5 +1,14 @@
 <ng-container *ngIf="vm$ | async as vm">
   <div class="checkout">
+    <button
+      pButton
+      type="button"
+      class="p-button-text checkout__back"
+      icon="pi pi-chevron-left"
+      label="Back"
+      data-testid="checkout-back"
+      (click)="goBack()"
+    ></button>
     <h1 class="checkout__title">Checkout</h1>
 
     <ng-container *ngIf="vm.content as content; else notLoaded">
@@ -17,27 +26,34 @@
         <app-checkout-steps
           class="checkout__steps"
           [steps]="vm.steps"
-          (selectStep)="goToSection($event)"
+          (selectStep)="goToStep($event)"
         ></app-checkout-steps>
+
+        <p
+          *ngIf="!content.pricing.meetsMinimumOrder"
+          class="panel__warning checkout__minimum"
+          data-testid="checkout-minimum"
+        >
+          The minimum order is {{ content.restaurant.fees.minimumOrderMinor | money }}.
+          <a routerLink="/cart">Add more items</a>.
+        </p>
 
         <form
           class="checkout__layout"
           novalidate
           [formGroup]="form"
-          (ngSubmit)="placeOrder()"
+          (ngSubmit)="submit()"
           data-testid="checkout-form"
         >
           <div class="checkout__sections">
             <!-- 1. Customer details -->
             <section
-              id="checkout-details"
+              *ngIf="vm.step === 'details'"
               class="panel"
               aria-labelledby="checkout-details-title"
               formGroupName="customer"
             >
-              <h2 id="checkout-details-title" class="panel__title" tabindex="-1">
-                <span class="panel__number" aria-hidden="true">1</span> Your details
-              </h2>
+              <h2 id="checkout-details-title" class="panel__title">{{ titles[vm.step] }}</h2>
               <div class="panel__fields">
                 <app-form-field
                   label="Full name"
@@ -105,13 +121,11 @@
 
             <!-- 2. Delivery or pickup -->
             <section
-              id="checkout-fulfilment"
+              *ngIf="vm.step === 'fulfilment'"
               class="panel"
               aria-labelledby="checkout-fulfilment-title"
             >
-              <h2 id="checkout-fulfilment-title" class="panel__title" tabindex="-1">
-                <span class="panel__number" aria-hidden="true">2</span> Delivery or pickup
-              </h2>
+              <h2 id="checkout-fulfilment-title" class="panel__title">{{ titles[vm.step] }}</h2>
               <!-- Native radios (arrow keys, Space, one tab stop) styled as a segmented control. -->
               <div
                 class="segmented"
@@ -255,10 +269,12 @@
             </section>
 
             <!-- 3. Payment -->
-            <section id="checkout-payment" class="panel" aria-labelledby="checkout-payment-title">
-              <h2 id="checkout-payment-title" class="panel__title" tabindex="-1">
-                <span class="panel__number" aria-hidden="true">3</span> Payment
-              </h2>
+            <section
+              *ngIf="vm.step === 'payment'"
+              class="panel"
+              aria-labelledby="checkout-payment-title"
+            >
+              <h2 id="checkout-payment-title" class="panel__title">{{ titles[vm.step] }}</h2>
               <div class="payment" data-testid="checkout-payment-method">
                 <i class="pi pi-wallet payment__icon" aria-hidden="true"></i>
                 <div>
@@ -271,42 +287,38 @@
                 </div>
               </div>
             </section>
+
+            <!-- 4. Review -->
+            <ng-container *ngIf="vm.details as details">
+              <section class="panel" aria-labelledby="checkout-review-title">
+                <h2 id="checkout-review-title" class="panel__title">{{ titles[vm.step] }}</h2>
+                <app-checkout-entries
+                  [details]="details"
+                  [restaurant]="content.restaurant"
+                  (edit)="editStep($event)"
+                ></app-checkout-entries>
+              </section>
+              <section class="panel" aria-labelledby="checkout-items-title">
+                <h2 id="checkout-items-title" class="panel__title">Your items</h2>
+                <app-checkout-review [lines]="content.lines"></app-checkout-review>
+              </section>
+            </ng-container>
           </div>
 
-          <!-- 4. Review -->
-          <aside class="checkout__aside">
-            <section
-              id="checkout-review"
-              class="panel review"
-              aria-labelledby="checkout-review-title"
-            >
-              <h2 id="checkout-review-title" class="panel__title" tabindex="-1">
-                <span class="panel__number" aria-hidden="true">4</span> Review your order
-              </h2>
-              <app-checkout-review [lines]="content.lines"></app-checkout-review>
-            </section>
-
+          <aside class="checkout__aside" [class.checkout__aside--review]="vm.step === 'review'">
             <app-order-summary
               heading="Total"
-              [headingLevel]="3"
               [pricing]="content.pricing"
               [fulfilmentType]="vm.fulfilmentType"
               [taxRateBasisPoints]="content.restaurant.fees.taxRateBasisPoints"
             >
-              <p
-                *ngIf="!content.pricing.meetsMinimumOrder"
-                class="panel__warning"
-                data-testid="checkout-minimum"
-              >
-                The minimum order is {{ content.restaurant.fees.minimumOrderMinor | money }}.
-                <a routerLink="/cart">Add more items</a>.
-              </p>
               <button
                 pButton
                 type="submit"
                 class="p-button-lg checkout__submit"
-                icon="pi pi-check"
-                [label]="'Place order · ' + (content.pricing.totalMinor | money)"
+                [icon]="vm.step === 'review' ? 'pi pi-check' : 'pi pi-arrow-right'"
+                [iconPos]="vm.step === 'review' ? 'left' : 'right'"
+                [label]="vm.submitLabel"
                 [loading]="vm.isPlacing"
                 [disabled]="vm.isPlacing || !content.pricing.meetsMinimumOrder"
                 data-testid="checkout-submit"
@@ -322,8 +334,9 @@
             <button
               pButton
               type="submit"
-              icon="pi pi-check"
-              label="Place order"
+              [icon]="vm.step === 'review' ? 'pi pi-check' : 'pi pi-arrow-right'"
+              [iconPos]="vm.step === 'review' ? 'left' : 'right'"
+              [label]="vm.submitLabel"
               [loading]="vm.isPlacing"
               [disabled]="vm.isPlacing || !content.pricing.meetsMinimumOrder"
               data-testid="checkout-submit-sticky"

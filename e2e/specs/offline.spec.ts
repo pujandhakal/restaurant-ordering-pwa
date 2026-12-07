@@ -52,7 +52,11 @@ test('after one visit, the app loads and takes a pickup order offline', async ({
   await page.goto('/checkout');
   const checkout = new CheckoutPage(page);
   await checkout.fillCustomer();
+  await checkout.continue();
   await checkout.chooseFulfilment('pickup');
+  await checkout.continue();
+  await checkout.expectStep('payment');
+  await checkout.continue();
   await checkout.placeOrder();
   await expect(page).toHaveURL(/\/orders\/ORD-/);
 

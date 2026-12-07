@@ -8,6 +8,20 @@ test.describe('route guards and dead ends', () => {
     await expect(page.getByTestId('cart-empty')).toBeVisible();
   });
 
+  test('a checkout step opens only once the ones before it are complete', async ({ page }) => {
+    await seedStorage(page, {
+      [STORAGE_KEYS.cart]: JSON.stringify({
+        lines: [{ itemId: 'item-001', quantity: 1, note: '' }],
+        fulfilmentType: 'delivery',
+      }),
+    });
+    await page.goto('/checkout/review');
+    await expect(page).toHaveURL(/\/checkout\/details$/);
+
+    await page.goto('/checkout/nope');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText("We couldn't find that page");
+  });
+
   test('a cart below the minimum order cannot be checked out', async ({ page }) => {
     await seedStorage(page, {
       [STORAGE_KEYS.cart]: JSON.stringify({

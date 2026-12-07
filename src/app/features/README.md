@@ -14,7 +14,7 @@ One folder per **route-level, lazy-loaded** feature.
 | `home`               | `/`                            | 1–3           |
 | `menu`               | `/menu`, `/menu/:itemSlug`     | 3–7           |
 | `cart`               | `/cart`                        | 8–9           |
-| `checkout`           | `/checkout`                    | 10–14         |
+| `checkout`           | `/checkout/:step`              | 10–14         |
 | `order-confirmation` | `/order-confirmation/:orderId` | 15            |
 | `not-found`          | `**`                           | —             |
 

@@ -51,7 +51,7 @@ test('the whole journey works with the keyboard alone', async ({ page }) => {
     await expect(page).toHaveURL(/\/cart$/);
     await tabTo(page, page.getByTestId('cart-checkout'));
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/checkout$/);
+    await expect(page).toHaveURL(/\/checkout\/details$/);
   });
 
   await test.step('fill the form and choose pickup with the arrow keys', async () => {
@@ -61,13 +61,21 @@ test('the whole journey works with the keyboard alone', async ({ page }) => {
     await page.keyboard.type(CUSTOMER.phone);
     await page.keyboard.press('Tab');
     await page.keyboard.type(CUSTOMER.email);
-    await page.keyboard.press('Tab');
-    await expect(page.getByTestId('checkout-fulfilment-delivery')).toBeFocused();
+    await page.keyboard.press('Enter'); // submits the step
+    await expect(page).toHaveURL(/\/checkout\/fulfilment$/);
+    await tabTo(page, page.getByTestId('checkout-fulfilment-delivery'));
     await page.keyboard.press('ArrowRight');
     await expect(page.getByTestId('checkout-fulfilment-pickup')).toBeChecked();
   });
 
-  await test.step('place the order', async () => {
+  await test.step('payment, review and place the order', async () => {
+    for (const step of ['payment', 'review']) {
+      await tabTo(page, page.getByTestId('checkout-submit'));
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(new RegExp(`/checkout/${step}$`));
+      // Focus moves to the new page's main landmark: the next Tab starts from its top.
+      await expect(page.locator('main#main-content')).toBeFocused();
+    }
     await tabTo(page, page.getByTestId('checkout-submit'));
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/orders\/ORD-/);

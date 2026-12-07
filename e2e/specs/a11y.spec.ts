@@ -52,12 +52,21 @@ test.describe('accessibility (axe, WCAG 2.1 AA)', () => {
     await expectNoViolations(page);
 
     await page.goto('/checkout');
-    await checkout.placeOrder(); // empty form: every field shows its error
+    await checkout.continue(); // empty step: every field shows its error
     await expect(page.getByTestId('checkout-error-announcement')).toContainText('need attention');
     await expectNoViolations(page);
 
     await checkout.fillCustomer();
+    await checkout.continue();
+    await checkout.expectStep('fulfilment');
+    await expectNoViolations(page);
     await checkout.fillAddress();
+    await checkout.continue();
+    await checkout.expectStep('payment');
+    await expectNoViolations(page);
+    await checkout.continue();
+    await checkout.expectStep('review');
+    await expectNoViolations(page);
     await checkout.placeOrder();
     await expect(page.getByTestId('order-number')).toBeVisible();
     await expectNoViolations(page);

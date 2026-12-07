@@ -1,0 +1,54 @@
+<dl class="entries">
+  <div class="entries__row" data-testid="review-details">
+    <dt class="entries__label">Your details</dt>
+    <dd class="entries__value">
+      {{ details.customer.fullName }}<br />{{ details.customer.phone }}
+      <ng-container *ngIf="details.customer.email"><br />{{ details.customer.email }}</ng-container>
+    </dd>
+    <dd class="entries__action">
+      <button
+        type="button"
+        class="entries__edit"
+        aria-label="Edit your details"
+        data-testid="review-edit-details"
+        (click)="edit.emit('details')"
+      >
+        Edit
+      </button>
+    </dd>
+  </div>
+
+  <div class="entries__row" data-testid="review-fulfilment">
+    <dt class="entries__label">{{ address ? 'Delivery to' : 'Pickup from' }}</dt>
+    <dd *ngIf="address as to; else pickup" class="entries__value">
+      {{ to.street }}<br />{{ to.area }}, {{ to.city }}
+      <ng-container *ngIf="to.landmark"><br />Near {{ to.landmark }}</ng-container>
+      <ng-container *ngIf="to.instructions"><br />“{{ to.instructions }}”</ng-container>
+    </dd>
+    <ng-template #pickup>
+      <dd class="entries__value">
+        {{ restaurant.address.line1 }}, {{ restaurant.address.city }}<br />
+        <ng-container *ngIf="pickupAt; else asap">{{
+          pickupAt | date: 'EEE, MMM d, h:mm a'
+        }}</ng-container>
+        <ng-template #asap>As soon as possible</ng-template>
+      </dd>
+    </ng-template>
+    <dd class="entries__action">
+      <button
+        type="button"
+        class="entries__edit"
+        aria-label="Edit delivery or pickup"
+        data-testid="review-edit-fulfilment"
+        (click)="edit.emit('fulfilment')"
+      >
+        Edit
+      </button>
+    </dd>
+  </div>
+
+  <div class="entries__row" data-testid="review-payment">
+    <dt class="entries__label">Payment</dt>
+    <dd class="entries__value">{{ address ? 'Cash on delivery' : 'Pay at pickup' }}</dd>
+  </div>
+</dl>

@@ -32,6 +32,6 @@ export class CartPage {
       )
       .first()
       .click();
-    await expect(this.page).toHaveURL(/\/checkout$/);
+    await expect(this.page).toHaveURL(/\/checkout\/details$/);
   }
 }

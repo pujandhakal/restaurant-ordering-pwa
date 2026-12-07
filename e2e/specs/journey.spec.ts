@@ -75,10 +75,24 @@ test('a customer finds dishes, fills a cart and places a delivery order @smoke',
 
   await test.step('10–13 checkout: contact details, delivery address, payment', async () => {
     await cart.checkout();
+    await checkout.expectStep('details');
     await checkout.fillCustomer();
+    await checkout.continue();
+    await checkout.expectStep('fulfilment');
     await checkout.chooseFulfilment('delivery');
     await checkout.fillAddress();
+    await checkout.continue();
+    await checkout.expectStep('payment');
     await expect(page.getByTestId('checkout-payment-method')).toContainText('Cash on delivery');
+
+    // The browser's back button goes back one step, with the answers still there.
+    await page.goBack();
+    await checkout.expectStep('fulfilment');
+    await expect(page.getByTestId('checkout-street')).toHaveValue('12 Ember Lane');
+    await checkout.continue();
+    await checkout.continue();
+    await checkout.expectStep('review');
+    await expect(page.getByTestId('review-fulfilment')).toContainText('12 Ember Lane');
   });
 
   await test.step('14–15 place the order and see the confirmation', async () => {

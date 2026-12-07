@@ -112,16 +112,16 @@ The full folder tree and import rules are in [`engineering_requirement.md` §4](
 
 ### 3.2 Routes
 
-| Path                           | Feature            | Guard               | Notes                                                                                                       |
-| ------------------------------ | ------------------ | ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `/`                            | home               | none                | Landing page                                                                                                |
-| `/menu`                        | menu               | none                | `?category=<slug>&q=<term>` are URL-synced (shareable, back-button safe)                                    |
-| `/menu/:itemSlug`              | menu (item detail) | resolver            | Deep-linkable; renders as a full page on mobile, dialog-like panel on desktop                               |
-| `/cart`                        | cart               | none                | Empty state when cart has no items                                                                          |
-| `/info`                        | home               | none                | Address, hours, delivery facts, call button, image credits. Opened from the location on the phone home page |
-| `/checkout`                    | checkout           | `cartNotEmptyGuard` | Redirects to `/cart` when the cart is empty                                                                 |
-| `/order-confirmation/:orderId` | order-confirmation | `orderExistsGuard`  | Reads the placed order from storage                                                                         |
-| `**`                           | not-found          | none                | 404 page with link home                                                                                     |
+| Path                           | Feature            | Guard                                    | Notes                                                                                                                          |
+| ------------------------------ | ------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                            | home               | none                                     | Landing page                                                                                                                   |
+| `/menu`                        | menu               | none                                     | `?category=<slug>&q=<term>` are URL-synced (shareable, back-button safe)                                                       |
+| `/menu/:itemSlug`              | menu (item detail) | resolver                                 | Deep-linkable; renders as a full page on mobile, dialog-like panel on desktop                                                  |
+| `/cart`                        | cart               | none                                     | Empty state when cart has no items                                                                                             |
+| `/info`                        | home               | none                                     | Address, hours, delivery facts, call button, image credits. Opened from the location on the phone home page                    |
+| `/checkout/:step`              | checkout           | `cartNotEmptyGuard`, `checkoutStepGuard` | `details`, `fulfilment`, `payment`, `review`. An empty cart goes to `/cart`; a step opens once the ones before it are complete |
+| `/order-confirmation/:orderId` | order-confirmation | `orderExistsGuard`                       | Reads the placed order from storage                                                                                            |
+| `**`                           | not-found          | none                                     | 404 page with link home                                                                                                        |
 
 ### 3.3 Data flow
 
@@ -324,7 +324,7 @@ Also fixed along the way: the PrimeNG theme's toast and message colours failed W
 
 ### Phase 6 — Checkout (Brief §2D, journey steps 10–14) ☑
 
-- [x] **Typed reactive form** (`forms/checkout-form.ts`), one scrollable page with a step indicator that jumps to each section and marks completed ones:
+- [x] **Typed reactive form** (`forms/checkout-form.ts`), one page per step (`/checkout/details`, `/fulfilment`, `/payment`, `/review`) with a step indicator. The steps share one route, so the form lives across them; each step is validated before the next opens, and the review links back to every answer:
   1. **Customer details:** full name, phone (7–15 digits, common separators), email (optional, validated)
   2. **Fulfilment:** Delivery / Pickup segmented control. Built from native radio buttons instead of `p-selectButton`: PrimeNG 15.4's version sets `aria-labelledby` to the option text (an invalid ID reference), never renders its `ariaLabelledBy` input, and ignores Space. Native radios give arrow keys, Space and a single tab stop for free. The cart owns the fulfilment type, so fees update everywhere
   3. **Delivery address** (only for delivery; the inactive section is disabled, so its validators do not apply): street, area, city, landmark, delivery instructions

@@ -42,8 +42,12 @@
     font-size: var(--font-size-sm);
   }
 
-  &:hover {
+  &:hover:enabled {
     color: var(--color-text);
+  }
+
+  &:disabled {
+    cursor: default;
   }
 
   &:focus-visible {
@@ -68,6 +72,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.steps__item--current {
+  .steps__button {
+    color: var(--color-text);
+  }
+
+  .steps__marker {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
 }
 
 .steps__item--done {

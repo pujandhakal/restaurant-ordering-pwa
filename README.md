@@ -13,7 +13,7 @@ No backend is needed: data comes from mock JSON and state persists in LocalStora
 <p align="center">
   <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone: hero, opening status and order button" width="200" />
   <img src="docs/screenshots/mobile-menu.jpg" alt="Menu on a phone: category tabs, search and dish cards with quantity steppers" width="200" />
-  <img src="docs/screenshots/mobile-checkout.jpg" alt="Checkout on a phone: step indicator, details form and sticky Place order bar" width="200" />
+  <img src="docs/screenshots/mobile-checkout.jpg" alt="Checkout on a phone: step indicator, details form and sticky Continue bar" width="200" />
   <img src="docs/screenshots/mobile-confirmation.jpg" alt="Order confirmation: order number, arrival time and details" width="200" />
 </p>
 <p align="center">
@@ -32,7 +32,7 @@ The whole user journey from the brief (15 steps), on phones first and on every s
   URL (shareable, back button works), dietary badges, sold-out state, item pages with quantity and a note.
 - **Cart:** quantity steppers, remove with **Undo**, order summary (subtotal, 8 % tax, delivery fee, free
   delivery from $35), minimum order, persisted in LocalStorage and synced across tabs.
-- **Checkout:** typed reactive form with inline validation, **Delivery or Pickup** (ASAP or a scheduled
+- **Checkout:** step by step, one page each (details, delivery or pickup, payment, review); typed reactive form with inline validation, **Delivery or Pickup** (ASAP or a scheduled
   slot), cash on delivery / pay at pickup, draft saved on reload, double-submit protection.
 - **Confirmation:** order number with copy, arrival window, full summary, **order history** and "order again".
 - **PWA:** installable (maskable icons, screenshots, shortcuts), works **offline** after the first visit,

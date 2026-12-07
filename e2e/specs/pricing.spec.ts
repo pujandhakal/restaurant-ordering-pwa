@@ -23,6 +23,8 @@ test.describe('delivery vs pickup totals', () => {
     await seedStorage(page, { [STORAGE_KEYS.cart]: cart(1) });
     const checkout = new CheckoutPage(page);
     await page.goto('/checkout');
+    await checkout.fillCustomer();
+    await checkout.continue();
 
     await checkout.chooseFulfilment('delivery');
     await expect(checkout.delivery).toContainText('$2.99');
@@ -32,8 +34,10 @@ test.describe('delivery vs pickup totals', () => {
 
     await checkout.chooseFulfilment('pickup');
     await expect(checkout.delivery).not.toContainText('$2.99');
-    await expect(page.getByTestId('checkout-payment-method')).toContainText('Pay at pickup');
     expect(await minorUnits(checkout.total)).toBe(deliveryTotal - 299);
+
+    await checkout.continue();
+    await expect(page.getByTestId('checkout-payment-method')).toContainText('Pay at pickup');
   });
 
   test('delivery is free from $35', async ({ page }) => {

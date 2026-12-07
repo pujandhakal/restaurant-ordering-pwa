@@ -43,7 +43,26 @@ export class CheckoutPage {
     await this.page.getByTestId('checkout-city').fill('Springfield');
   }
 
+  /** "Continue" to the next step. */
+  async continue(): Promise<void> {
+    await this.submit();
+  }
+
+  async expectStep(step: 'details' | 'fulfilment' | 'payment' | 'review'): Promise<void> {
+    await expect(this.page).toHaveURL(new RegExp(`/checkout/${step}$`));
+    await expect(this.page.getByTestId(`checkout-step-${step}`)).toHaveAttribute(
+      'aria-current',
+      'step',
+    );
+  }
+
+  /** On the review step. */
   async placeOrder(): Promise<void> {
+    await this.expectStep('review');
+    await this.submit();
+  }
+
+  private async submit(): Promise<void> {
     await this.page
       .locator(
         '[data-testid="checkout-submit"]:visible, [data-testid="checkout-submit-sticky"]:visible',

@@ -9,11 +9,17 @@ import {
   OnInit,
 } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CLOCK } from '@core/config/platform.tokens';
 import { NotificationService } from '@core/services/notification.service';
 import { StorageService } from '@core/services/storage.service';
-import { CartLineView, FulfilmentType, PriceBreakdown, Restaurant } from '@domain/models';
+import {
+  CartLineView,
+  CheckoutDetails,
+  FulfilmentType,
+  PriceBreakdown,
+  Restaurant,
+} from '@domain/models';
 import { CartStore } from '@domain/state/cart.store';
 import { LoadStatus, MenuStore } from '@domain/state/menu.store';
 import { OrderStore } from '@domain/state/order.store';
@@ -42,6 +48,7 @@ import {
   takeUntil,
 } from 'rxjs';
 
+import { CheckoutEntriesComponent } from '../../components/checkout-entries/checkout-entries.component';
 import {
   CheckoutStep,
   CheckoutStepsComponent,
@@ -62,9 +69,18 @@ import {
   isCheckoutDraft,
   toCheckoutDetails,
 } from '../../forms/checkout-form';
+import {
+  CHECKOUT_DRAFT_KEY,
+  CHECKOUT_STEP_TITLES,
+  CHECKOUT_STEPS,
+  CheckoutStepId,
+  furthestStep,
+  isStepValid,
+  stepIndex,
+  toCheckoutStep,
+} from '../../forms/checkout-progress';
 import { describeOrderError } from '../../order-error-message';
 
-export const CHECKOUT_DRAFT_KEY = 'checkout-draft';
 const DRAFT_SAVE_DEBOUNCE_MS = 400;
 
 interface FulfilmentOption {
@@ -83,12 +99,20 @@ export interface CheckoutViewModel {
   readonly status: LoadStatus;
   readonly isPlacing: boolean;
   readonly fulfilmentType: FulfilmentType;
+  readonly step: CheckoutStepId;
   readonly steps: readonly CheckoutStep[];
+  /** What was entered so far, for the review step. */
+  readonly details: CheckoutDetails | null;
+  /** Label of the button that leaves this step. */
+  readonly submitLabel: string;
   readonly content: CheckoutContent | null;
   readonly pickup: PickupView | null;
 }
 
-/** Checkout (journey steps 10–14): details, delivery or pickup, payment, review and place order. */
+/**
+ * Checkout (journey steps 10–14), one page per step: details, delivery or pickup, payment, review and
+ * place order. The step comes from the URL (`/checkout/<step>`); the form lives across all of them.
+ */
 @Component({
   selector: 'app-checkout-page',
   standalone: true,
@@ -107,6 +131,7 @@ export interface CheckoutViewModel {
     FieldErrorPipe,
     MoneyPipe,
     StickyActionBarComponent,
+    CheckoutEntriesComponent,
     CheckoutStepsComponent,
     CheckoutReviewComponent,
     FormFieldComponent,
@@ -122,6 +147,7 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
   private readonly orders = inject(OrderStore);
   private readonly storage = inject(StorageService);
   private readonly notifications = inject(NotificationService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly clock = inject(CLOCK);
   private readonly locale = inject(LOCALE_ID);
@@ -130,6 +156,13 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   /** Re-computes pickup times (e.g. after the chosen one has passed). */
   private readonly refreshSlots$ = new BehaviorSubject<void>(undefined);
+  private readonly step$ = new BehaviorSubject<CheckoutStepId>('details');
+  /** Steps the customer tried to leave: every invalid field on them shows its error. */
+  private readonly attempted = new Set<CheckoutStepId>();
+  /** Index of the furthest step opened so far. */
+  private furthestVisited = 0;
+  /** Changing an answer from the review: "continue" returns there, not to the next step. */
+  private editing = false;
 
   readonly form = createCheckoutForm(inject(NonNullableFormBuilder));
   /** Stable control references for the template. */
@@ -139,6 +172,7 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
     ...this.form.controls.pickup.controls,
     fulfilmentType: this.form.controls.fulfilmentType,
   };
+  readonly titles = CHECKOUT_STEP_TITLES;
   readonly messages = CHECKOUT_MESSAGES;
   readonly limits = CHECKOUT_LIMITS;
   readonly skeletons = [0, 1];
@@ -146,9 +180,7 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
     { label: 'Delivery', value: 'delivery', icon: 'pi pi-truck' },
     { label: 'Pickup', value: 'pickup', icon: 'pi pi-shopping-bag' },
   ];
-  /** Set by the first submit attempt: from then on, every invalid field shows its error. */
-  submitted = false;
-  /** Announced to screen readers when a submit attempt finds errors. */
+  /** Announced to screen readers when an attempt to continue finds errors. */
   errorAnnouncement = '';
 
   private readonly pickupView$: Observable<PickupView> = combineLatest([
@@ -159,35 +191,53 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
-  private readonly steps$: Observable<readonly CheckoutStep[]> = this.form.statusChanges.pipe(
-    startWith(this.form.status),
-    map(() => this.toSteps()),
+  private readonly progress$ = combineLatest([
+    this.step$,
+    this.form.statusChanges.pipe(startWith(this.form.status)),
+  ]).pipe(
+    map(([step]) => ({
+      step,
+      steps: this.toSteps(step),
+      details: step === 'review' ? toCheckoutDetails(this.form.getRawValue()) : null,
+      submitLabel: this.submitLabel(step),
+    })),
   );
 
   readonly vm$: Observable<CheckoutViewModel> = combineLatest([
     this.menu.status$,
     this.orders.isPlacing$,
     this.cart.fulfilmentType$,
-    this.steps$,
+    this.progress$,
     combineLatest([this.cart.lineViews$, this.cart.pricing$, this.menu.restaurant$]).pipe(
       map(([lines, pricing, restaurant]) => ({ lines, pricing, restaurant })),
       startWith(null),
     ),
     this.pickupView$.pipe(startWith(null)),
   ]).pipe(
-    map(([status, isPlacing, fulfilmentType, steps, content, pickup]) => ({
+    map(([status, isPlacing, fulfilmentType, progress, content, pickup]) => ({
+      ...progress,
       status,
       isPlacing,
       fulfilmentType,
-      steps,
       content,
       pickup,
     })),
   );
 
+  get submitted(): boolean {
+    return this.attempted.has(this.step$.value);
+  }
+
   ngOnInit(): void {
     this.restoreDraft();
     this.syncFulfilmentType();
+
+    this.route.paramMap
+      .pipe(
+        map((params) => toCheckoutStep(params.get('step')) ?? 'details'),
+        takeUntil(this.destroy$),
+      )
+      .subscribe((step) => this.showStep(step));
 
     this.c.when.valueChanges
       .pipe(takeUntil(this.destroy$))
@@ -201,12 +251,12 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
       if (this.c.slot.value && !pickup.slotValues.has(this.c.slot.value)) {
         this.c.slot.setValue('');
       }
+      this.returnToIncompleteStep();
     });
 
-    // Keep a draft, so a reload or a detour to the menu does not lose what was typed.
     this.form.valueChanges
       .pipe(debounceTime(DRAFT_SAVE_DEBOUNCE_MS), takeUntil(this.destroy$))
-      .subscribe(() => this.storage.write(CHECKOUT_DRAFT_KEY, this.form.getRawValue()));
+      .subscribe(() => this.saveDraft());
   }
 
   ngOnDestroy(): void {
@@ -214,17 +264,53 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  /** The main button (and Enter in a field): on to the next step, or place the order from the last. */
+  submit(): void {
+    const step = this.step$.value;
+    if (step === 'review') {
+      this.placeOrder();
+      return;
+    }
+    this.attempted.add(step);
+    if (!isStepValid(this.form, step)) {
+      this.reportErrors();
+      return;
+    }
+    this.goToStep(this.editing ? 'review' : CHECKOUT_STEPS[stepIndex(step) + 1]);
+  }
+
+  goToStep(step: CheckoutStepId): void {
+    this.saveDraft(); // the route guard checks the earlier steps against it
+    void this.router.navigate(['/checkout', step]);
+  }
+
+  /** "Edit" on the review. */
+  editStep(step: CheckoutStepId): void {
+    this.editing = true;
+    this.goToStep(step);
+  }
+
+  /**
+   * One step back (the cart before the first), or to the review while editing from there. Not the
+   * browser history: after jumping between steps, its last entry may be a later step.
+   */
+  goBack(): void {
+    const index = stepIndex(this.step$.value);
+    const previous = this.editing ? 'review' : CHECKOUT_STEPS[index - 1];
+    this.saveDraft();
+    void this.router.navigate(previous ? ['/checkout', previous] : ['/cart'], {
+      replaceUrl: true,
+    });
+  }
+
   placeOrder(): void {
     if (this.orders.isPlacingNow) {
       return; // double-submit protection (the store rejects it too)
     }
-    this.submitted = true;
     if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      this.reportErrors();
+      this.returnToIncompleteStep();
       return;
     }
-    this.errorAnnouncement = '';
     this.orders
       .placeOrder(toCheckoutDetails(this.form.getRawValue()))
       .pipe(takeUntil(this.destroy$))
@@ -238,16 +324,6 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
       });
   }
 
-  /** Step indicator: scroll to the section and move the reading position to its heading. */
-  goToSection(id: string): void {
-    const section = this.document.getElementById(id);
-    const reduceMotion = this.document.defaultView?.matchMedia?.(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    section?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    section?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
-  }
-
   retry(): void {
     this.menu.load();
   }
@@ -258,6 +334,28 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
 
   trackByIndex(index: number): number {
     return index;
+  }
+
+  private showStep(step: CheckoutStepId): void {
+    this.furthestVisited = Math.max(this.furthestVisited, stepIndex(step));
+    if (step === 'review') {
+      this.editing = false;
+    }
+    this.errorAnnouncement = '';
+    this.step$.next(step);
+  }
+
+  /** An earlier answer stopped being valid (e.g. the pickup time has passed): ask for it again. */
+  private returnToIncompleteStep(): void {
+    const step = furthestStep(this.form);
+    if (stepIndex(step) < stepIndex(this.step$.value)) {
+      this.attempted.add(step);
+      this.editStep(step);
+    }
+  }
+
+  private saveDraft(): void {
+    this.storage.write(CHECKOUT_DRAFT_KEY, this.form.getRawValue());
   }
 
   private restoreDraft(): void {
@@ -310,21 +408,29 @@ export class CheckoutPageComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
   }
 
-  private toSteps(): CheckoutStep[] {
-    const { customer, address, pickup, fulfilmentType } = this.form.controls;
-    const isDelivery = fulfilmentType.value === 'delivery';
-    const detailsDone = customer.valid;
-    const fulfilmentDone = isDelivery ? address.valid : pickup.valid;
-    return [
-      { id: 'checkout-details', label: 'Details', complete: detailsDone },
-      {
-        id: 'checkout-fulfilment',
-        label: isDelivery ? 'Delivery' : 'Pickup',
-        complete: fulfilmentDone,
-      },
-      { id: 'checkout-payment', label: 'Payment', complete: detailsDone && fulfilmentDone },
-      { id: 'checkout-review', label: 'Review', complete: false },
-    ];
+  private submitLabel(step: CheckoutStepId): string {
+    if (step === 'review') {
+      return 'Place order';
+    }
+    return this.editing ? 'Save and review' : 'Continue';
+  }
+
+  private toSteps(current: CheckoutStepId): CheckoutStep[] {
+    const isDelivery = this.form.controls.fulfilmentType.value === 'delivery';
+    const labels: Readonly<Record<CheckoutStepId, string>> = {
+      details: 'Details',
+      fulfilment: isDelivery ? 'Delivery' : 'Pickup',
+      payment: 'Payment',
+      review: 'Review',
+    };
+    const furthest = Math.min(this.furthestVisited, stepIndex(furthestStep(this.form)));
+    return CHECKOUT_STEPS.map((id, index) => ({
+      id,
+      label: labels[id],
+      current: id === current,
+      complete: index < this.furthestVisited && isStepValid(this.form, id),
+      reachable: index <= furthest,
+    }));
   }
 
   private toPickupView(restaurant: Restaurant): PickupView {
