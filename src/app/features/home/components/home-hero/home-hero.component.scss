@@ -1,12 +1,10 @@
 @use 'abstracts' as *;
 
-// Hero palette: ink buttons, a warm yellow highlight, an orange dish card and a dark stone backdrop.
+// Hero palette: ink buttons, a warm yellow highlight, a yellow dish card and a dark stone backdrop.
 :host {
   --hero-ink: #111111;
   --hero-yellow: #ffc94a;
   --hero-yellow-soft: #ffe9b0;
-  --hero-orange-top: #f6951f;
-  --hero-orange-bottom: #d65f07;
   --hero-stone: #2e2f36;
 
   display: block;
@@ -313,7 +311,7 @@
   }
 }
 
-// The orange card tucks under the bowl, so only its lower part shows. The plate is square, so a
+// The yellow card tucks under the bowl, so only its lower part shows. The plate is square, so a
 // percentage top padding (relative to its width) starts the card's text just below the bowl.
 .hero__card {
   position: absolute;
@@ -331,9 +329,9 @@
   }
   padding: calc(40% + var(--space-3)) var(--space-5) var(--space-5);
   border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-lg);
-  background: linear-gradient(180deg, var(--hero-orange-top), var(--hero-orange-bottom));
-  box-shadow: 0 18px 30px rgba(214, 95, 7, 0.35);
-  color: #ffffff;
+  background: var(--color-highlight);
+  box-shadow: var(--shadow-lg);
+  color: var(--hero-ink);
 }
 
 .hero__card-row {
@@ -371,6 +369,7 @@
   border: 1.5px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius-pill);
   background: var(--hero-ink);
+  color: #ffffff;
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   white-space: nowrap;

@@ -177,14 +177,14 @@
   display: flex;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 1.5px solid var(--color-brand);
+  border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-lg);
-  background: var(--color-brand-soft);
+  background: var(--color-surface);
 }
 
 .payment__icon {
   margin-top: 0.2em;
-  color: var(--color-brand-text);
+  color: var(--color-primary);
   font-size: var(--font-size-lg);
 }
 
