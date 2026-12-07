@@ -6,7 +6,7 @@ A modern, **mobile-first** restaurant ordering Progressive Web App built with **
 Customers can browse the menu, search dishes, manage a cart, choose delivery or pickup, and place an order.
 No backend is needed: data comes from mock JSON and state persists in LocalStorage.
 
-> **Live demo:** <https://web-production-05fc44be.up.railway.app>
+> **Live demo:** <https://restaurant-ordering-pwa.up.railway.app>
 
 "Ember & Thyme" is a fictional restaurant used for demonstration.
 
@@ -122,7 +122,7 @@ The app runs on [Railway](https://railway.com) from the [`Dockerfile`](Dockerfil
 [`railway.json`](railway.json) selects the Dockerfile and a health check on `/`; Railway sets `PORT` and
 provides HTTPS.
 
-The live site is <https://web-production-05fc44be.up.railway.app>. To deploy the current folder with the
+The live site is <https://restaurant-ordering-pwa.up.railway.app>. To deploy the current folder with the
 [Railway CLI](https://docs.railway.com/guides/cli):
 
 ```bash
