@@ -8,11 +8,13 @@ import {
   Output,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { BrandLogoComponent } from '@core/layout/brand-logo/brand-logo.component';
 import { formatBadgeCount } from '@core/layout/navigation';
 import { MenuItem, Restaurant } from '@domain/models';
 
 import { CategoryChipView } from '../category-chips/category-chips.component';
 import { FoodTileComponent } from '../food-tile/food-tile.component';
+import { OpenStatusComponent } from '../open-status/open-status.component';
 
 export interface FoodTileView {
   readonly item: MenuItem;
@@ -23,13 +25,22 @@ export interface FoodTileView {
 const EAGER_TILES = 2;
 
 /**
- * Phone and tablet home page: location and cart in a soft gradient header, a greeting, search,
- * round category shortcuts, then a sheet with a two-column grid of popular dishes.
+ * Phone and tablet home page: logo, location (opens the restaurant details) and cart in a soft gradient
+ * header, a greeting, whether the restaurant is open, search, round category shortcuts, then a sheet
+ * with a two-column grid of popular dishes.
  */
 @Component({
   selector: 'app-mobile-home',
   standalone: true,
-  imports: [NgFor, NgIf, NgOptimizedImage, RouterLink, FoodTileComponent],
+  imports: [
+    NgFor,
+    NgIf,
+    NgOptimizedImage,
+    RouterLink,
+    BrandLogoComponent,
+    FoodTileComponent,
+    OpenStatusComponent,
+  ],
   templateUrl: './mobile-home.component.html',
   styleUrls: ['./mobile-home.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -9,9 +9,15 @@
 
 .shell__main {
   flex: 1;
-  // Start the footer below the fold, so it does not jump (CLS) when lazy content arrives.
-  min-height: 100vh;
-  min-height: 100dvh;
+  // Keep the end of the page clear of the floating bottom navigation and any sticky action bar.
+  padding-bottom: calc(var(--app-bottom-offset) + var(--sticky-bar-space) + var(--space-4));
+
+  @include respond-to('lg') {
+    // Start the footer below the fold, so it does not jump (CLS) when lazy content arrives.
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: 0;
+  }
 }
 
 // Gentle entrance for each routed page after the first (see ShellComponent).
@@ -23,10 +29,14 @@
   }
 }
 
-// Keep the footer clear of the fixed bottom navigation and any sticky action bar (both are 0 on
-// large screens).
+// Phones and tablets feel like an app, without a website footer: its links are in the bottom
+// navigation and on the restaurant info page (/info).
 .shell__footer {
-  padding-bottom: calc(var(--app-bottom-offset) + var(--sticky-bar-space));
+  display: none;
+
+  @include respond-to('lg') {
+    display: block;
+  }
 }
 
 @keyframes shell-page-in {

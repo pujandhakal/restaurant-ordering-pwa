@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.hours {
+  margin: 0;
+}
+
+.hours__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+
+  dt {
+    flex: none;
+    font-weight: var(--font-weight-medium);
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: var(--space-1);
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+}
+
+// Several shifts wrap between them, never inside "11:00 AM – 10:00 PM".
+.hours__shift {
+  white-space: nowrap;
+}

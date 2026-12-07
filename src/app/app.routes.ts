@@ -34,6 +34,12 @@ export const APP_ROUTES: Routes = [
       import('@features/order-confirmation/order-confirmation.routes').then((m) => m.ORDER_ROUTES),
   },
   {
+    path: 'info',
+    title: 'Restaurant info',
+    loadComponent: () =>
+      import('@features/home/pages/info-page/info-page.component').then((m) => m.InfoPageComponent),
+  },
+  {
     path: 'credits',
     loadChildren: () => import('@features/credits/credits.routes').then((m) => m.CREDITS_ROUTES),
   },

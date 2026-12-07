@@ -43,7 +43,7 @@
 
       <app-empty-state
         *ngIf="menu.resultCount === 0; else results"
-        icon="pi-search"
+        illustration="search"
         [heading]="menu.unknownCategory ? 'That category does not exist' : 'No dishes match'"
         [message]="
           vm.query.term
@@ -99,7 +99,7 @@
     <ng-template #notLoaded>
       <app-empty-state
         *ngIf="vm.status === 'error'; else loading"
-        icon="pi-wifi"
+        illustration="offline"
         heading="We couldn't load the menu"
         message="Check your connection and try again."
         data-testid="menu-error"

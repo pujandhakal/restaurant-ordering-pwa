@@ -30,7 +30,7 @@
   align-items: flex-start;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
-  background: var(--color-brand-soft);
+  background: var(--color-surface-sunken);
 
   p {
     margin: 0;
@@ -39,7 +39,7 @@
 
   .pi {
     margin-top: 0.2em;
-    color: var(--color-brand-text);
+    color: var(--color-primary);
   }
 }
 

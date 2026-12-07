@@ -2,6 +2,7 @@ import { NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 import { formatBadgeCount, NavItem, trackByPath } from '../navigation';
 
 /**
@@ -11,7 +12,7 @@ import { formatBadgeCount, NavItem, trackByPath } from '../navigation';
 @Component({
   selector: 'app-top-bar',
   standalone: true,
-  imports: [NgFor, NgIf, RouterLink, RouterLinkActive],
+  imports: [NgFor, NgIf, RouterLink, RouterLinkActive, BrandLogoComponent],
   templateUrl: './top-bar.component.html',
   styleUrls: ['./top-bar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

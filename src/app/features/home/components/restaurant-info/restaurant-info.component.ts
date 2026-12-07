@@ -1,61 +1,28 @@
-import { FormStyle, getLocaleDayNames, NgFor, NgIf, TranslationWidth } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  Input,
-  LOCALE_ID,
-  OnChanges,
-} from '@angular/core';
+import { NgIf } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Restaurant } from '@domain/models';
-import { groupOpeningHours, Shift } from '@domain/utils/opening-hours';
 import { MoneyPipe } from '@shared/pipes/money.pipe';
-import { TimeOfDayPipe } from '@shared/pipes/time-of-day.pipe';
-import { formatDays } from '@shared/utils/format-days';
 
-interface HoursRow {
-  readonly days: string;
-  readonly shifts: readonly Shift[];
-}
+import { toTelHref } from '../../utils/tel-href';
+import { OpeningHoursComponent } from '../opening-hours/opening-hours.component';
 
-/** Address, opening hours, delivery and pickup facts, and contact details. */
+/**
+ * Address, opening hours, delivery and pickup facts, and contact details, at the end of the desktop
+ * home page. Phones and tablets have a page for this instead (InfoPageComponent).
+ */
 @Component({
   selector: 'app-restaurant-info',
   standalone: true,
-  imports: [NgFor, NgIf, RouterLink, MoneyPipe, TimeOfDayPipe],
+  imports: [NgIf, RouterLink, MoneyPipe, OpeningHoursComponent],
   templateUrl: './restaurant-info.component.html',
   styleUrls: ['./restaurant-info.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RestaurantInfoComponent implements OnChanges {
+export class RestaurantInfoComponent {
   @Input() restaurant!: Restaurant;
 
-  hoursRows: readonly HoursRow[] = [];
-
-  private readonly dayNames = getLocaleDayNames(
-    inject(LOCALE_ID),
-    FormStyle.Format,
-    TranslationWidth.Abbreviated,
-  );
-
-  /** `tel:` URI with only the characters a dialler understands. */
   get phoneHref(): string {
-    return `tel:${this.restaurant.phone.replace(/[^\d+]/g, '')}`;
-  }
-
-  ngOnChanges(): void {
-    this.hoursRows = groupOpeningHours(this.restaurant.openingHours).map((group) => ({
-      days: formatDays(group.days, this.dayNames),
-      shifts: group.shifts,
-    }));
-  }
-
-  trackByDays(_index: number, row: HoursRow): string {
-    return row.days;
-  }
-
-  trackByShift(_index: number, shift: Shift): string {
-    return shift.opens;
+    return toTelHref(this.restaurant.phone);
   }
 }

@@ -14,7 +14,20 @@ test('a customer finds dishes, fills a cart and places a delivery order @smoke',
   await test.step('1–2 home: restaurant details and opening hours', async () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Ember & Thyme');
-    await expect(page.getByTestId('opening-hours')).toBeAttached();
+    const location = page.getByTestId('home-location');
+    if (await location.isVisible()) {
+      // Phones: the details are on their own page, opened from the location.
+      await expect(page.getByTestId('open-status')).toContainText('Open until 10:00 PM');
+      await expect(page.getByRole('contentinfo')).toBeHidden();
+      await location.click();
+      await expect(page).toHaveURL(/\/info$/);
+      await expect(page.getByTestId('opening-hours')).toContainText('11:00 AM – 10:00 PM');
+      await expect(page.getByTestId('info-credits')).toBeVisible();
+      await page.getByTestId('info-back').click();
+      await expect(page).toHaveURL(/\/$/);
+    } else {
+      await expect(page.getByTestId('opening-hours')).toBeAttached();
+    }
     await page.getByTestId('hero-order-now').click();
     await expect(page).toHaveURL(/\/menu/);
   });

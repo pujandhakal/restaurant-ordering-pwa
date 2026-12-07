@@ -10,7 +10,7 @@ import { ButtonModule } from 'primeng/button';
   template: `
     <div class="container">
       <app-empty-state
-        icon="pi-compass"
+        illustration="not-found"
         heading="We couldn't find that page"
         message="The link may be broken, or the page may have moved. Let's get you back to something tasty."
         [headingLevel]="1"

@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.status {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+// On narrow phones the line wraps between facts, not inside one.
+.status__part {
+  white-space: nowrap;
+}
+
+.status__part--strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}

@@ -1,0 +1,23 @@
+<p *ngIf="status" class="status" data-testid="open-status">
+  <span *ngIf="status.isOpen; else closed">
+    <span class="status__part status__part--strong"
+      >Open until {{ status.closesAt | timeOfDay }}</span
+    >
+    <ng-container *ngIf="showDelivery">
+      ·
+      <span class="status__part"
+        >{{ restaurant.deliveryMinutes.min }}–{{ restaurant.deliveryMinutes.max }} min</span
+      >
+      · <span class="status__part">{{ restaurant.fees.deliveryFeeMinor | money }} delivery</span>
+    </ng-container>
+  </span>
+  <ng-template #closed>
+    <span>
+      <span class="status__part status__part--strong">Closed</span>
+      <ng-container *ngIf="status.opensAt">
+        · <span class="status__part">opens {{ status.opensAt | timeOfDay }}</span> ·
+        <span class="status__part">order ahead</span>
+      </ng-container>
+    </span>
+  </ng-template>
+</p>

@@ -1,0 +1,114 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.info {
+  @include container;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 40rem;
+  padding-top: var(--space-2);
+
+  @include respond-to('lg') {
+    padding-top: var(--space-8);
+  }
+}
+
+.info__back {
+  align-self: flex-start;
+  margin-left: calc(var(--space-3) * -1);
+}
+
+.info__title {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+}
+
+.info__call {
+  justify-content: center;
+  min-height: 3.25rem;
+  margin-block: var(--space-2);
+  text-decoration: none;
+
+  // PrimeNG stretches the label, which would leave the icon alone at the edge of a wide button.
+  ::ng-deep .p-button-label {
+    flex: none;
+  }
+}
+
+.info__card {
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-sunken);
+}
+
+.info__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-base);
+}
+
+.info__address {
+  color: var(--color-text-muted);
+  font-style: normal;
+}
+
+.info__facts {
+  margin: 0;
+}
+
+.info__fact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-1);
+
+  dt {
+    flex: none;
+    font-weight: var(--font-weight-medium);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-text-muted);
+    text-align: end;
+  }
+}
+
+.info__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  padding-block: var(--space-2);
+  color: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+
+  .pi {
+    color: var(--color-text-subtle);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.info__notice {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.info__loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

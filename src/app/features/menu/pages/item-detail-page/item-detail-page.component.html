@@ -116,7 +116,7 @@
     <ng-template #notReady>
       <app-empty-state
         *ngIf="vm.detail === null"
-        icon="pi-compass"
+        illustration="dish"
         heading="We couldn't find that dish"
         message="It may have been removed from the menu."
         [headingLevel]="1"
@@ -127,7 +127,7 @@
 
       <app-empty-state
         *ngIf="vm.detail === undefined && vm.status === 'error'"
-        icon="pi-wifi"
+        illustration="offline"
         heading="We couldn't load the menu"
         message="Check your connection and try again."
         [headingLevel]="1"

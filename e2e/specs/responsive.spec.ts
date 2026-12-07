@@ -20,7 +20,7 @@ const VIEWPORTS = [
   { width: 1180, height: 820 },
 ];
 
-const PAGES = ['/', '/menu', '/menu/margherita', '/cart', '/checkout', '/orders'];
+const PAGES = ['/', '/menu', '/menu/margherita', '/cart', '/checkout', '/orders', '/info'];
 
 /**
  * Minimum target size, in CSS px, for controls (inline text links are exempt). Touch layouts

@@ -4,7 +4,10 @@ import { RouterLink } from '@angular/router';
 import { APP_CONFIG } from '../../config/app-config';
 import { CLOCK } from '../../config/platform.tokens';
 
-/** Site-wide footer: copyright, the fictional-business notice, past orders and the (licence-required) image credits. */
+/**
+ * Desktop footer: copyright, the fictional-business notice, past orders and the (licence-required)
+ * image credits. Phones and tablets have the last three in the bottom navigation and on /info.
+ */
 @Component({
   selector: 'app-site-footer',
   standalone: true,

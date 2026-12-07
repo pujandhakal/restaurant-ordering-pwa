@@ -5,7 +5,7 @@
     <ng-container *ngIf="vm.content as content; else notLoaded">
       <app-empty-state
         *ngIf="content.lines.length === 0; else checkout"
-        icon="pi-shopping-bag"
+        illustration="cart"
         heading="Your cart is empty"
         message="Add a few dishes from the menu before checking out."
         data-testid="checkout-empty"
@@ -340,7 +340,7 @@
     <ng-template #notLoaded>
       <app-empty-state
         *ngIf="vm.status === 'error'; else loading"
-        icon="pi-wifi"
+        illustration="offline"
         heading="We couldn't load checkout"
         message="Prices come from the menu, which didn't load. Check your connection and try again."
         data-testid="checkout-error"

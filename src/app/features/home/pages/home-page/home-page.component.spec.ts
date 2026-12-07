@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
+import { CLOCK } from '@core/config/platform.tokens';
 import { NotificationService } from '@core/services/notification.service';
 import { BROWSER_STORAGE } from '@core/services/storage.service';
 import { ViewportService } from '@core/services/viewport.service';
@@ -35,6 +36,8 @@ describe('HomePageComponent', () => {
         { provide: BROWSER_STORAGE, useValue: new FakeStorage() },
         { provide: NotificationService, useValue: notifications },
         { provide: ViewportService, useValue: { isDesktop$ } },
+        // Monday lunchtime: inside the fixture's Monday 11:00–22:00 hours.
+        { provide: CLOCK, useValue: () => new Date(2026, 11, 7, 12, 30) },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(HomePageComponent);
@@ -158,6 +161,22 @@ describe('HomePageComponent', () => {
       expect(el().querySelector('h1')?.textContent).toContain('Test Kitchen');
       expect(query('hero-order-now')?.getAttribute('href')).toBe('/menu');
       expect(query('category-chip-drinks')?.getAttribute('href')).toBe('/menu?category=drinks');
+    });
+
+    it('should say whether the restaurant is open, with the delivery time and fee', () => {
+      loadCatalog();
+
+      const status = query('open-status')?.textContent;
+      expect(status).toContain('Open until 10:00 PM');
+      expect(status).toContain('30–40 min');
+      expect(status).toContain('$2.99 delivery');
+    });
+
+    it('should link to the restaurant details instead of listing them', () => {
+      loadCatalog();
+
+      expect(query('home-location')?.getAttribute('href')).toBe('/info');
+      expect(el().querySelector('app-restaurant-info')).toBeNull();
     });
 
     it('should show an even number of popular dishes and add one from its bag button', () => {

@@ -31,6 +31,7 @@ test.describe('accessibility (axe, WCAG 2.1 AA)', () => {
     '/menu/margherita',
     '/cart',
     '/orders',
+    '/info',
     '/nope',
   ]) {
     test(`${path} has no violations`, async ({ page }) => {

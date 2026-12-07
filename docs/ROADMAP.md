@@ -112,15 +112,16 @@ The full folder tree and import rules are in [`engineering_requirement.md` §4](
 
 ### 3.2 Routes
 
-| Path                           | Feature            | Guard               | Notes                                                                         |
-| ------------------------------ | ------------------ | ------------------- | ----------------------------------------------------------------------------- |
-| `/`                            | home               | none                | Landing page                                                                  |
-| `/menu`                        | menu               | none                | `?category=<slug>&q=<term>` are URL-synced (shareable, back-button safe)      |
-| `/menu/:itemSlug`              | menu (item detail) | resolver            | Deep-linkable; renders as a full page on mobile, dialog-like panel on desktop |
-| `/cart`                        | cart               | none                | Empty state when cart has no items                                            |
-| `/checkout`                    | checkout           | `cartNotEmptyGuard` | Redirects to `/cart` when the cart is empty                                   |
-| `/order-confirmation/:orderId` | order-confirmation | `orderExistsGuard`  | Reads the placed order from storage                                           |
-| `**`                           | not-found          | none                | 404 page with link home                                                       |
+| Path                           | Feature            | Guard               | Notes                                                                                                       |
+| ------------------------------ | ------------------ | ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `/`                            | home               | none                | Landing page                                                                                                |
+| `/menu`                        | menu               | none                | `?category=<slug>&q=<term>` are URL-synced (shareable, back-button safe)                                    |
+| `/menu/:itemSlug`              | menu (item detail) | resolver            | Deep-linkable; renders as a full page on mobile, dialog-like panel on desktop                               |
+| `/cart`                        | cart               | none                | Empty state when cart has no items                                                                          |
+| `/info`                        | home               | none                | Address, hours, delivery facts, call button, image credits. Opened from the location on the phone home page |
+| `/checkout`                    | checkout           | `cartNotEmptyGuard` | Redirects to `/cart` when the cart is empty                                                                 |
+| `/order-confirmation/:orderId` | order-confirmation | `orderExistsGuard`  | Reads the placed order from storage                                                                         |
+| `**`                           | not-found          | none                | 404 page with link home                                                                                     |
 
 ### 3.3 Data flow
 
@@ -433,15 +434,15 @@ Results and evidence: [`docs/QA_REPORT.md`](QA_REPORT.md).
 These were open decisions. They now have **dummy values** so work can continue. Each one is a single
 config/data change (`APP_CONFIG` or `assets/data/restaurant.json`) and can be revised at any time.
 
-| #   | Decision                 | Placeholder value                                                                                                          | Where it lives                            |
-| --- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 1   | Restaurant brand         | **Ember & Thyme**, a fictional wood-fired kitchen (pizza, burgers, bowls, sides, desserts, drinks). Brand colour `#c2410c` | `restaurant.json`, manifest, `index.html` |
-| 2   | Currency & locale        | **USD**, `en-US`                                                                                                           | `APP_CONFIG`                              |
-| 3   | Tax & fees               | Tax **8 %** · delivery fee **$2.99** · free delivery from **$35.00** · minimum order **$10.00** · pickup fee $0            | `restaurant.json` (minor units)           |
-| 4   | Hosting                  | **Railway** (ADR-0005; Netlify in ADR-0004 superseded)                                                                     | `Dockerfile`, `railway.json`              |
-| 5   | Item detail presentation | Full page on mobile/tablet, centred panel layout on `lg+` (same route `/menu/:itemSlug`)                                   | `features/menu`                           |
-| 6   | Restaurant timings       | Prep 15–20 min (pickup), delivery 30–40 min; open daily 11:00–22:00                                                        | `restaurant.json`                         |
-| 7   | Food imagery             | **Licensed stock photos** (CC0 / CC BY via Openverse), one per item + hero; replace with the restaurant's own photos later | `assets/images`, `IMAGE_CREDITS.md`       |
+| #   | Decision                 | Placeholder value                                                                                                                | Where it lives                            |
+| --- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 1   | Restaurant brand         | **Ember & Thyme**, a fictional wood-fired kitchen (pizza, burgers, bowls, sides, desserts, drinks). Brand colour `#111111` (ink) | `restaurant.json`, manifest, `index.html` |
+| 2   | Currency & locale        | **USD**, `en-US`                                                                                                                 | `APP_CONFIG`                              |
+| 3   | Tax & fees               | Tax **8 %** · delivery fee **$2.99** · free delivery from **$35.00** · minimum order **$10.00** · pickup fee $0                  | `restaurant.json` (minor units)           |
+| 4   | Hosting                  | **Railway** (ADR-0005; Netlify in ADR-0004 superseded)                                                                           | `Dockerfile`, `railway.json`              |
+| 5   | Item detail presentation | Full page on mobile/tablet, centred panel layout on `lg+` (same route `/menu/:itemSlug`)                                         | `features/menu`                           |
+| 6   | Restaurant timings       | Prep 15–20 min (pickup), delivery 30–40 min; open daily 11:00–22:00                                                              | `restaurant.json`                         |
+| 7   | Food imagery             | **Licensed stock photos** (CC0 / CC BY via Openverse), one per item + hero; replace with the restaurant's own photos later       | `assets/images`, `IMAGE_CREDITS.md`       |
 
 ## 9. Stretch Goals (only after M5)
 

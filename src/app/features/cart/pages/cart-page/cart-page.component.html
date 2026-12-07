@@ -4,7 +4,7 @@
 
     <app-empty-state
       *ngIf="vm.isEmpty; else notEmpty"
-      icon="pi-shopping-bag"
+      illustration="cart"
       heading="Your cart is empty"
       message="Add a few dishes from the menu and they will appear here."
       data-testid="cart-empty"
@@ -109,7 +109,7 @@
     <ng-template #notLoaded>
       <app-empty-state
         *ngIf="vm.status === 'error'; else loading"
-        icon="pi-wifi"
+        illustration="offline"
         heading="We couldn't load your cart"
         message="Prices come from the menu, which didn't load. Check your connection and try again."
         data-testid="cart-error"

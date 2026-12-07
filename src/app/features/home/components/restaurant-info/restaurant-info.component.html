@@ -14,18 +14,7 @@
 
     <div class="info__block">
       <h3 class="info__heading"><i class="pi pi-clock" aria-hidden="true"></i>Opening hours</h3>
-      <dl class="info__hours" data-testid="opening-hours">
-        <div *ngFor="let row of hoursRows; trackBy: trackByDays" class="info__hours-row">
-          <dt>{{ row.days }}</dt>
-          <dd *ngIf="row.shifts.length > 0; else closed">
-            <span *ngFor="let shift of row.shifts; trackBy: trackByShift; let last = last">
-              {{ shift.opens | timeOfDay }} – {{ shift.closes | timeOfDay
-              }}<ng-container *ngIf="!last">, </ng-container>
-            </span>
-          </dd>
-          <ng-template #closed><dd>Closed</dd></ng-template>
-        </div>
-      </dl>
+      <app-opening-hours [hours]="restaurant.openingHours"></app-opening-hours>
     </div>
 
     <div class="info__block">

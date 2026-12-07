@@ -8,7 +8,7 @@ import { EmptyStateComponent } from './empty-state.component';
   imports: [EmptyStateComponent],
   template: `
     <app-empty-state
-      icon="pi-shopping-bag"
+      illustration="cart"
       heading="Your cart is empty"
       [message]="message"
       [headingLevel]="1"
@@ -31,7 +31,7 @@ describe('EmptyStateComponent', () => {
     expect(heading?.textContent).toBe('Your cart is empty');
     expect(heading?.getAttribute('aria-level')).toBe('1');
     expect(host.querySelector('.empty-state__message')?.textContent).toBe('Add something tasty.');
-    expect(host.querySelector('.pi-shopping-bag')).not.toBeNull();
+    expect(host.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
     expect(host.querySelector('button.action')).not.toBeNull();
   });
 

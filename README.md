@@ -26,7 +26,8 @@ No backend is needed: data comes from mock JSON and state persists in LocalStora
 
 The whole user journey from the brief (15 steps), on phones first and on every screen size:
 
-- **Home:** restaurant details, live "open now" status and opening hours, popular dishes, install card.
+- **Home:** popular dishes, categories and search, install card. Phones show live opening status with the delivery time and fee, and
+  a restaurant info page (hours, address, call button) one tap away; desktops show the details on the page.
 - **Menu:** category tabs, debounced search over names, descriptions, tags and categories (matches highlighted), filters kept in the
   URL (shareable, back button works), dietary badges, sold-out state, item pages with quantity and a note.
 - **Cart:** quantity steppers, remove with **Undo**, order summary (subtotal, 8 % tax, delivery fee, free

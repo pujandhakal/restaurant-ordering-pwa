@@ -1,8 +1,9 @@
-import { AsyncPipe, Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { AsyncPipe, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { APP_CONFIG } from '@core/config/app-config';
+import { BackNavigationService } from '@core/services/back-navigation.service';
 import { HapticsService } from '@core/services/haptics.service';
 import { NotificationService } from '@core/services/notification.service';
 import { Category, MenuItem } from '@domain/models';
@@ -54,8 +55,7 @@ export interface ItemDetailViewModel {
 })
 export class ItemDetailPageComponent {
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
-  private readonly location = inject(Location);
+  private readonly navigation = inject(BackNavigationService);
   private readonly menu = inject(MenuStore);
   private readonly cart = inject(CartStore);
   private readonly notifications = inject(NotificationService);
@@ -121,13 +121,7 @@ export class ItemDetailPageComponent {
     this.goBack();
   }
 
-  /** Returns to where the customer came from in the app, or to the menu after a direct visit. */
   goBack(): void {
-    const state = this.location.getState() as { navigationId?: number } | null;
-    if ((state?.navigationId ?? 1) > 1) {
-      this.location.back();
-    } else {
-      void this.router.navigate(['/menu']);
-    }
+    this.navigation.back('/menu');
   }
 }

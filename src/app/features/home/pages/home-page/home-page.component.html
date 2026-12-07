@@ -13,11 +13,6 @@
 
         <div class="home__body">
           <app-install-card class="home__section"></app-install-card>
-          <app-restaurant-info
-            id="visit"
-            class="home__section"
-            [restaurant]="home.restaurant"
-          ></app-restaurant-info>
         </div>
       </ng-container>
 
@@ -76,7 +71,7 @@
       <div class="home__body">
         <app-empty-state
           *ngIf="vm.status === 'error'; else loading"
-          icon="pi-wifi"
+          illustration="offline"
           heading="We couldn't load the menu"
           message="Check your connection and try again."
           [headingLevel]="1"

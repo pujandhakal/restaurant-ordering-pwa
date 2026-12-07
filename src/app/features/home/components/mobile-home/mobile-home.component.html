@@ -1,16 +1,16 @@
 <div class="m-home">
   <header class="m-home__top">
     <div class="m-home__bar">
-      <a class="m-home__location" routerLink="/" fragment="visit" data-testid="home-location">
-        <span class="m-home__location-icon" aria-hidden="true"
-          ><i class="pi pi-map-marker"></i
-        ></span>
+      <a class="m-home__location" routerLink="/info" data-testid="home-location">
+        <app-brand-logo class="m-home__logo"></app-brand-logo>
         <span class="m-home__location-text">
           <span class="m-home__location-label">Location</span>
           <strong class="m-home__location-value"
             >{{ restaurant.address.city }}, {{ restaurant.address.region }}</strong
           >
         </span>
+        <span class="visually-hidden">, opening hours and contact</span>
+        <i class="pi pi-chevron-right m-home__location-chevron" aria-hidden="true"></i>
       </a>
 
       <div class="m-home__actions">
@@ -41,6 +41,12 @@
       Order your <strong>favourite food</strong
       ><span class="visually-hidden"> at {{ restaurant.name }}</span>
     </h1>
+
+    <app-open-status
+      class="m-home__status"
+      [restaurant]="restaurant"
+      [showDelivery]="true"
+    ></app-open-status>
 
     <form
       class="m-home__search"

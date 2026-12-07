@@ -1,0 +1,105 @@
+<div *ngIf="vm$ | async as vm" class="info">
+  <button
+    pButton
+    type="button"
+    class="p-button-text info__back"
+    icon="pi pi-chevron-left"
+    label="Back"
+    data-testid="info-back"
+    (click)="goBack()"
+  ></button>
+
+  <ng-container *ngIf="vm.restaurant as restaurant; else notLoaded">
+    <h1 class="info__title">{{ restaurant.name }}</h1>
+    <app-open-status [restaurant]="restaurant"></app-open-status>
+
+    <a
+      pButton
+      class="info__call"
+      [href]="vm.phoneHref"
+      icon="pi pi-phone"
+      [label]="'Call ' + restaurant.phone"
+      data-testid="restaurant-phone"
+    ></a>
+
+    <section class="info__card" aria-labelledby="info-address">
+      <h2 id="info-address" class="info__heading">
+        <i class="pi pi-map-marker" aria-hidden="true"></i>Address
+      </h2>
+      <address class="info__address" data-testid="restaurant-address">
+        {{ restaurant.address.line1 }}<br />
+        {{ restaurant.address.city }}, {{ restaurant.address.region }}
+        {{ restaurant.address.postalCode }}
+      </address>
+    </section>
+
+    <section class="info__card" aria-labelledby="info-hours">
+      <h2 id="info-hours" class="info__heading">
+        <i class="pi pi-clock" aria-hidden="true"></i>Opening hours
+      </h2>
+      <app-opening-hours [hours]="restaurant.openingHours"></app-opening-hours>
+    </section>
+
+    <section class="info__card" aria-labelledby="info-delivery">
+      <h2 id="info-delivery" class="info__heading">
+        <i class="pi pi-car" aria-hidden="true"></i>Delivery &amp; pickup
+      </h2>
+      <dl class="info__facts">
+        <div class="info__fact">
+          <dt>Delivery</dt>
+          <dd>{{ restaurant.deliveryMinutes.min }}–{{ restaurant.deliveryMinutes.max }} min</dd>
+        </div>
+        <div class="info__fact">
+          <dt>Pickup</dt>
+          <dd>{{ restaurant.pickupMinutes.min }}–{{ restaurant.pickupMinutes.max }} min</dd>
+        </div>
+        <div class="info__fact">
+          <dt>Delivery fee</dt>
+          <dd data-testid="delivery-fee">
+            {{ restaurant.fees.deliveryFeeMinor | money
+            }}<ng-container *ngIf="restaurant.fees.freeDeliveryThresholdMinor !== null"
+              >, free over {{ restaurant.fees.freeDeliveryThresholdMinor | money }}</ng-container
+            >
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </ng-container>
+
+  <ng-template #notLoaded>
+    <app-empty-state
+      *ngIf="vm.status === 'error'; else loading"
+      illustration="offline"
+      heading="We couldn't load the restaurant details"
+      message="Check your connection and try again."
+      [headingLevel]="1"
+      data-testid="info-error"
+    >
+      <button
+        pButton
+        type="button"
+        label="Try again"
+        icon="pi pi-refresh"
+        data-testid="info-retry"
+        (click)="retry()"
+      ></button>
+    </app-empty-state>
+  </ng-template>
+
+  <ng-template #loading>
+    <div class="info__loading" aria-busy="true" data-testid="info-loading">
+      <p class="visually-hidden" role="status">Loading the restaurant details…</p>
+      <p-skeleton width="60%" height="2rem"></p-skeleton>
+      <p-skeleton height="3rem" borderRadius="999px"></p-skeleton>
+      <p-skeleton height="6rem" borderRadius="28px"></p-skeleton>
+      <p-skeleton height="6rem" borderRadius="28px"></p-skeleton>
+    </div>
+  </ng-template>
+
+  <a class="info__card info__link" routerLink="/credits" data-testid="info-credits">
+    Image credits
+    <i class="pi pi-chevron-right" aria-hidden="true"></i>
+  </a>
+
+  <p class="info__notice">This is a demo restaurant; orders are not sent anywhere.</p>
+</div>

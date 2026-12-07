@@ -1,0 +1,15 @@
+<dl class="hours" data-testid="opening-hours">
+  <div *ngFor="let row of rows; trackBy: trackByDays" class="hours__row">
+    <dt>{{ row.days }}</dt>
+    <dd *ngIf="row.shifts.length > 0; else closed">
+      <span
+        class="hours__shift"
+        *ngFor="let shift of row.shifts; trackBy: trackByShift; let last = last"
+      >
+        {{ shift.opens | timeOfDay }} – {{ shift.closes | timeOfDay
+        }}<ng-container *ngIf="!last">, </ng-container>
+      </span>
+    </dd>
+    <ng-template #closed><dd>Closed</dd></ng-template>
+  </div>
+</dl>
