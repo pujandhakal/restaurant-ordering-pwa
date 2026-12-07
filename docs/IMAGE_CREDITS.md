@@ -1,7 +1,7 @@
 # Image Credits
 
 All photography in `src/assets/images/` is third-party work used under the licence shown.
-Every image was **cropped and resized** (4:3 at 800×600, a 720×720 circular cut-out for the home hero, or a 160×160 square for the profile photo) and converted
+Every image was **cropped and resized** (4:3 at 800×600, a square centred on the dish where it sat off-centre in the photo, a 720×720 circular cut-out for the home hero, or a 160×160 square for the profile photo) and converted
 to WebP. These modifications do not imply endorsement by the original authors.
 
 Images were found through [Openverse](https://openverse.org) and chosen only from licences that allow

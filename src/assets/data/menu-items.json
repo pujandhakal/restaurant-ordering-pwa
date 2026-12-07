@@ -145,8 +145,8 @@
     "image": {
       "src": "assets/images/menu/steak-onion-sandwich.webp",
       "alt": "",
-      "width": 800,
-      "height": 600
+      "width": 500,
+      "height": 500
     },
     "tags": [],
     "isAvailable": true,
@@ -179,8 +179,8 @@
     "image": {
       "src": "assets/images/menu/harvest-grain-bowl.webp",
       "alt": "",
-      "width": 800,
-      "height": 600
+      "width": 720,
+      "height": 720
     },
     "tags": ["vegetarian", "popular"],
     "isAvailable": true,
@@ -264,8 +264,8 @@
     "image": {
       "src": "assets/images/menu/rosemary-fries.webp",
       "alt": "",
-      "width": 800,
-      "height": 600
+      "width": 480,
+      "height": 480
     },
     "tags": ["vegan", "popular"],
     "isAvailable": true,
@@ -400,8 +400,8 @@
     "image": {
       "src": "assets/images/menu/lemon-olive-oil-cake.webp",
       "alt": "",
-      "width": 800,
-      "height": 600
+      "width": 460,
+      "height": 460
     },
     "tags": ["vegetarian"],
     "isAvailable": true,
@@ -434,8 +434,8 @@
     "image": {
       "src": "assets/images/menu/house-lemonade.webp",
       "alt": "",
-      "width": 800,
-      "height": 600
+      "width": 560,
+      "height": 560
     },
     "tags": ["vegan", "gluten-free", "popular"],
     "isAvailable": true,
@@ -485,8 +485,8 @@
     "image": {
       "src": "assets/images/menu/sparkling-water.webp",
       "alt": "",
-      "width": 800,
-      "height": 600
+      "width": 500,
+      "height": 500
     },
     "tags": ["vegan", "gluten-free"],
     "isAvailable": true,
